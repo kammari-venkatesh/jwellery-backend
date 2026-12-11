@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { DEFAULT_SESSION_TTL_SECONDS } from '../constants/index.js';
 
+import { resolveDatabaseSelection } from './databaseSelection.js';
 import { requireTestDatabaseUri } from './testDatabase.js';
 
 const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'];
@@ -36,6 +37,7 @@ const envSchema = z
         .regex(/^mongodb(\+srv)?:\/\/\S+$/, 'must start with mongodb:// or mongodb+srv://')
         .optional(),
     ),
+    MONGODB_DB_NAME: optional(z.string().trim().optional()),
     CATALOGUE_MEDIA_ORIGINS: optional(
       z
         .string()
@@ -96,12 +98,13 @@ const envSchema = z
         ctx.addIssue({ code: 'custom', path: ['MONGODB_URI'], message: error.message });
       }
     }
-    if (env.NODE_ENV === 'production' && !env.MONGODB_URI) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['MONGODB_URI'],
-        message: 'is required in production',
-      });
+    const selection = resolveDatabaseSelection({
+      nodeEnv: env.NODE_ENV,
+      uri: env.MONGODB_URI,
+      dbName: env.MONGODB_DB_NAME,
+    });
+    for (const issue of selection.issues) {
+      ctx.addIssue({ code: 'custom', path: issue.path, message: issue.message });
     }
     if (env.NODE_ENV === 'production') {
       for (const name of ['CLIENT_ORIGIN', 'ADMIN_ORIGIN']) {
@@ -131,6 +134,11 @@ export function loadEnv(source = process.env) {
     throw new EnvValidationError(result.error.issues);
   }
   const env = result.data;
+  const { dbName } = resolveDatabaseSelection({
+    nodeEnv: env.NODE_ENV,
+    uri: env.MONGODB_URI,
+    dbName: env.MONGODB_DB_NAME,
+  });
 
   return Object.freeze({
     nodeEnv: env.NODE_ENV,
@@ -143,6 +151,7 @@ export function loadEnv(source = process.env) {
     rateLimit: Object.freeze({ windowMs: env.RATE_LIMIT_WINDOW_MS, max: env.RATE_LIMIT_MAX }),
     database: Object.freeze({
       uri: env.MONGODB_URI,
+      dbName,
       directConnection: env.NODE_ENV === 'test',
       serverSelectionTimeoutMS: env.MONGODB_SERVER_SELECTION_TIMEOUT_MS,
       maxPoolSize: env.MONGODB_MAX_POOL_SIZE,

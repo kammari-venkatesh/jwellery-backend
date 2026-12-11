@@ -21,6 +21,7 @@ function withTimeout(promise, timeoutMs) {
  */
 export function createDatabase({
   uri,
+  dbName,
   serverSelectionTimeoutMS,
   maxPoolSize,
   autoIndex = false,
@@ -36,7 +37,9 @@ export function createDatabase({
   function attachListeners() {
     if (listenersAttached) return;
     listenersAttached = true;
-    connection.on('connected', () => logger.info('MongoDB connected'));
+    connection.on('connected', () =>
+      dbName ? logger.info({ dbName }, 'MongoDB connected') : logger.info('MongoDB connected'),
+    );
     connection.on('disconnected', () => {
       generation++;
       logger.warn('MongoDB disconnected');
@@ -49,6 +52,7 @@ export function createDatabase({
 
   return {
     isConfigured: Boolean(uri),
+    dbName: dbName ?? null,
     get connectionGeneration() {
       return connection.readyState === READY_STATE_CONNECTED ? generation : null;
     },
@@ -60,11 +64,20 @@ export function createDatabase({
         return false;
       }
       if (pendingConnection) return pendingConnection;
-      if (connection.readyState === READY_STATE_CONNECTED) return true;
+      if (connection.readyState === READY_STATE_CONNECTED) {
+        if (dbName && connection.db?.databaseName && connection.db.databaseName !== dbName) {
+          await mongooseInstance.disconnect().catch(() => {});
+          throw new Error(
+            `Connected database "${connection.db.databaseName}" does not match configured database "${dbName}"`,
+          );
+        }
+        return true;
+      }
 
       attachListeners();
       pendingConnection = mongooseInstance
         .connect(uri, {
+          ...(dbName ? { dbName } : {}),
           serverSelectionTimeoutMS,
           connectTimeoutMS: serverSelectionTimeoutMS,
           maxPoolSize,
@@ -75,7 +88,15 @@ export function createDatabase({
           autoCreate: false,
           directConnection,
         })
-        .then(() => true)
+        .then(async () => {
+          if (dbName && connection.db?.databaseName && connection.db.databaseName !== dbName) {
+            await mongooseInstance.disconnect().catch(() => {});
+            throw new Error(
+              `Connected database "${connection.db.databaseName}" does not match configured database "${dbName}"`,
+            );
+          }
+          return true;
+        })
         .finally(() => {
           pendingConnection = undefined;
         });

@@ -132,6 +132,8 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
     const coldMs = performance.now() - coldStart;
     expect(responses.every(({ body }) => body.data.checks.database === 'up')).toBe(true);
     client = mongoose.connection.getClient();
+    expect(mongoose.connection.db.databaseName).toBe(new URL(uri).pathname.slice(1));
+    expect(mongoose.connection.db.databaseName).not.toBe('test');
     expect(client.options.maxPoolSize).toBe(4);
     expect(client.options.minPoolSize).toBe(0);
     expect(client.options.waitQueueTimeoutMS).toBe(3000);

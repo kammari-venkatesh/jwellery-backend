@@ -118,3 +118,121 @@ describe('request body configuration', () => {
     expect(loadEnv({ JSON_BODY_LIMIT: '1mb' }).jsonBodyLimit).toBe('1mb');
   });
 });
+
+describe('production database selection hardening', () => {
+  const prodBase = {
+    NODE_ENV: 'production',
+    CLIENT_ORIGIN: 'https://jwellery-frontend-azure.vercel.app',
+    ADMIN_ORIGIN: 'https://jwellery-frontend-azure.vercel.app',
+  };
+
+  it.each([
+    [
+      'trailing slash with query',
+      'mongodb+srv://user:S3cretPass@cluster0.example.net/?retryWrites=true',
+    ],
+    [
+      'no slash before query',
+      'mongodb+srv://user:S3cretPass@cluster0.example.net?retryWrites=true',
+    ],
+    ['host only without path', 'mongodb+srv://user:S3cretPass@cluster0.example.net'],
+  ])(
+    'rejects production MONGODB_URI with missing database name (%s) without leaking credentials',
+    (_label, uri) => {
+      let caught;
+      try {
+        loadEnv({ ...prodBase, MONGODB_URI: uri });
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught).toBeInstanceOf(EnvValidationError);
+      expect(caught.message).toMatch(/MONGODB_URI/);
+      expect(caught.message).not.toContain('S3cretPass');
+      expect(caught.message).not.toContain('mongodb+srv://');
+    },
+  );
+
+  it.each([
+    [
+      'default test DB in URI',
+      { MONGODB_URI: 'mongodb+srv://user:S3cretPass@cluster0.example.net/test?retryWrites=true' },
+    ],
+    [
+      'uppercase TEST DB in URI',
+      { MONGODB_URI: 'mongodb+srv://user:S3cretPass@cluster0.example.net/TEST' },
+    ],
+    [
+      'admin DB in URI',
+      { MONGODB_URI: 'mongodb+srv://user:S3cretPass@cluster0.example.net/admin' },
+    ],
+    [
+      'local DB in URI',
+      { MONGODB_URI: 'mongodb+srv://user:S3cretPass@cluster0.example.net/local' },
+    ],
+    [
+      'config DB in URI',
+      { MONGODB_URI: 'mongodb+srv://user:S3cretPass@cluster0.example.net/config' },
+    ],
+    [
+      'default test DB via MONGODB_DB_NAME',
+      {
+        MONGODB_URI: 'mongodb+srv://user:S3cretPass@cluster0.example.net/?retryWrites=true',
+        MONGODB_DB_NAME: 'test',
+      },
+    ],
+    [
+      'nested slash in URI path',
+      { MONGODB_URI: 'mongodb+srv://user:S3cretPass@cluster0.example.net/ayra_production/extra' },
+    ],
+    [
+      'dot in DB name',
+      { MONGODB_URI: 'mongodb+srv://user:S3cretPass@cluster0.example.net/ayra.prod' },
+    ],
+    [
+      'mismatch between URI DB and MONGODB_DB_NAME',
+      {
+        MONGODB_URI: 'mongodb+srv://user:S3cretPass@cluster0.example.net/jewellery_dev',
+        MONGODB_DB_NAME: 'ayra_production',
+      },
+    ],
+  ])(
+    'rejects incorrect or disallowed production database (%s) without leaking credentials',
+    (_label, overrides) => {
+      let caught;
+      try {
+        loadEnv({ ...prodBase, ...overrides });
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught).toBeInstanceOf(EnvValidationError);
+      expect(caught.message).toMatch(/MONGODB_URI|MONGODB_DB_NAME/);
+      expect(caught.message).not.toContain('S3cretPass');
+      expect(caught.message).not.toContain('mongodb+srv://');
+    },
+  );
+
+  it('resolves explicit ayra_production database via MONGODB_URI path, MONGODB_DB_NAME, or both matching', () => {
+    const viaUri = loadEnv({
+      ...prodBase,
+      MONGODB_URI:
+        'mongodb+srv://user:S3cretPass@cluster0.example.net/ayra_production?retryWrites=true&w=majority',
+    });
+    expect(viaUri.database.dbName).toBe('ayra_production');
+
+    const viaEnvName = loadEnv({
+      ...prodBase,
+      MONGODB_URI:
+        'mongodb+srv://user:S3cretPass@cluster0.example.net/?retryWrites=true&w=majority',
+      MONGODB_DB_NAME: 'ayra_production',
+    });
+    expect(viaEnvName.database.dbName).toBe('ayra_production');
+
+    const viaBoth = loadEnv({
+      ...prodBase,
+      MONGODB_URI:
+        'mongodb+srv://user:S3cretPass@cluster0.example.net/ayra_production?retryWrites=true',
+      MONGODB_DB_NAME: 'ayra_production',
+    });
+    expect(viaBoth.database.dbName).toBe('ayra_production');
+  });
+});

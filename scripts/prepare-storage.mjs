@@ -55,6 +55,7 @@ async function prepare(action, expectedDatabase) {
   if (!config.database.uri || !expectedDatabase)
     throw new Error('An explicit database name and MONGODB_URI are required');
   await mongoose.connect(config.database.uri, {
+    ...(config.database.dbName ? { dbName: config.database.dbName } : {}),
     autoIndex: false,
     autoCreate: false,
     serverSelectionTimeoutMS: 5000,

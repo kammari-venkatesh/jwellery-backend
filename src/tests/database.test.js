@@ -129,6 +129,40 @@ describe('createDatabase (mocked driver)', () => {
     }).disconnect();
     expect(open.disconnect).toHaveBeenCalledOnce();
   });
+
+  it('passes explicit dbName and refuses connected database mismatch', async () => {
+    const matched = fakeMongoose();
+    matched.connect.mockImplementation(async () => {
+      matched.connection.readyState = 1;
+      matched.connection.db.databaseName = 'ayra_production';
+    });
+    const db = createDatabase({
+      ...baseOptions,
+      uri: 'mongodb+srv://cluster.example.net/?retryWrites=true',
+      dbName: 'ayra_production',
+      mongooseInstance: matched,
+    });
+    expect(db.dbName).toBe('ayra_production');
+    await expect(db.connect()).resolves.toBe(true);
+    expect(matched.connect).toHaveBeenCalledWith(
+      'mongodb+srv://cluster.example.net/?retryWrites=true',
+      expect.objectContaining({ dbName: 'ayra_production' }),
+    );
+
+    const wrong = fakeMongoose();
+    wrong.connect.mockImplementation(async () => {
+      wrong.connection.readyState = 1;
+      wrong.connection.db.databaseName = 'test';
+    });
+    const mismatchedDb = createDatabase({
+      ...baseOptions,
+      uri: 'mongodb+srv://cluster.example.net/?retryWrites=true',
+      dbName: 'ayra_production',
+      mongooseInstance: wrong,
+    });
+    await expect(mismatchedDb.connect()).rejects.toThrow(/does not match configured database/);
+    expect(wrong.disconnect).toHaveBeenCalledOnce();
+  });
 });
 
 describe('redactConnectionStrings', () => {

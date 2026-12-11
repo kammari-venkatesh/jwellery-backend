@@ -56,6 +56,33 @@ describe('Vercel serverless API handler (api/index.js)', () => {
     expect(res.body.error.details.some((line) => line.includes('MONGODB_URI'))).toBe(true);
   });
 
+  it.each([
+    'mongodb+srv://admin:TopSecret999@cluster0.example.net/?retryWrites=true',
+    'mongodb+srv://admin:TopSecret999@cluster0.example.net/test?retryWrites=true',
+  ])(
+    'fails closed with 503 without leaking credentials when production MONGODB_URI omits a DB or targets test (%s)',
+    async (uri) => {
+      const handler = createServerlessHandler({
+        envSource: {
+          NODE_ENV: 'production',
+          MONGODB_URI: uri,
+          CLIENT_ORIGIN: 'https://jwellery-frontend-azure.vercel.app',
+          ADMIN_ORIGIN: 'https://jwellery-frontend-azure.vercel.app',
+        },
+      });
+      const res = mockRes();
+
+      await handler({ method: 'GET', url: '/api/v1/ready', headers: {} }, res);
+
+      expect(res.statusCode).toBe(503);
+      expect(res.body.success).toBe(false);
+      expect(res.body.error.code).toBe('SERVICE_UNAVAILABLE');
+      const serialized = JSON.stringify(res.body);
+      expect(serialized).not.toContain('TopSecret999');
+      expect(serialized).not.toContain('admin:');
+    },
+  );
+
   it('does not dispatch Express after the client disconnects during initialization', async () => {
     const handler = createServerlessHandler({
       envSource: { NODE_ENV: 'development', LOG_LEVEL: 'silent' },
