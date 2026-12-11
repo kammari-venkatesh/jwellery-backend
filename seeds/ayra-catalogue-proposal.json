@@ -1,0 +1,2772 @@
+{
+  "version": 1,
+  "brand": "AYRA Artificial Jewellery",
+  "approvalStatus": "pending_owner_approval",
+  "notes": {
+    "pricing": "Illustrative INR artificial jewellery pricing (integer paise = INR * 100) pending owner approval.",
+    "commerce": "All variants have saleEnabled=false and initialAvailableStock=0 (browse-only preview; commercial ordering and payments remain disabled).",
+    "specifications": "baseMaterial, plating, and decorativeStones remain null/empty with specificationsVerified=false until supplier specifications are confirmed.",
+    "media": "Images map to the 17 approved local WebP assets; production requires hosting them on an approved HTTPS origin configured in CATALOGUE_MEDIA_ORIGINS."
+  },
+  "categories": [
+    {
+      "slug": "rings",
+      "name": "Rings",
+      "description": "Solitaire, band, stackable and statement artificial rings in warm polished finishes.",
+      "sortOrder": 1,
+      "subcategories": [
+        {
+          "slug": "solitaire",
+          "name": "Solitaire",
+          "description": "Classic single-stone silhouettes for statement and bridal styling.",
+          "sortOrder": 1
+        },
+        {
+          "slug": "bands",
+          "name": "Bands",
+          "description": "Contoured and minimalist bands designed for solo wear or pairing.",
+          "sortOrder": 2
+        },
+        {
+          "slug": "stackable",
+          "name": "Stackable",
+          "description": "Multi-band ring sets proportioned for everyday layering.",
+          "sortOrder": 3
+        },
+        {
+          "slug": "statement",
+          "name": "Statement",
+          "description": "Architectural signet and sculptural ring silhouettes.",
+          "sortOrder": 4
+        },
+        {
+          "slug": "everyday",
+          "name": "Everyday",
+          "description": "Lightweight daily bands in satin and polished tones.",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "slug": "earrings",
+      "name": "Earrings",
+      "description": "Studs, sculpted hoops, huggies and fluid drop earrings crafted for comfortable wear.",
+      "sortOrder": 2,
+      "subcategories": [
+        {
+          "slug": "stud",
+          "name": "Studs",
+          "description": "Low-set bezel crystal studs suited for daily wear.",
+          "sortOrder": 1
+        },
+        {
+          "slug": "hoop",
+          "name": "Hoops",
+          "description": "Sculptural crescent and molten-inspired hoop earrings.",
+          "sortOrder": 2
+        },
+        {
+          "slug": "drop",
+          "name": "Drops",
+          "description": "Fluid drop and chandelier earrings for evening styling.",
+          "sortOrder": 3
+        },
+        {
+          "slug": "everyday",
+          "name": "Everyday",
+          "description": "Seamless huggies and lightweight daily earring staples.",
+          "sortOrder": 4
+        }
+      ]
+    },
+    {
+      "slug": "necklaces",
+      "name": "Necklaces",
+      "description": "Delicate chains, crystal-set pendants, layering duos and statement collars.",
+      "sortOrder": 3,
+      "subcategories": [
+        {
+          "slug": "pendant",
+          "name": "Pendants",
+          "description": "Fine trace chains carrying faceted crystal and halo pendants.",
+          "sortOrder": 1
+        },
+        {
+          "slug": "chain",
+          "name": "Chains",
+          "description": "Box chains and paperclip link chains for solo wear or layering.",
+          "sortOrder": 2
+        },
+        {
+          "slug": "layering",
+          "name": "Layering",
+          "description": "Pre-proportioned multi-strand necklaces styled to wear together.",
+          "sortOrder": 3
+        },
+        {
+          "slug": "statement",
+          "name": "Statement",
+          "description": "Graduated crystal collars styled for festive and bridal occasions.",
+          "sortOrder": 4
+        }
+      ]
+    },
+    {
+      "slug": "bracelets",
+      "name": "Bracelets",
+      "description": "Crystal tennis lines, sculpted bangles, rope chains and faux-pearl station bracelets.",
+      "sortOrder": 4,
+      "subcategories": [
+        {
+          "slug": "tennis",
+          "name": "Tennis",
+          "description": "Articulated line bracelets set with brilliant-cut crystal stones.",
+          "sortOrder": 1
+        },
+        {
+          "slug": "bangle",
+          "name": "Bangles",
+          "description": "Hinged oval bangles and pavé-crest cuffs in sleek tones.",
+          "sortOrder": 2
+        },
+        {
+          "slug": "chain",
+          "name": "Chains",
+          "description": "Fine station bracelets accented with simulated pearls.",
+          "sortOrder": 3
+        },
+        {
+          "slug": "everyday",
+          "name": "Everyday",
+          "description": "Supple rope-textured chain bracelets for wrist stacking.",
+          "sortOrder": 4
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "signature",
+      "name": "Signature Collection",
+      "description": "Architectural solitaires, pendant silhouettes and faceted crystal lines composed with restraint.",
+      "sortOrder": 1
+    },
+    {
+      "slug": "everyday-gold",
+      "name": "Everyday Gold-Tone",
+      "description": "Warm gold-tone staples, lightweight hoops and stacking bands proportioned for daily wear.",
+      "sortOrder": 2
+    },
+    {
+      "slug": "modern-heirlooms",
+      "name": "Modern Heirlooms",
+      "description": "Simulated pearls and bezel-set crystal accents styled in timeless architectural silhouettes.",
+      "sortOrder": 3
+    },
+    {
+      "slug": "bridal",
+      "name": "Bridal Jewellery",
+      "description": "Classic solitaires, contoured bands and luminous statement pieces styled for celebrations and ceremonies.",
+      "sortOrder": 4
+    }
+  ],
+  "products": [
+    {
+      "id": "demo-ring-01",
+      "slug": "demo-ring-01",
+      "name": "Aurelia Solitaire Ring",
+      "description": "Four-prong crystal solitaire silhouette set cleanly over a tapered champagne-tone band.",
+      "category": "rings",
+      "subcategory": "solitaire",
+      "collections": ["signature", "bridal"],
+      "tags": ["solitaire", "bridal", "crystal", "classic", "artificial-jewellery"],
+      "occasions": ["wedding", "celebrations"],
+      "gifting": ["for-her", "anniversary"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": true,
+      "newArrival": true,
+      "bestsellerRank": 1,
+      "images": [
+        {
+          "fileName": "product-aurelia-ring.webp",
+          "sourceAsset": "products/product-aurelia-ring.webp",
+          "role": "primary",
+          "alt": "Gold-tone crystal solitaire ring resting on travertine limestone"
+        },
+        {
+          "fileName": "product-aurelia-ring-worn.webp",
+          "sourceAsset": "products/product-aurelia-ring-worn.webp",
+          "role": "alternate",
+          "alt": "Gold-tone crystal solitaire ring worn on hand against draped silk"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-ring-01--yellow-gold--10",
+          "sku": "AYR-R01-GT-10",
+          "options": {
+            "finish": "gold-tone",
+            "size": "10"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--yellow-gold--11",
+          "sku": "AYR-R01-GT-11",
+          "options": {
+            "finish": "gold-tone",
+            "size": "11"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--yellow-gold--12",
+          "sku": "AYR-R01-GT-12",
+          "options": {
+            "finish": "gold-tone",
+            "size": "12"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--yellow-gold--13",
+          "sku": "AYR-R01-GT-13",
+          "options": {
+            "finish": "gold-tone",
+            "size": "13"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--yellow-gold--14",
+          "sku": "AYR-R01-GT-14",
+          "options": {
+            "finish": "gold-tone",
+            "size": "14"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--yellow-gold--15",
+          "sku": "AYR-R01-GT-15",
+          "options": {
+            "finish": "gold-tone",
+            "size": "15"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--yellow-gold--16",
+          "sku": "AYR-R01-GT-16",
+          "options": {
+            "finish": "gold-tone",
+            "size": "16"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--yellow-gold--17",
+          "sku": "AYR-R01-GT-17",
+          "options": {
+            "finish": "gold-tone",
+            "size": "17"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--yellow-gold--18",
+          "sku": "AYR-R01-GT-18",
+          "options": {
+            "finish": "gold-tone",
+            "size": "18"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--rose-gold--10",
+          "sku": "AYR-R01-RT-10",
+          "options": {
+            "finish": "rose-tone",
+            "size": "10"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--rose-gold--11",
+          "sku": "AYR-R01-RT-11",
+          "options": {
+            "finish": "rose-tone",
+            "size": "11"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--rose-gold--12",
+          "sku": "AYR-R01-RT-12",
+          "options": {
+            "finish": "rose-tone",
+            "size": "12"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--rose-gold--13",
+          "sku": "AYR-R01-RT-13",
+          "options": {
+            "finish": "rose-tone",
+            "size": "13"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--rose-gold--14",
+          "sku": "AYR-R01-RT-14",
+          "options": {
+            "finish": "rose-tone",
+            "size": "14"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--rose-gold--15",
+          "sku": "AYR-R01-RT-15",
+          "options": {
+            "finish": "rose-tone",
+            "size": "15"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--rose-gold--16",
+          "sku": "AYR-R01-RT-16",
+          "options": {
+            "finish": "rose-tone",
+            "size": "16"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--rose-gold--17",
+          "sku": "AYR-R01-RT-17",
+          "options": {
+            "finish": "rose-tone",
+            "size": "17"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--rose-gold--18",
+          "sku": "AYR-R01-RT-18",
+          "options": {
+            "finish": "rose-tone",
+            "size": "18"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--white-gold--10",
+          "sku": "AYR-R01-ST-10",
+          "options": {
+            "finish": "silver-tone",
+            "size": "10"
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--white-gold--11",
+          "sku": "AYR-R01-ST-11",
+          "options": {
+            "finish": "silver-tone",
+            "size": "11"
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--white-gold--12",
+          "sku": "AYR-R01-ST-12",
+          "options": {
+            "finish": "silver-tone",
+            "size": "12"
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--white-gold--13",
+          "sku": "AYR-R01-ST-13",
+          "options": {
+            "finish": "silver-tone",
+            "size": "13"
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--white-gold--14",
+          "sku": "AYR-R01-ST-14",
+          "options": {
+            "finish": "silver-tone",
+            "size": "14"
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--white-gold--15",
+          "sku": "AYR-R01-ST-15",
+          "options": {
+            "finish": "silver-tone",
+            "size": "15"
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--white-gold--16",
+          "sku": "AYR-R01-ST-16",
+          "options": {
+            "finish": "silver-tone",
+            "size": "16"
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--white-gold--17",
+          "sku": "AYR-R01-ST-17",
+          "options": {
+            "finish": "silver-tone",
+            "size": "17"
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-01--white-gold--18",
+          "sku": "AYR-R01-ST-18",
+          "options": {
+            "finish": "silver-tone",
+            "size": "18"
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-necklace-01",
+      "slug": "demo-necklace-01",
+      "name": "Celeste Pendant Necklace",
+      "description": "Fine trace chain carrying a luminous bezel-set crystal solitaire pendant.",
+      "category": "necklaces",
+      "subcategory": "pendant",
+      "collections": ["signature"],
+      "tags": ["pendant", "fine-chain", "solitaire", "rose-tone", "gift"],
+      "occasions": ["everyday", "celebrations"],
+      "gifting": ["for-her", "birthday"],
+      "finish": "rose-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": true,
+      "newArrival": true,
+      "bestsellerRank": 5,
+      "images": [
+        {
+          "fileName": "product-celeste-necklace.webp",
+          "sourceAsset": "products/product-celeste-necklace.webp",
+          "role": "primary",
+          "alt": "Fine rose-tone chain necklace with a bezel crystal pendant"
+        },
+        {
+          "fileName": "product-celeste-necklace-worn.webp",
+          "sourceAsset": "products/product-celeste-necklace-worn.webp",
+          "role": "alternate",
+          "alt": "Delicate gold-tone crystal pendant necklace worn at the collarbone"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-necklace-01--rose-gold",
+          "sku": "AYR-N01-RT",
+          "options": {
+            "finish": "rose-tone"
+          },
+          "pricePaise": 249900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-necklace-01--yellow-gold",
+          "sku": "AYR-N01-GT",
+          "options": {
+            "finish": "gold-tone"
+          },
+          "pricePaise": 249900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-earrings-01",
+      "slug": "demo-earrings-01",
+      "name": "Lumière Drop Earrings",
+      "description": "Fluid sculptural links framed with light-catching crystal pavé facets.",
+      "category": "earrings",
+      "subcategory": "drop",
+      "collections": ["modern-heirlooms", "signature"],
+      "tags": ["drop-earrings", "sculptural", "crystal", "evening"],
+      "occasions": ["celebrations", "wedding"],
+      "gifting": ["for-her", "anniversary"],
+      "finish": "silver-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": true,
+      "newArrival": true,
+      "bestsellerRank": 2,
+      "images": [
+        {
+          "fileName": "product-lumiere-earrings.webp",
+          "sourceAsset": "products/product-lumiere-earrings.webp",
+          "role": "primary",
+          "alt": "Sculptural gold-tone and crystal drop earrings on silk"
+        },
+        {
+          "fileName": "product-lumiere-earrings-worn.webp",
+          "sourceAsset": "products/product-lumiere-earrings-worn.webp",
+          "role": "alternate",
+          "alt": "Model profile wearing sculptural gold-tone crystal drop earrings"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-earrings-01--white-gold",
+          "sku": "AYR-E01-ST",
+          "options": {
+            "finish": "silver-tone"
+          },
+          "pricePaise": 189900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-earrings-01--yellow-gold",
+          "sku": "AYR-E01-GT",
+          "options": {
+            "finish": "gold-tone"
+          },
+          "pricePaise": 189900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-bracelet-01",
+      "slug": "demo-bracelet-01",
+      "name": "Riviera Tennis Bracelet",
+      "description": "Articulated line bracelet linking matched brilliant-cut crystal stones in crisp bezel mounts.",
+      "category": "bracelets",
+      "subcategory": "tennis",
+      "collections": ["signature", "modern-heirlooms"],
+      "tags": ["tennis-bracelet", "crystal", "line-bracelet", "evening"],
+      "occasions": ["wedding", "celebrations"],
+      "gifting": ["anniversary"],
+      "finish": "silver-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": true,
+      "newArrival": true,
+      "bestsellerRank": 7,
+      "images": [
+        {
+          "fileName": "product-riviera-bracelet.webp",
+          "sourceAsset": "products/product-riviera-bracelet.webp",
+          "role": "primary",
+          "alt": "Riviera Tennis Bracelet in articulated crystal line silhouette (illustrative studio preview)"
+        },
+        {
+          "fileName": "product-riviera-bracelet-worn.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/riviera-tennis-bracelet/lifestyle-detail.webp",
+          "role": "scale",
+          "alt": "Riviera Tennis Bracelet worn on wrist in natural daylight (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-bracelet-01--standard",
+          "sku": "AYR-B01-ST",
+          "options": {
+            "finish": "silver-tone"
+          },
+          "pricePaise": 399900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-ring-02",
+      "slug": "demo-ring-02",
+      "name": "Solenne Bezel Signet Ring",
+      "description": "Architectural signet proportions holding a flush-set round brilliant-cut crystal centre.",
+      "category": "rings",
+      "subcategory": "statement",
+      "collections": ["modern-heirlooms"],
+      "tags": ["signet", "statement", "bezel", "crystal"],
+      "occasions": ["everyday", "celebrations"],
+      "gifting": ["anniversary", "birthday"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": true,
+      "newArrival": true,
+      "bestsellerRank": 4,
+      "images": [
+        {
+          "fileName": "product-solenne-ring.webp",
+          "sourceAsset": "products/product-solenne-ring.webp",
+          "role": "primary",
+          "alt": "Champagne-tone bezel-set crystal signet ring resting on draped sand silk"
+        },
+        {
+          "fileName": "collection-modern-heirlooms.webp",
+          "sourceAsset": "collections/collection-modern-heirlooms.webp",
+          "role": "alternate",
+          "alt": "Champagne-tone bezel signet ring resting beside luminous faux pearls on silk"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-ring-02--yellow-gold--10",
+          "sku": "AYR-R02-GT-10",
+          "options": {
+            "finish": "gold-tone",
+            "size": "10"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--yellow-gold--11",
+          "sku": "AYR-R02-GT-11",
+          "options": {
+            "finish": "gold-tone",
+            "size": "11"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--yellow-gold--12",
+          "sku": "AYR-R02-GT-12",
+          "options": {
+            "finish": "gold-tone",
+            "size": "12"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--yellow-gold--13",
+          "sku": "AYR-R02-GT-13",
+          "options": {
+            "finish": "gold-tone",
+            "size": "13"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--yellow-gold--14",
+          "sku": "AYR-R02-GT-14",
+          "options": {
+            "finish": "gold-tone",
+            "size": "14"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--yellow-gold--15",
+          "sku": "AYR-R02-GT-15",
+          "options": {
+            "finish": "gold-tone",
+            "size": "15"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--yellow-gold--16",
+          "sku": "AYR-R02-GT-16",
+          "options": {
+            "finish": "gold-tone",
+            "size": "16"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--yellow-gold--17",
+          "sku": "AYR-R02-GT-17",
+          "options": {
+            "finish": "gold-tone",
+            "size": "17"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--yellow-gold--18",
+          "sku": "AYR-R02-GT-18",
+          "options": {
+            "finish": "gold-tone",
+            "size": "18"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--rose-gold--10",
+          "sku": "AYR-R02-RT-10",
+          "options": {
+            "finish": "rose-tone",
+            "size": "10"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--rose-gold--11",
+          "sku": "AYR-R02-RT-11",
+          "options": {
+            "finish": "rose-tone",
+            "size": "11"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--rose-gold--12",
+          "sku": "AYR-R02-RT-12",
+          "options": {
+            "finish": "rose-tone",
+            "size": "12"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--rose-gold--13",
+          "sku": "AYR-R02-RT-13",
+          "options": {
+            "finish": "rose-tone",
+            "size": "13"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--rose-gold--14",
+          "sku": "AYR-R02-RT-14",
+          "options": {
+            "finish": "rose-tone",
+            "size": "14"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--rose-gold--15",
+          "sku": "AYR-R02-RT-15",
+          "options": {
+            "finish": "rose-tone",
+            "size": "15"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--rose-gold--16",
+          "sku": "AYR-R02-RT-16",
+          "options": {
+            "finish": "rose-tone",
+            "size": "16"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--rose-gold--17",
+          "sku": "AYR-R02-RT-17",
+          "options": {
+            "finish": "rose-tone",
+            "size": "17"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-02--rose-gold--18",
+          "sku": "AYR-R02-RT-18",
+          "options": {
+            "finish": "rose-tone",
+            "size": "18"
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-earrings-02",
+      "slug": "demo-earrings-02",
+      "name": "Onda Sculpted Hoops",
+      "description": "Hollow-formed molten-inspired hoops shaped for featherlight everyday comfort.",
+      "category": "earrings",
+      "subcategory": "hoop",
+      "collections": ["everyday-gold"],
+      "tags": ["hoops", "everyday", "sculpted", "lightweight"],
+      "occasions": ["everyday"],
+      "gifting": ["for-her", "birthday"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": true,
+      "newArrival": true,
+      "bestsellerRank": 3,
+      "images": [
+        {
+          "fileName": "product-onda-hoops.webp",
+          "sourceAsset": "products/product-onda-hoops.webp",
+          "role": "primary",
+          "alt": "Pair of molten sculptural gold-tone hoop earrings on warm travertine stone"
+        },
+        {
+          "fileName": "occasion-everyday.webp",
+          "sourceAsset": "occasions/occasion-everyday.webp",
+          "role": "alternate",
+          "alt": "Woman wearing everyday gold-tone hoops and minimal chain in natural daylight"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-earrings-02--small",
+          "sku": "AYR-E02-SMALL",
+          "options": {
+            "size": "small"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-earrings-02--medium",
+          "sku": "AYR-E02-MEDIUM",
+          "options": {
+            "size": "medium"
+          },
+          "pricePaise": 159900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-ring-03",
+      "slug": "demo-ring-03",
+      "name": "Verona Stacking Trio",
+      "description": "Set of three minimalist bands mixing mirror polish with rope-textured detailing.",
+      "category": "rings",
+      "subcategory": "stackable",
+      "collections": ["everyday-gold"],
+      "tags": ["stackable", "bands", "trio", "everyday"],
+      "occasions": ["everyday"],
+      "gifting": ["birthday", "for-her"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": true,
+      "newArrival": true,
+      "bestsellerRank": 6,
+      "images": [
+        {
+          "fileName": "product-verona-rings.webp",
+          "sourceAsset": "products/product-verona-rings.webp",
+          "role": "primary",
+          "alt": "Three minimalist smooth and rope-textured gold-tone stacking rings on travertine"
+        },
+        {
+          "fileName": "lifestyle-ring-edit.webp",
+          "sourceAsset": "lifestyle/lifestyle-ring-edit.webp",
+          "role": "alternate",
+          "alt": "Duo of gold-tone solitaire and contoured band rings in sunlight"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-ring-03--yellow-gold--10",
+          "sku": "AYR-R03-GT-10",
+          "options": {
+            "finish": "gold-tone",
+            "size": "10"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--yellow-gold--11",
+          "sku": "AYR-R03-GT-11",
+          "options": {
+            "finish": "gold-tone",
+            "size": "11"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--yellow-gold--12",
+          "sku": "AYR-R03-GT-12",
+          "options": {
+            "finish": "gold-tone",
+            "size": "12"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--yellow-gold--13",
+          "sku": "AYR-R03-GT-13",
+          "options": {
+            "finish": "gold-tone",
+            "size": "13"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--yellow-gold--14",
+          "sku": "AYR-R03-GT-14",
+          "options": {
+            "finish": "gold-tone",
+            "size": "14"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--yellow-gold--15",
+          "sku": "AYR-R03-GT-15",
+          "options": {
+            "finish": "gold-tone",
+            "size": "15"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--yellow-gold--16",
+          "sku": "AYR-R03-GT-16",
+          "options": {
+            "finish": "gold-tone",
+            "size": "16"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--yellow-gold--17",
+          "sku": "AYR-R03-GT-17",
+          "options": {
+            "finish": "gold-tone",
+            "size": "17"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--yellow-gold--18",
+          "sku": "AYR-R03-GT-18",
+          "options": {
+            "finish": "gold-tone",
+            "size": "18"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--rose-gold--10",
+          "sku": "AYR-R03-RT-10",
+          "options": {
+            "finish": "rose-tone",
+            "size": "10"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--rose-gold--11",
+          "sku": "AYR-R03-RT-11",
+          "options": {
+            "finish": "rose-tone",
+            "size": "11"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--rose-gold--12",
+          "sku": "AYR-R03-RT-12",
+          "options": {
+            "finish": "rose-tone",
+            "size": "12"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--rose-gold--13",
+          "sku": "AYR-R03-RT-13",
+          "options": {
+            "finish": "rose-tone",
+            "size": "13"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--rose-gold--14",
+          "sku": "AYR-R03-RT-14",
+          "options": {
+            "finish": "rose-tone",
+            "size": "14"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--rose-gold--15",
+          "sku": "AYR-R03-RT-15",
+          "options": {
+            "finish": "rose-tone",
+            "size": "15"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--rose-gold--16",
+          "sku": "AYR-R03-RT-16",
+          "options": {
+            "finish": "rose-tone",
+            "size": "16"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--rose-gold--17",
+          "sku": "AYR-R03-RT-17",
+          "options": {
+            "finish": "rose-tone",
+            "size": "17"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--rose-gold--18",
+          "sku": "AYR-R03-RT-18",
+          "options": {
+            "finish": "rose-tone",
+            "size": "18"
+          },
+          "pricePaise": 129900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--white-gold--10",
+          "sku": "AYR-R03-ST-10",
+          "options": {
+            "finish": "silver-tone",
+            "size": "10"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--white-gold--11",
+          "sku": "AYR-R03-ST-11",
+          "options": {
+            "finish": "silver-tone",
+            "size": "11"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--white-gold--12",
+          "sku": "AYR-R03-ST-12",
+          "options": {
+            "finish": "silver-tone",
+            "size": "12"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--white-gold--13",
+          "sku": "AYR-R03-ST-13",
+          "options": {
+            "finish": "silver-tone",
+            "size": "13"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--white-gold--14",
+          "sku": "AYR-R03-ST-14",
+          "options": {
+            "finish": "silver-tone",
+            "size": "14"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--white-gold--15",
+          "sku": "AYR-R03-ST-15",
+          "options": {
+            "finish": "silver-tone",
+            "size": "15"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--white-gold--16",
+          "sku": "AYR-R03-ST-16",
+          "options": {
+            "finish": "silver-tone",
+            "size": "16"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--white-gold--17",
+          "sku": "AYR-R03-ST-17",
+          "options": {
+            "finish": "silver-tone",
+            "size": "17"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-03--white-gold--18",
+          "sku": "AYR-R03-ST-18",
+          "options": {
+            "finish": "silver-tone",
+            "size": "18"
+          },
+          "pricePaise": 139900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-ring-04",
+      "slug": "demo-ring-04",
+      "name": "Lia Contoured Band",
+      "description": "Low-profile wave band sculpted to sit flush beside solitaire ring settings.",
+      "category": "rings",
+      "subcategory": "bands",
+      "collections": ["everyday-gold", "bridal"],
+      "tags": ["curved-band", "contoured", "minimalist", "stacking"],
+      "occasions": ["wedding", "everyday"],
+      "gifting": ["anniversary", "for-her"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 8,
+      "images": [
+        {
+          "fileName": "product-lia-contoured-band.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/lia-contoured-band/primary-detail.webp",
+          "role": "primary",
+          "alt": "Lia Contoured Band in brushed gold-tone metal on warm ivory stone (illustrative studio preview)"
+        },
+        {
+          "fileName": "product-lia-contoured-band-alt.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/lia-contoured-band/alternative-detail.webp",
+          "role": "alternate",
+          "alt": "Lia Contoured Band alternate profile view in warm studio lighting (illustrative studio preview)"
+        },
+        {
+          "fileName": "product-lia-contoured-band-detail.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/lia-contoured-band/macro-detail.webp",
+          "role": "detail",
+          "alt": "Close-up curve detail of Lia Contoured Band (illustrative studio preview)"
+        },
+        {
+          "fileName": "product-lia-contoured-band-worn.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/lia-contoured-band/lifestyle-detail.webp",
+          "role": "scale",
+          "alt": "Lia Contoured Band styled on hand against soft ivory linen (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-ring-04--yellow-gold--10",
+          "sku": "AYR-R04-GT-10",
+          "options": {
+            "finish": "gold-tone",
+            "size": "10"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--yellow-gold--11",
+          "sku": "AYR-R04-GT-11",
+          "options": {
+            "finish": "gold-tone",
+            "size": "11"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--yellow-gold--12",
+          "sku": "AYR-R04-GT-12",
+          "options": {
+            "finish": "gold-tone",
+            "size": "12"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--yellow-gold--13",
+          "sku": "AYR-R04-GT-13",
+          "options": {
+            "finish": "gold-tone",
+            "size": "13"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--yellow-gold--14",
+          "sku": "AYR-R04-GT-14",
+          "options": {
+            "finish": "gold-tone",
+            "size": "14"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--yellow-gold--15",
+          "sku": "AYR-R04-GT-15",
+          "options": {
+            "finish": "gold-tone",
+            "size": "15"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--yellow-gold--16",
+          "sku": "AYR-R04-GT-16",
+          "options": {
+            "finish": "gold-tone",
+            "size": "16"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--yellow-gold--17",
+          "sku": "AYR-R04-GT-17",
+          "options": {
+            "finish": "gold-tone",
+            "size": "17"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--yellow-gold--18",
+          "sku": "AYR-R04-GT-18",
+          "options": {
+            "finish": "gold-tone",
+            "size": "18"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--rose-gold--10",
+          "sku": "AYR-R04-RT-10",
+          "options": {
+            "finish": "rose-tone",
+            "size": "10"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--rose-gold--11",
+          "sku": "AYR-R04-RT-11",
+          "options": {
+            "finish": "rose-tone",
+            "size": "11"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--rose-gold--12",
+          "sku": "AYR-R04-RT-12",
+          "options": {
+            "finish": "rose-tone",
+            "size": "12"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--rose-gold--13",
+          "sku": "AYR-R04-RT-13",
+          "options": {
+            "finish": "rose-tone",
+            "size": "13"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--rose-gold--14",
+          "sku": "AYR-R04-RT-14",
+          "options": {
+            "finish": "rose-tone",
+            "size": "14"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--rose-gold--15",
+          "sku": "AYR-R04-RT-15",
+          "options": {
+            "finish": "rose-tone",
+            "size": "15"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--rose-gold--16",
+          "sku": "AYR-R04-RT-16",
+          "options": {
+            "finish": "rose-tone",
+            "size": "16"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--rose-gold--17",
+          "sku": "AYR-R04-RT-17",
+          "options": {
+            "finish": "rose-tone",
+            "size": "17"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--rose-gold--18",
+          "sku": "AYR-R04-RT-18",
+          "options": {
+            "finish": "rose-tone",
+            "size": "18"
+          },
+          "pricePaise": 99900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--white-gold--10",
+          "sku": "AYR-R04-ST-10",
+          "options": {
+            "finish": "silver-tone",
+            "size": "10"
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--white-gold--11",
+          "sku": "AYR-R04-ST-11",
+          "options": {
+            "finish": "silver-tone",
+            "size": "11"
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--white-gold--12",
+          "sku": "AYR-R04-ST-12",
+          "options": {
+            "finish": "silver-tone",
+            "size": "12"
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--white-gold--13",
+          "sku": "AYR-R04-ST-13",
+          "options": {
+            "finish": "silver-tone",
+            "size": "13"
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--white-gold--14",
+          "sku": "AYR-R04-ST-14",
+          "options": {
+            "finish": "silver-tone",
+            "size": "14"
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--white-gold--15",
+          "sku": "AYR-R04-ST-15",
+          "options": {
+            "finish": "silver-tone",
+            "size": "15"
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--white-gold--16",
+          "sku": "AYR-R04-ST-16",
+          "options": {
+            "finish": "silver-tone",
+            "size": "16"
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--white-gold--17",
+          "sku": "AYR-R04-ST-17",
+          "options": {
+            "finish": "silver-tone",
+            "size": "17"
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-04--white-gold--18",
+          "sku": "AYR-R04-ST-18",
+          "options": {
+            "finish": "silver-tone",
+            "size": "18"
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-ring-05",
+      "slug": "demo-ring-05",
+      "name": "Noemi Cathedral Solitaire",
+      "description": "Elevated gallery arches allowing generous natural light beneath the faceted centre stone.",
+      "category": "rings",
+      "subcategory": "solitaire",
+      "collections": ["signature", "bridal"],
+      "tags": ["solitaire", "bridal", "rose-tone", "cathedral"],
+      "occasions": ["wedding"],
+      "gifting": ["anniversary"],
+      "finish": "rose-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 10,
+      "images": [
+        {
+          "fileName": "product-noemi-cathedral-solitaire.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/noemi-cathedral-solitaire/primary-detail.webp",
+          "role": "primary",
+          "alt": "Noemi Cathedral Solitaire ring in warm rose-tone finish on ivory stone (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-ring-05--rose-gold--10",
+          "sku": "AYR-R05-RT-10",
+          "options": {
+            "finish": "rose-tone",
+            "size": "10"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--rose-gold--11",
+          "sku": "AYR-R05-RT-11",
+          "options": {
+            "finish": "rose-tone",
+            "size": "11"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--rose-gold--12",
+          "sku": "AYR-R05-RT-12",
+          "options": {
+            "finish": "rose-tone",
+            "size": "12"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--rose-gold--13",
+          "sku": "AYR-R05-RT-13",
+          "options": {
+            "finish": "rose-tone",
+            "size": "13"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--rose-gold--14",
+          "sku": "AYR-R05-RT-14",
+          "options": {
+            "finish": "rose-tone",
+            "size": "14"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--rose-gold--15",
+          "sku": "AYR-R05-RT-15",
+          "options": {
+            "finish": "rose-tone",
+            "size": "15"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--rose-gold--16",
+          "sku": "AYR-R05-RT-16",
+          "options": {
+            "finish": "rose-tone",
+            "size": "16"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--rose-gold--17",
+          "sku": "AYR-R05-RT-17",
+          "options": {
+            "finish": "rose-tone",
+            "size": "17"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--rose-gold--18",
+          "sku": "AYR-R05-RT-18",
+          "options": {
+            "finish": "rose-tone",
+            "size": "18"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--yellow-gold--10",
+          "sku": "AYR-R05-GT-10",
+          "options": {
+            "finish": "gold-tone",
+            "size": "10"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--yellow-gold--11",
+          "sku": "AYR-R05-GT-11",
+          "options": {
+            "finish": "gold-tone",
+            "size": "11"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--yellow-gold--12",
+          "sku": "AYR-R05-GT-12",
+          "options": {
+            "finish": "gold-tone",
+            "size": "12"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--yellow-gold--13",
+          "sku": "AYR-R05-GT-13",
+          "options": {
+            "finish": "gold-tone",
+            "size": "13"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--yellow-gold--14",
+          "sku": "AYR-R05-GT-14",
+          "options": {
+            "finish": "gold-tone",
+            "size": "14"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--yellow-gold--15",
+          "sku": "AYR-R05-GT-15",
+          "options": {
+            "finish": "gold-tone",
+            "size": "15"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--yellow-gold--16",
+          "sku": "AYR-R05-GT-16",
+          "options": {
+            "finish": "gold-tone",
+            "size": "16"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--yellow-gold--17",
+          "sku": "AYR-R05-GT-17",
+          "options": {
+            "finish": "gold-tone",
+            "size": "17"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-05--yellow-gold--18",
+          "sku": "AYR-R05-GT-18",
+          "options": {
+            "finish": "gold-tone",
+            "size": "18"
+          },
+          "pricePaise": 229900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-ring-06",
+      "slug": "demo-ring-06",
+      "name": "Sora Satin Signet Band",
+      "description": "Soft brushed band crafted for tonal stacking or solitary everyday wear.",
+      "category": "rings",
+      "subcategory": "everyday",
+      "collections": ["everyday-gold"],
+      "tags": ["band", "everyday", "brushed", "minimal"],
+      "occasions": ["everyday"],
+      "gifting": ["birthday"],
+      "finish": "satin",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 14,
+      "images": [
+        {
+          "fileName": "product-sora-satin-signet-band.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/sora-satin-signet-band/primary-detail.webp",
+          "role": "primary",
+          "alt": "Sora Satin Signet Band with brushed gold-tone finish on warm ivory stone (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-ring-06--12",
+          "sku": "AYR-R06-12",
+          "options": {
+            "size": "12"
+          },
+          "pricePaise": 79900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-ring-06--14",
+          "sku": "AYR-R06-14",
+          "options": {
+            "size": "14"
+          },
+          "pricePaise": 79900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-earrings-03",
+      "slug": "demo-earrings-03",
+      "name": "Iris Bezel Crystal Studs",
+      "description": "Low-set bezel crystal studs engineered to sit flush against the earlobe for daily comfort.",
+      "category": "earrings",
+      "subcategory": "stud",
+      "collections": ["signature", "everyday-gold"],
+      "tags": ["studs", "crystal", "bezel", "classic"],
+      "occasions": ["everyday", "wedding"],
+      "gifting": ["for-her", "birthday", "anniversary"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 9,
+      "images": [
+        {
+          "fileName": "product-iris-bezel-studs.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/iris-bezel-diamond-studs/primary-detail.webp",
+          "role": "primary",
+          "alt": "Iris Bezel Crystal Studs in polished bezel settings on neutral travertine (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-earrings-03--yellow-gold",
+          "sku": "AYR-E03-GT",
+          "options": {
+            "finish": "gold-tone"
+          },
+          "pricePaise": 149900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-earrings-03--rose-gold",
+          "sku": "AYR-E03-RT",
+          "options": {
+            "finish": "rose-tone"
+          },
+          "pricePaise": 149900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-earrings-03--white-gold",
+          "sku": "AYR-E03-ST",
+          "options": {
+            "finish": "silver-tone"
+          },
+          "pricePaise": 159900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-earrings-04",
+      "slug": "demo-earrings-04",
+      "name": "Maren Huggie Links",
+      "description": "Articulated double-hoop silhouettes with seamless hinged clasps for effortless daily wear.",
+      "category": "earrings",
+      "subcategory": "everyday",
+      "collections": ["everyday-gold"],
+      "tags": ["huggies", "everyday", "rose-tone", "minimal"],
+      "occasions": ["everyday"],
+      "gifting": ["birthday", "for-her"],
+      "finish": "rose-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 11,
+      "images": [
+        {
+          "fileName": "product-maren-huggie-links.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/maren-huggie-links/primary-detail.webp",
+          "role": "primary",
+          "alt": "Maren Huggie Links earrings in rose-tone interlocking links on ivory surface (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-earrings-04--rose-gold",
+          "sku": "AYR-E04-RT",
+          "options": {
+            "finish": "rose-tone"
+          },
+          "pricePaise": 119900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-earrings-04--yellow-gold",
+          "sku": "AYR-E04-GT",
+          "options": {
+            "finish": "gold-tone"
+          },
+          "pricePaise": 119900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-earrings-05",
+      "slug": "demo-earrings-05",
+      "name": "Vesper Faux-Pearl Chandeliers",
+      "description": "Cascading gold-tone tendrils balancing lustrous simulated pearls for fluid evening movement.",
+      "category": "earrings",
+      "subcategory": "drop",
+      "collections": ["modern-heirlooms", "bridal"],
+      "tags": ["drops", "faux-pearl", "bridal", "evening"],
+      "occasions": ["celebrations", "wedding"],
+      "gifting": ["anniversary"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 15,
+      "images": [
+        {
+          "fileName": "product-vesper-pearl-chandeliers.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/vesper-pearl-chandeliers/primary-detail.webp",
+          "role": "primary",
+          "alt": "Vesper Faux-Pearl Chandeliers in warm gold-tone finish on silk (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-earrings-05--standard",
+          "sku": "AYR-E05-GT",
+          "options": {
+            "finish": "gold-tone"
+          },
+          "pricePaise": 249900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-earrings-06",
+      "slug": "demo-earrings-06",
+      "name": "Clio Petit Hoops",
+      "description": "Tapered crescent hoops shaped for daily comfort and subtle light reflection.",
+      "category": "earrings",
+      "subcategory": "hoop",
+      "collections": ["everyday-gold"],
+      "tags": ["hoops", "petite", "everyday", "crescent"],
+      "occasions": ["everyday"],
+      "gifting": ["birthday"],
+      "finish": "polished",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 16,
+      "images": [
+        {
+          "fileName": "product-onda-hoops.webp",
+          "sourceAsset": "products/product-onda-hoops.webp",
+          "role": "primary",
+          "alt": "Sculptural crescent gold-tone hoops on warm travertine surface"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-earrings-06--polished",
+          "sku": "AYR-E06-PL",
+          "options": {
+            "finish": "polished"
+          },
+          "pricePaise": 89900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-earrings-06--satin",
+          "sku": "AYR-E06-SA",
+          "options": {
+            "finish": "satin"
+          },
+          "pricePaise": 89900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-necklace-02",
+      "slug": "demo-necklace-02",
+      "name": "Elara Box Chain",
+      "description": "Smooth square-link box chain catching directional light along the collarbone.",
+      "category": "necklaces",
+      "subcategory": "chain",
+      "collections": ["everyday-gold"],
+      "tags": ["chain", "box-chain", "layering", "everyday"],
+      "occasions": ["everyday"],
+      "gifting": ["for-her", "birthday"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 12,
+      "images": [
+        {
+          "fileName": "product-elara-box-chain.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/elara-box-chain/primary-detail.webp",
+          "role": "primary",
+          "alt": "Elara Box Chain in polished gold-tone links over warm ivory linen (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-necklace-02--40-cm",
+          "sku": "AYR-N02-400MM",
+          "options": {
+            "lengthMm": 400
+          },
+          "pricePaise": 149900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-necklace-02--45-cm",
+          "sku": "AYR-N02-450MM",
+          "options": {
+            "lengthMm": 450
+          },
+          "pricePaise": 169900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-necklace-03",
+      "slug": "demo-necklace-03",
+      "name": "Lyra Duo Layering Set",
+      "description": "Pre-proportioned collar and matinee strands accented with simulated pearls, styled to wear together.",
+      "category": "necklaces",
+      "subcategory": "layering",
+      "collections": ["modern-heirlooms", "everyday-gold"],
+      "tags": ["layering", "duo", "faux-pearl", "necklace"],
+      "occasions": ["everyday", "celebrations"],
+      "gifting": ["for-her", "anniversary"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 13,
+      "images": [
+        {
+          "fileName": "lifestyle-layering-edit.webp",
+          "sourceAsset": "lifestyle/lifestyle-layering-edit.webp",
+          "role": "primary",
+          "alt": "Lyra Duo Layering Set double-strand chain necklace styling on ivory stone (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-necklace-03--40-cm",
+          "sku": "AYR-N03-400MM",
+          "options": {
+            "lengthMm": 400
+          },
+          "pricePaise": 219900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-necklace-03--45-cm",
+          "sku": "AYR-N03-450MM",
+          "options": {
+            "lengthMm": 450
+          },
+          "pricePaise": 239900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-necklace-04",
+      "slug": "demo-necklace-04",
+      "name": "Seraphina Rivière Collar",
+      "description": "Graduated brilliant-cut crystal stones articulated cleanly to trace the collarbone.",
+      "category": "necklaces",
+      "subcategory": "statement",
+      "collections": ["signature", "bridal"],
+      "tags": ["statement", "riviere", "crystal", "bridal"],
+      "occasions": ["wedding", "celebrations"],
+      "gifting": ["anniversary"],
+      "finish": "silver-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 17,
+      "images": [
+        {
+          "fileName": "product-seraphina-riviere-collar.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/seraphina-riviere-collar/primary-detail.webp",
+          "role": "primary",
+          "alt": "Seraphina Rivière Collar in silver-tone finish with graduated clear crystals (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-necklace-04--standard",
+          "sku": "AYR-N04-ST",
+          "options": {
+            "finish": "silver-tone"
+          },
+          "pricePaise": 449900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-necklace-05",
+      "slug": "demo-necklace-05",
+      "name": "Nora Halo Pendant",
+      "description": "Fine crystal cluster halo framed in softly bevelled champagne-tone metalwork.",
+      "category": "necklaces",
+      "subcategory": "pendant",
+      "collections": ["signature"],
+      "tags": ["pendant", "halo", "crystal", "gift"],
+      "occasions": ["everyday", "celebrations"],
+      "gifting": ["for-her", "birthday", "anniversary"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 18,
+      "images": [
+        {
+          "fileName": "lifestyle-layering-edit.webp",
+          "sourceAsset": "lifestyle/lifestyle-layering-edit.webp",
+          "role": "primary",
+          "alt": "Round crystal pendant on delicate gold-tone chain across linen"
+        },
+        {
+          "fileName": "occasion-everyday.webp",
+          "sourceAsset": "occasions/occasion-everyday.webp",
+          "role": "alternate",
+          "alt": "Halo crystal pendant worn effortlessly against champagne silk"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-necklace-05--yellow-gold",
+          "sku": "AYR-N05-GT",
+          "options": {
+            "finish": "gold-tone"
+          },
+          "pricePaise": 179900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-necklace-05--rose-gold",
+          "sku": "AYR-N05-RT",
+          "options": {
+            "finish": "rose-tone"
+          },
+          "pricePaise": 179900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-necklace-06",
+      "slug": "demo-necklace-06",
+      "name": "Talia Paperclip Link Chain",
+      "description": "Elongated geometric links crafted for modern charms or sleek everyday stacking.",
+      "category": "necklaces",
+      "subcategory": "chain",
+      "collections": ["everyday-gold"],
+      "tags": ["chain", "paperclip", "everyday", "modern"],
+      "occasions": ["everyday"],
+      "gifting": ["birthday"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 19,
+      "images": [
+        {
+          "fileName": "collection-everyday-gold.webp",
+          "sourceAsset": "collections/collection-everyday-gold.webp",
+          "role": "primary",
+          "alt": "Talia Paperclip Link Chain styled as warm everyday gold-tone necklace (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-necklace-06--40-cm",
+          "sku": "AYR-N06-400MM",
+          "options": {
+            "lengthMm": 400
+          },
+          "pricePaise": 119900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-necklace-06--45-cm",
+          "sku": "AYR-N06-450MM",
+          "options": {
+            "lengthMm": 450
+          },
+          "pricePaise": 134900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-bracelet-02",
+      "slug": "demo-bracelet-02",
+      "name": "Celine Sculpted Bangle",
+      "description": "Architectural oval cuff tailored with an invisible hinged clasp for smooth wrist comfort.",
+      "category": "bracelets",
+      "subcategory": "bangle",
+      "collections": ["everyday-gold", "signature"],
+      "tags": ["bangle", "oval-cuff", "sculpted", "gold-tone"],
+      "occasions": ["everyday", "celebrations"],
+      "gifting": ["for-her", "anniversary"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 20,
+      "images": [
+        {
+          "fileName": "product-celine-sculpted-bangle.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/celine-sculpted-bangle/primary-detail.webp",
+          "role": "primary",
+          "alt": "Celine Sculpted Bangle hinged oval cuff in warm metallic finish (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-bracelet-02--s",
+          "sku": "AYR-B02-S",
+          "options": {
+            "size": "s"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-bracelet-02--m",
+          "sku": "AYR-B02-M",
+          "options": {
+            "size": "m"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-bracelet-02--l",
+          "sku": "AYR-B02-L",
+          "options": {
+            "size": "l"
+          },
+          "pricePaise": 199900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-bracelet-03",
+      "slug": "demo-bracelet-03",
+      "name": "Alba Faux-Pearl Station Bracelet",
+      "description": "Fine rose-tone and gold-tone chain punctuated evenly with three lustrous simulated pearls.",
+      "category": "bracelets",
+      "subcategory": "chain",
+      "collections": ["modern-heirlooms"],
+      "tags": ["chain-bracelet", "faux-pearl", "station", "dainty"],
+      "occasions": ["everyday", "wedding"],
+      "gifting": ["for-her", "birthday"],
+      "finish": "rose-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 21,
+      "images": [
+        {
+          "fileName": "product-alba-pearl-station-bracelet.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/alba-pearl-station-bracelet/primary-detail.webp",
+          "role": "primary",
+          "alt": "Alba Faux-Pearl Station Bracelet on fine gold-tone chain (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-bracelet-03--rose-gold",
+          "sku": "AYR-B03-RT",
+          "options": {
+            "finish": "rose-tone"
+          },
+          "pricePaise": 149900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-bracelet-03--yellow-gold",
+          "sku": "AYR-B03-GT",
+          "options": {
+            "finish": "gold-tone"
+          },
+          "pricePaise": 149900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-bracelet-04",
+      "slug": "demo-bracelet-04",
+      "name": "Siena Rope Chain Bracelet",
+      "description": "Twisted rope-textured strand built for solitary wear or everyday watch stacking.",
+      "category": "bracelets",
+      "subcategory": "everyday",
+      "collections": ["everyday-gold"],
+      "tags": ["rope-chain", "everyday", "bracelet", "stacking"],
+      "occasions": ["everyday"],
+      "gifting": ["birthday", "for-her"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 22,
+      "images": [
+        {
+          "fileName": "product-siena-rope-chain-bracelet.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/siena-rope-chain-bracelet/primary-detail.webp",
+          "role": "primary",
+          "alt": "Siena Rope Chain Bracelet in warm gold-tone twisted link finish (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-bracelet-04--16-5-cm",
+          "sku": "AYR-B04-165MM",
+          "options": {
+            "lengthMm": 165
+          },
+          "pricePaise": 109900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-bracelet-04--17-5-cm",
+          "sku": "AYR-B04-175MM",
+          "options": {
+            "lengthMm": 175
+          },
+          "pricePaise": 119900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-bracelet-05",
+      "slug": "demo-bracelet-05",
+      "name": "Vogue Half-Bezel Crystal Line",
+      "description": "Slim alternating half-bezels set with luminous crystal stones for supple drape on slender wrists.",
+      "category": "bracelets",
+      "subcategory": "tennis",
+      "collections": ["signature", "bridal"],
+      "tags": ["tennis-bracelet", "crystal", "bezel", "gold-tone"],
+      "occasions": ["celebrations", "wedding"],
+      "gifting": ["anniversary", "for-her"],
+      "finish": "gold-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 23,
+      "images": [
+        {
+          "fileName": "product-vogue-half-bezel-line.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/vogue-half-bezel-diamond-line/primary-detail.webp",
+          "role": "primary",
+          "alt": "Vogue Half-Bezel Crystal Line bracelet on warm travertine stone (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-bracelet-05--16-5-cm",
+          "sku": "AYR-B05-165MM",
+          "options": {
+            "lengthMm": 165
+          },
+          "pricePaise": 299900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-bracelet-05--17-5-cm",
+          "sku": "AYR-B05-175MM",
+          "options": {
+            "lengthMm": 175
+          },
+          "pricePaise": 329900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-bracelet-06",
+      "slug": "demo-bracelet-06",
+      "name": "Aria Pavé Crest Bangle",
+      "description": "Knife-edge cuff finished along its upper crest with micro-set crystal pavé accents.",
+      "category": "bracelets",
+      "subcategory": "bangle",
+      "collections": ["modern-heirlooms", "signature"],
+      "tags": ["bangle", "pave", "rose-tone", "celebrations"],
+      "occasions": ["celebrations"],
+      "gifting": ["anniversary"],
+      "finish": "rose-tone",
+      "baseMaterial": null,
+      "plating": null,
+      "decorativeStones": [],
+      "specificationsVerified": false,
+      "featured": false,
+      "newArrival": false,
+      "bestsellerRank": 24,
+      "images": [
+        {
+          "fileName": "product-aria-pave-crest-bangle.webp",
+          "sourceAsset": "../sigma-creative-staging/photography/products/aria-pave-crest-bangle/primary-detail.webp",
+          "role": "primary",
+          "alt": "Aria Pavé Crest Bangle in warm rose-tone finish with crystal crest accents (illustrative studio preview)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "demo-bracelet-06--s",
+          "sku": "AYR-B06-S",
+          "options": {
+            "size": "s"
+          },
+          "pricePaise": 249900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        },
+        {
+          "id": "demo-bracelet-06--m",
+          "sku": "AYR-B06-M",
+          "options": {
+            "size": "m"
+          },
+          "pricePaise": 249900,
+          "currency": "INR",
+          "saleEnabled": false,
+          "initialAvailableStock": 0
+        }
+      ]
+    }
+  ]
+}
