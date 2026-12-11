@@ -147,7 +147,11 @@ const listFields = {
 
 export function createOrders({ now = Date.now, policy, mediaOrigins = [] } = {}) {
   async function checkout(input) {
-    return validateCartLines(input.lines, { includeSnapshots: true, mediaOrigins });
+    return validateCartLines(input.lines, {
+      includeSnapshots: true,
+      displayAccess: 'public',
+      mediaOrigins,
+    });
   }
 
   function incompleteQuote(validation) {
@@ -181,7 +185,10 @@ export function createOrders({ now = Date.now, policy, mediaOrigins = [] } = {})
 
   return {
     async validate(input) {
-      const validation = await validateCartLines(input.lines);
+      const validation = await validateCartLines(input.lines, {
+        displayAccess: 'public',
+        mediaOrigins,
+      });
       return { ...validation, lines: commerceLineDetails(validation.lines) };
     },
 

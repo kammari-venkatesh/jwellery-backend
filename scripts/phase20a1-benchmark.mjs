@@ -68,7 +68,18 @@ async function serve(backend, uri, size) {
     maxPoolSize: 10,
     waitQueueTimeoutMS: 3000,
     serverSelectionTimeoutMS: 5000,
+    monitorCommands: true,
   });
+  // Server-side command failures by command and error code, for attributing 5xx responses.
+  const unhandled = {};
+  const count = (key) => {
+    unhandled[key] = (unhandled[key] ?? 0) + 1;
+  };
+  const driver = mongoose.connection.getClient();
+  driver.on('commandFailed', ({ commandName, failure }) =>
+    count('db ' + commandName + ' ' + (failure?.codeName ?? failure?.code ?? failure?.name)),
+  );
+  driver.on('connectionCheckOutFailed', ({ reason }) => count('pool checkout ' + reason));
   const { createApp } = await moduleAt(backend, 'app.js');
   const { loadEnv } = await moduleAt(backend, 'config/env.js');
   const { checkCommerceStorage } = await moduleAt(backend, 'services/commerce/storage.js');
@@ -83,7 +94,16 @@ async function serve(backend, uri, size) {
   const app = createApp({
     config,
     authService,
-    logger: pino({ level: 'silent' }),
+    // Unhandled 5xx errors are counted by type (the handler logs no message or stack).
+    logger: pino(
+      { level: 'error' },
+      {
+        write(line) {
+          const { errorType, req } = JSON.parse(line);
+          count('http ' + (errorType ?? 'response') + ' ' + (req?.method ?? ''));
+        },
+      },
+    ),
     catalogueWrites: true,
     commerceWrites: true,
   });
@@ -111,23 +131,36 @@ async function serve(backend, uri, size) {
     const query = schema.parse({ query: Object.fromEntries(new URLSearchParams(qs)) }).query;
     const inline = discovery.loadPublicTaxonomy ? await discovery.loadPublicTaxonomy() : undefined;
     const { stages } = discovery.cataloguePipeline(query, inline);
+    // A deadline failure is a result to report, not a reason to stop the run.
     const time = async (read, runs = 5) => {
       const values = [];
+      const failures = {};
       for (let i = 0; i < runs; i++) {
         const start = performance.now();
-        await read();
-        values.push(performance.now() - start);
+        try {
+          await read();
+          values.push(performance.now() - start);
+        } catch (error) {
+          const name = error.codeName ?? error.code ?? error.name;
+          failures[name] = (failures[name] ?? 0) + 1;
+        }
       }
-      return Number(values.sort((a, b) => a - b)[Math.floor(runs / 2)].toFixed(1));
+      values.sort((a, b) => a - b);
+      return {
+        medianMs: values.length ? Number(values[Math.floor(values.length / 2)].toFixed(1)) : null,
+        failures,
+      };
     };
-    const dbMs = await time(() => Product.aggregate(stages).option({ maxTimeMS: 60_000 }));
-    const serviceMs = await time(() =>
-      discovery.listProducts(query, ['https://media.example.test']),
-    );
-    const explain = await Product.aggregate(stages).explain('executionStats');
+    // The uncapped DB time shows the true cost; the service call runs with the 3.5 s deadline.
+    const db = await time(() => Product.aggregate(stages).option({ maxTimeMS: 60_000 }));
+    const service = await time(() => discovery.listProducts(query, ['https://media.example.test']));
+    const explain = await Product.aggregate(stages)
+      .option({ maxTimeMS: 60_000 })
+      .explain('executionStats');
     return {
-      dbMedianMs: dbMs,
-      serviceMedianMs: serviceMs,
+      dbMedianMs: db.medianMs,
+      serviceMedianMs: service.medianMs,
+      serviceFailures: service.failures,
       docsExamined: sumKeys(explain, 'totalDocsExamined'),
       keysExamined: sumKeys(explain, 'totalKeysExamined'),
       slotBasedEngine: JSON.stringify(explain).includes('EQ_LOOKUP'),
@@ -138,7 +171,10 @@ async function serve(backend, uri, size) {
 
   process.on('message', async ({ type }) => {
     if (type === 'memory') process.send({ type, value: memory() });
-    else if (type === 'gc') {
+    else if (type === 'unhandled') {
+      process.send({ type, value: { ...unhandled } });
+      for (const key of Object.keys(unhandled)) delete unhandled[key];
+    } else if (type === 'gc') {
       globalThis.gc?.();
       await sleep(200);
       globalThis.gc?.();
@@ -176,11 +212,18 @@ async function startServer(backend, uri, size) {
     if (message.type === 'ready') ready(message);
     else pending.shift()?.(message.value);
   });
+  let exited = null;
+  child.once('exit', (code) => {
+    exited = new Error('Server child exited ' + code);
+    for (const done of pending.splice(0)) done({ error: exited.message });
+  });
   const ask = (type) =>
-    new Promise((done) => {
-      pending.push(done);
-      child.send({ type });
-    });
+    exited
+      ? Promise.reject(exited)
+      : new Promise((done) => {
+          pending.push(done);
+          child.send({ type });
+        });
   return { child, ask, ...(await started) };
 }
 
@@ -292,6 +335,7 @@ async function scenario(backend, rootUri, size, label, levels) {
         keysExaminedPerRequest: Math.round((after.scannedKeys - before.scannedKeys) / samples),
       },
       lingeringAggregations: await activeAggregations(mongo, database),
+      unhandledServerErrors: await server.ask('unhandled'),
       endpoints: Object.fromEntries(
         paths.concat('/admin/inventory/' + line.variantId + '/adjustments').flatMap((path) => {
           const rows = outcomes.filter((row) => row.path === path);
@@ -304,6 +348,10 @@ async function scenario(backend, rootUri, size, label, levels) {
                 meanBytes: Math.round(rows.reduce((n, row) => n + row.bytes, 0) / rows.length),
                 failures: rows.filter((row) => row.status !== 200).length,
                 http503: rows.filter((row) => row.status === 503).length,
+                statuses: rows.reduce((counts, row) => {
+                  counts[row.status] = (counts[row.status] ?? 0) + 1;
+                  return counts;
+                }, {}),
               },
             ],
           ];

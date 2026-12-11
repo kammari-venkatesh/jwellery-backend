@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+
 import { ERROR_CODES } from '../constants/api.js';
 import express from 'express';
 import pino from 'pino';
@@ -216,6 +218,19 @@ describe('error handler', () => {
     const response = await request(appThatThrows(failure, log)).get('/boom').expect(503);
     expect(response.body.error.code).toBe('SERVICE_UNAVAILABLE');
     expect(response.text + lines.join('')).not.toContain('fixture infrastructure secret');
+  });
+
+  it('maps a real driver pool wait-queue timeout to 503 instead of 500', async () => {
+    // Phase 20A.1: the driver names this error 'MongoWaitQueueTimeoutError', which the
+    // handler previously missed, so pool saturation surfaced as HTTP 500.
+    const { WaitQueueTimeoutError } = createRequire(import.meta.url)('mongodb/lib/cmap/errors.js');
+    const failure = new WaitQueueTimeoutError('fixture pool detail', '127.0.0.1:1');
+    expect(failure).toBeInstanceOf(mongoose.mongo.MongoDriverError);
+    const lines = [];
+    const log = pino({ level: 'error' }, { write: (line) => lines.push(line) });
+    const response = await request(appThatThrows(failure, log)).get('/boom').expect(503);
+    expect(response.body.error.code).toBe('SERVICE_UNAVAILABLE');
+    expect(response.text + lines.join('')).not.toContain('fixture pool detail');
   });
 
   it('maps validation errors to 400 with field details', async () => {

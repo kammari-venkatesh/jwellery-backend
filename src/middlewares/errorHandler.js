@@ -34,7 +34,9 @@ function toApiError(error) {
     error instanceof MongoNetworkError ||
     error instanceof MongoOperationTimeoutError ||
     error instanceof MongoServerSelectionError ||
-    (error instanceof MongoDriverError && error.name === 'WaitQueueTimeoutError') ||
+    // The driver's pool wait-queue timeout reports its name as 'MongoWaitQueueTimeoutError'.
+    (error instanceof MongoDriverError &&
+      ['MongoWaitQueueTimeoutError', 'WaitQueueTimeoutError'].includes(error.name)) ||
     (error instanceof MongoServerError && error.code === 50)
   ) {
     return ApiError.serviceUnavailable('Database request was unavailable');

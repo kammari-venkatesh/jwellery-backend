@@ -13,12 +13,14 @@ import { AuthSession } from '../../models/AuthSession.js';
 import { Category } from '../../models/Category.js';
 import { CheckoutQuote } from '../../models/CheckoutQuote.js';
 import { CommerceOrder } from '../../models/CommerceOrder.js';
+import { CustomerCommerce } from '../../models/CustomerCommerce.js';
 import { Inventory } from '../../models/Inventory.js';
 import { PaymentEvent } from '../../models/PaymentEvent.js';
 import { Product } from '../../models/Product.js';
 import { ProductVariant } from '../../models/ProductVariant.js';
 import { User } from '../../models/User.js';
 import { createAuthService } from '../../services/auth/authService.js';
+import { hashPassword } from '../../services/auth/password.js';
 import {
   catalogueControlCollection,
   catalogueModels,
@@ -33,6 +35,12 @@ import { silentLogger, testConfig } from '../helpers.js';
 const shop = 'http://localhost:5173';
 const adminOrigin = 'http://localhost:5174';
 const api = '/api/v1';
+const mediaOrigin = 'https://media.example.test';
+const photo = {
+  url: mediaOrigin + '/jewellery.webp',
+  alt: 'A test jewellery piece',
+  role: 'primary',
+};
 const delivery = {
   line1: 'Fixture Private Lane',
   line2: 'Private Suite',
@@ -191,7 +199,7 @@ describe('Phase 17 commerce using an isolated replica set', () => {
     if (!ready)
       throw new Error('Phase 17 live tests require a disposable replica set with declared indexes');
 
-    config = testConfig({ AUTH_RATE_LIMIT_MAX: '100' });
+    config = testConfig({ AUTH_RATE_LIMIT_MAX: '100', CATALOGUE_MEDIA_ORIGINS: mediaOrigin });
     authService = createAuthService({ adminTotpKey: randomBytes(32) });
     for (const name of ['alice', 'bob', 'admin']) {
       const account = await User.create({
@@ -714,6 +722,417 @@ describe('Phase 17 commerce using an isolated replica set', () => {
     }
     await admin('/' + unshipped.id + '/fulfilment', { action: 'prepare' }).expect(409);
     expect(await balance(unshippedItem)).toMatchObject({ availableStock: 1, reservedStock: 0 });
+  });
+
+  async function displayCustomer() {
+    const password = 'isolated display fixture password';
+    const user = await User.create({
+      email: 'display-' + randomUUID() + '@example.test',
+      fullName: 'Display Tester',
+      passwordHash: await hashPassword(password),
+      emailVerifiedAt: new Date(),
+    });
+    const credentials = { email: user.email, password };
+    const signIn = async () =>
+      (await send('post', '/auth/login', credentials).expect(200)).headers['set-cookie'][0].split(
+        ';',
+      )[0];
+    return { user, signIn };
+  }
+
+  async function saveDisplayItem(item, cookie) {
+    await send('post', '/me/cart/items', item.line, { cookies: cookie }).expect(200);
+    const path = '/me/wishlist/items/' + item.line.productId;
+    await send('put', path, undefined, { cookies: cookie }).expect(200);
+    await send('put', path, undefined, { cookies: cookie }).expect(200);
+  }
+
+  it('resolves an existing bag on a new device and keeps two variants and one wishlist entry', async () => {
+    const { user, signIn } = await displayCustomer();
+    const firstDevice = await signIn();
+    const first = await inventory(13, 129950);
+    const product = await Product.findById(first.productId);
+    product.set({
+      name: 'Celeste Earrings',
+      slug: 'celeste-earrings',
+      images: [photo],
+      publishedAt: new Date(),
+    });
+    await product.save();
+    const second = await ProductVariant.create({
+      publicId: 'commerce-display-second-variant',
+      productId: first.productId,
+      pricePaise: 140075,
+      status: 'active',
+      saleEnabled: true,
+      sku: 'NOT-A-DISPLAY-LABEL',
+      options: {
+        finish: 'polished',
+        size: '2',
+        lengthMm: 40,
+        other: [{ name: 'stone-tone', value: 'blue' }],
+      },
+    });
+    await Inventory.create({ variantId: second._id, availableStock: 4 });
+    await saveDisplayItem(first, firstDevice);
+    const secondLine = { ...first.line, variantId: second.publicId };
+    const mutation = await send('post', '/me/cart/items', secondLine, {
+      cookies: firstDevice,
+    }).expect(200);
+    expect(mutation.body.data.cart.lines[1]).not.toHaveProperty('display');
+    const stored = await CustomerCommerce.collection.findOne({ customerId: user._id });
+    expect(stored.lines).toEqual([first.line, secondLine]);
+    expect(stored.wishlist).toHaveLength(1);
+    expect(Object.keys(stored.wishlist[0]).sort()).toEqual(['addedAt', 'productId']);
+
+    const secondDevice = await signIn();
+    expect(secondDevice).not.toBe(firstDevice);
+    const { body, headers } = await get('/me/cart', { cookies: secondDevice }).expect(200);
+    const display = { name: 'Celeste Earrings', slug: 'celeste-earrings', image: photo };
+    expect(headers['cache-control']).toBe('no-store');
+    expect(body.data.cart).toEqual({
+      revision: stored.revision,
+      valid: true,
+      currency: 'INR',
+      merchandiseSubtotalPaise: 270025,
+      limits: { lineQuantity: 10, lineCount: 50 },
+      lines: [
+        {
+          ...first.line,
+          status: 'available',
+          unitPricePaise: 129950,
+          availableQuantity: 10,
+          display,
+          variantDescription: 'matte',
+        },
+        {
+          ...secondLine,
+          status: 'available',
+          unitPricePaise: 140075,
+          availableQuantity: 4,
+          display,
+          variantDescription: 'polished · Size 2 · 40 mm · stone tone: blue',
+        },
+      ],
+    });
+    const saved = await get('/me/wishlist', { cookies: secondDevice }).expect(200);
+    expect(saved.body.data.wishlist.items).toEqual([
+      {
+        productId: first.line.productId,
+        addedAt: expect.any(String),
+        status: 'available',
+        product: { id: first.line.productId, slug: display.slug, name: display.name },
+        display,
+      },
+    ]);
+    await get('/me/cart').expect(401);
+    const otherBag = await get('/me/cart', { cookies: cookies.bob }).expect(200);
+    const otherWishlist = await get('/me/wishlist', { cookies: cookies.bob }).expect(200);
+    expect(
+      otherBag.body.data.cart.lines.some(({ productId }) => productId === first.line.productId),
+    ).toBe(false);
+    expect(
+      otherWishlist.body.data.wishlist.items.some(
+        ({ productId }) => productId === first.line.productId,
+      ),
+    ).toBe(false);
+    await send(
+      'patch',
+      '/me/cart/items/' + first.line.variantId,
+      { quantity: 2 },
+      { cookies: cookies.bob },
+    ).expect(404);
+  });
+
+  it('shows an owned formerly published name and clears links and images for hidden or missing items', async () => {
+    const { signIn } = await displayCustomer();
+    const cookie = await signIn();
+    const item = await inventory(3);
+    await Product.updateOne({ _id: item.productId }, { publishedAt: new Date(), images: [photo] });
+    await saveDisplayItem(item, cookie);
+    const owned = async () => {
+      const cart = await get('/me/cart', { cookies: cookie }).expect(200);
+      const wishlist = await get('/me/wishlist', { cookies: cookie }).expect(200);
+      return [cart.body.data.cart.lines[0], wishlist.body.data.wishlist.items[0]];
+    };
+
+    await ProductVariant.updateOne({ _id: item.variantRef }, { saleEnabled: false });
+    let [line, saved] = await owned();
+    expect(line).toMatchObject({
+      status: 'unavailable',
+      unitPricePaise: null,
+      variantDescription: 'matte',
+      display: { name: 'Fixture Original', slug: item.line.productId, image: photo },
+    });
+    expect(saved).toMatchObject({ status: 'sold-out', display: line.display });
+
+    await Product.updateOne({ _id: item.productId }, { status: 'archived' });
+    [line, saved] = await owned();
+    const nameOnly = { name: 'Fixture Original', slug: null, image: null };
+    expect(line).toMatchObject({
+      status: 'unavailable',
+      unitPricePaise: null,
+      display: nameOnly,
+      variantDescription: null,
+    });
+    expect(saved).toMatchObject({ status: 'archived', product: null, display: nameOnly });
+
+    await Product.updateOne({ _id: item.productId }, { $unset: { publishedAt: 1 } });
+    expect((await owned()).map(({ display }) => display)).toEqual([null, null]);
+
+    // Simulate inaccurate persisted data without granting it public visibility.
+    await Product.updateOne(
+      { _id: item.productId },
+      { status: 'draft', publishedAt: new Date(), name: 'Private draft' },
+    );
+    [line, saved] = await owned();
+    expect(line).toMatchObject({ status: 'unavailable', display: null, variantDescription: null });
+    expect(saved).toMatchObject({ status: 'unavailable', product: null, display: null });
+
+    await Product.deleteOne({ _id: item.productId });
+    [line, saved] = await owned();
+    expect(line).toMatchObject({
+      productId: item.line.productId,
+      variantId: item.line.variantId,
+      status: 'removed',
+      display: null,
+      variantDescription: null,
+    });
+    expect(saved).toMatchObject({
+      productId: item.line.productId,
+      status: 'removed',
+      product: null,
+      display: null,
+    });
+  });
+
+  it('enriches read-only checkout using current paise without exposing hidden or mismatched catalogue data', async () => {
+    const item = await inventory(4, 125050);
+    const hidden = await inventory(6);
+    await Product.updateOne(
+      { _id: hidden.productId },
+      { status: 'archived', publishedAt: new Date(), name: 'Private archived label' },
+    );
+    await Product.collection.updateOne(
+      { _id: item.productId },
+      {
+        $set: {
+          images: [
+            { ...photo, url: 'https://unapproved.example.test/no.webp' },
+            { ...photo, url: mediaOrigin + '/no.webp?token=private' },
+            { ...photo, url: mediaOrigin + '/detail.webp', role: 'detail' },
+            { ...photo, internalTag: 'private-metadata' },
+          ],
+        },
+      },
+    );
+    const wrongVariant = await inventory(3);
+    const productionLike = createApp({
+      config,
+      authService,
+      logger: silentLogger,
+      commerceWrites: true,
+    });
+    const results = async (path, lines, cookie) =>
+      (
+        await send('post', path, checkout(lines), {
+          target: productionLike,
+          cookies: cookie,
+        }).expect(200)
+      ).body.data;
+    const two = { ...item.line, quantity: 2 };
+    const validation = (await results('/checkout/validate', [two])).validation;
+    expect(validation).toMatchObject({
+      valid: true,
+      merchandiseSubtotalPaise: 250100,
+      currency: 'INR',
+    });
+    expect(validation.lines).toEqual([
+      {
+        ...two,
+        status: 'available',
+        unitPricePaise: 125050,
+        availableQuantity: 4,
+        display: { name: 'Fixture Original', slug: item.line.productId, image: photo },
+        variantDescription: 'matte',
+      },
+    ]);
+    await ProductVariant.updateOne({ _id: item.variantRef }, { pricePaise: 125099 });
+    const quoteCount = await CheckoutQuote.countDocuments();
+    const before = await balance(item);
+    const quote = (await results('/checkout/quote', [two], cookies.alice)).quote;
+    expect(quote).toMatchObject({
+      status: 'incomplete',
+      quoteId: null,
+      totals: {
+        merchandiseSubtotalPaise: 250198,
+        payablePaise: null,
+        currency: 'INR',
+      },
+      lines: [{ ...validation.lines[0], unitPricePaise: 125099 }],
+    });
+    const mixed = [two, hidden.line, { ...wrongVariant.line, productId: 'missing-product' }];
+    const authQuote = (await results('/checkout/quote', mixed, cookies.alice)).quote;
+    expect(authQuote.lines[1]).toMatchObject({
+      status: 'unavailable',
+      display: null,
+      variantDescription: null,
+    });
+    expect(authQuote.lines[2]).toMatchObject({
+      status: 'removed',
+      display: null,
+      variantDescription: null,
+    });
+    const mismatch = (
+      await results('/checkout/validate', [
+        { ...wrongVariant.line, productId: item.line.productId },
+      ])
+    ).validation;
+    expect(mismatch.lines[0]).toMatchObject({
+      status: 'removed',
+      display: null,
+      variantDescription: null,
+    });
+    await Product.collection.updateOne(
+      { _id: item.productId },
+      {
+        $set: {
+          images: [
+            { ...photo, url: 'https://unapproved.example.test/no.webp' },
+            { ...photo, url: mediaOrigin + '/no.webp#private' },
+          ],
+        },
+      },
+    );
+    const rejectMedia = (await results('/checkout/validate', [two])).validation;
+    expect(rejectMedia.lines[0].display).toEqual({
+      name: 'Fixture Original',
+      slug: item.line.productId,
+      image: null,
+    });
+    expect(await CheckoutQuote.countDocuments()).toBe(quoteCount);
+    expect(await balance(item)).toEqual(before);
+    await send(
+      'post',
+      '/orders',
+      { quoteId: makeKey() },
+      {
+        cookies: cookies.alice,
+        target: productionLike,
+        key: makeKey(),
+      },
+    ).expect(503);
+  });
+
+  it('keeps live query counts constant through the supported bag, wishlist and checkout sizes', async () => {
+    const { user, signIn } = await displayCustomer();
+    const cookie = await signIn();
+    const products = Array.from({ length: 200 }, (_, i) => ({
+      _id: new mongoose.Types.ObjectId(),
+      publicId: 'display-query-fixture-' + i,
+      slug: 'display-query-fixture-' + i,
+      name: 'A synthetic item ' + i,
+      status: 'active',
+      categoryId: root._id,
+      images: [photo],
+    }));
+    const variants = products.map(({ _id, publicId }) => ({
+      _id: new mongoose.Types.ObjectId(),
+      publicId: publicId + '-variant',
+      productId: _id,
+      status: 'active',
+      saleEnabled: true,
+      pricePaise: 10025,
+      currency: 'INR',
+      optionKey: 'matte',
+      options: { finish: 'matte' },
+    }));
+    await Product.collection.insertMany(products);
+    await ProductVariant.collection.insertMany(variants);
+    await Inventory.collection.insertMany(
+      variants.map(({ _id }) => ({ variantId: _id, availableStock: 1, reservedStock: 0 })),
+    );
+    const lines = products.slice(0, 50).map(({ publicId }, i) => ({
+      productId: publicId,
+      variantId: variants[i].publicId,
+      quantity: 1,
+    }));
+    const wishlist = products.map(({ publicId }) => ({ productId: publicId, addedAt: new Date() }));
+    const changes = [];
+    const displayApp = createApp({
+      config,
+      authService,
+      logger: silentLogger,
+      commerceWrites: true,
+    });
+    for (const [lineCount, wishCount] of [
+      [1, 1],
+      [50, 200],
+    ]) {
+      await CustomerCommerce.collection.updateOne(
+        { customerId: user._id },
+        {
+          $set: {
+            lines: lines.slice(0, lineCount),
+            wishlist: wishlist.slice(0, wishCount),
+            addresses: [],
+            revision: 1,
+          },
+        },
+        { upsert: true },
+      );
+      const requests = [
+        ['cart', () => get('/me/cart', { cookies: cookie }), 'lines', lineCount, 7],
+        ['wishlist', () => get('/me/wishlist', { cookies: cookie }), 'items', wishCount, 4],
+        [
+          'validation',
+          () => send('post', '/checkout/validate', checkout(lines.slice(0, lineCount))),
+          'lines',
+          lineCount,
+          4,
+        ],
+        [
+          'quote',
+          () =>
+            send('post', '/checkout/quote', checkout(lines.slice(0, lineCount)), {
+              target: displayApp,
+            }),
+          'lines',
+          lineCount,
+          4,
+        ],
+      ];
+      for (const [resource, run, field, count, expected] of requests) {
+        const commands = [];
+        const previous = mongoose.get('debug');
+        mongoose.set('debug', (collection, operation) =>
+          commands.push(collection + '.' + operation),
+        );
+        let response;
+        try {
+          response = await run().expect(200);
+        } finally {
+          mongoose.set('debug', previous ?? false);
+        }
+        expect(commands, resource).toHaveLength(expected);
+        expect(new Set(commands).size, resource).toBe(expected);
+        const envelope = response.body;
+        const data = envelope.data[resource];
+        expect(data[field]).toHaveLength(count);
+        expect(data[field].every((row) => row.display.image.url === photo.url)).toBe(true);
+        const size = Buffer.byteLength(JSON.stringify(envelope));
+        data[field] = data[field].map(
+          ({ display: _display, variantDescription: _description, ...legacy }) => legacy,
+        );
+        changes.push({
+          resource,
+          count,
+          operations: commands.length,
+          extraBytes: size - Buffer.byteLength(JSON.stringify(envelope)),
+        });
+      }
+    }
+    process.stdout.write('COMMERCE_DISPLAY_IO ' + JSON.stringify(changes) + '\n');
   });
 
   it('omits checkout PII and capabilities from request logs and limits guest lookups', async () => {

@@ -69,44 +69,56 @@ export async function listStock(query) {
     ProductVariant,
     [
       { $match: query.status ? { status: query.status } : {} },
+      // Adjacent pipeline-less joins run in the slot-based engine (Phase 20A.1); a
+      // sub-pipeline or a stage between them would force per-variant classic lookups.
       {
         $lookup: {
           from: Product.collection.name,
           localField: 'productId',
           foreignField: '_id',
           as: 'product',
-          pipeline: [{ $project: { _id: 0, publicId: 1 } }],
         },
       },
-      { $unwind: '$product' },
       {
         $lookup: {
           from: Inventory.collection.name,
           localField: '_id',
           foreignField: 'variantId',
           as: 'stock',
-          pipeline: [
-            {
-              $project: {
-                _id: 0,
-                availableStock: 1,
-                reservedStock: 1,
-                updatedAt: 1,
-                lastAdjustment: 1,
-              },
-            },
-          ],
         },
       },
-      { $project: { _id: 0, publicId: 1, product: 1, stock: { $first: '$stock' } } },
+      // Variants without a product stay excluded from rows and totals.
+      { $match: { 'product.0': { $exists: true } } },
+      {
+        $project: {
+          _id: 0,
+          publicId: 1,
+          // A nested projection on the joined array would apply per element.
+          productPublicId: { $first: '$product.publicId' },
+          stock: {
+            $first: {
+              $map: {
+                input: '$stock',
+                as: 'row',
+                in: {
+                  availableStock: '$$row.availableStock',
+                  reservedStock: '$$row.reservedStock',
+                  updatedAt: '$$row.updatedAt',
+                  lastAdjustment: '$$row.lastAdjustment',
+                },
+              },
+            },
+          },
+        },
+      },
     ],
     { publicId: 1 },
     query,
   );
   return {
     data: {
-      items: rows.map(({ publicId, product, stock }) =>
-        stockResponse(publicId, stock, product.publicId),
+      items: rows.map(({ publicId, productPublicId, stock }) =>
+        stockResponse(publicId, stock, productPublicId),
       ),
     },
     meta,

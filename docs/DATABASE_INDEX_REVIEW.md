@@ -32,14 +32,14 @@ The live migration test uses an empty synthetic database, then checks a read-onl
 
 Phase 20A.1 changes **no index definitions**. The rewritten discovery pipeline uses existing indexes. These plans were captured on MongoDB 8.2.6 with the 20,000-product synthetic dataset:
 
-| Access                                                                | Engine and strategy                      | Index                                           |
-| --------------------------------------------------------------------- | ---------------------------------------- | ----------------------------------------------- |
-| Public product match (unscoped)                                       | SBE `IXSCAN` + `FETCH`                   | `status_1_publicId_1`                           |
-| Public product match with `categoryScope` (pushed down by identifier) | SBE `IXSCAN` + `FETCH`                   | `categoryId_1_status_1__id_1`                   |
-| `subcategoryScope` / `collectionScope` push-down                      | Planner choice                           | `subcategoryId_1_status_1__id_1` / `collectionIds_1_status_1__id_1` |
-| Product → variants join                                               | SBE `EQ_LOOKUP`, `IndexedLoopJoin`       | `productId_1_optionKey_1` (unique; `productId` prefix) |
-| Variant → inventory join                                              | SBE `EQ_LOOKUP`, `IndexedLoopJoin`       | `variantId_1` (unique)                          |
-| Active categories / collections (one bounded read per listing)        | Classic find on small collections        | Collection scan of the small taxonomy collections; the result is capped at 501 rows |
+| Access                                                                | Engine and strategy                | Index                                                                               |
+| --------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------- |
+| Public product match (unscoped)                                       | SBE `IXSCAN` + `FETCH`             | `status_1_publicId_1`                                                               |
+| Public product match with `categoryScope` (pushed down by identifier) | SBE `IXSCAN` + `FETCH`             | `categoryId_1_status_1__id_1`                                                       |
+| `subcategoryScope` / `collectionScope` push-down                      | Planner choice                     | `subcategoryId_1_status_1__id_1` / `collectionIds_1_status_1__id_1`                 |
+| Product → variants join                                               | SBE `EQ_LOOKUP`, `IndexedLoopJoin` | `productId_1_optionKey_1` (unique; `productId` prefix)                              |
+| Variant → inventory join                                              | SBE `EQ_LOOKUP`, `IndexedLoopJoin` | `variantId_1` (unique)                                                              |
+| Active categories / collections (one bounded read per listing)        | Classic find on small collections  | Collection scan of the small taxonomy collections; the result is capped at 501 rows |
 
 No collection scan was observed on products, variants or inventory at any dataset size. The variant join examines every variant of each candidate product, including archived ones, and its stock rows. That is why `totalDocsExamined` rises (for example 838 → 2,112 at 100 products for the filtered browse) while execution time falls 3–6×. The slot-based engine runs these index probes far more cheaply than the classic per-document `$lookup` sub-pipeline.
 

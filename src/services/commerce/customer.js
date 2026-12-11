@@ -10,6 +10,7 @@ import { ApiError } from '../../utils/ApiError.js';
 import { limits } from '../../validation/commerce.js';
 import { digestSecret } from '../auth/secrets.js';
 import { validateCartLines } from '../catalogue/cartValidation.js';
+import { publicProductDisplay, retainedProductDisplay } from '../catalogue/display.js';
 import { commerceLineDetails } from './lineDetails.js';
 import { commerceConflict, commerceTransaction } from './storage.js';
 
@@ -21,9 +22,15 @@ const lineDto = ({ productId, variantId, quantity }) => ({ productId, variantId,
 const emptyCart = { lines: [], valid: true, merchandiseSubtotalPaise: 0, currency: 'INR' };
 const sortKey = (left, right) => (left < right ? -1 : Number(left > right));
 
-async function bag(state, session) {
+async function bag(state, session, mediaOrigins) {
   const lines = state.lines.map(lineDto);
-  const validation = lines.length ? await validateCartLines(lines, { session }) : emptyCart;
+  const validation = lines.length
+    ? await validateCartLines(lines, {
+        session,
+        displayAccess: mediaOrigins ? 'owned' : undefined,
+        mediaOrigins,
+      })
+    : emptyCart;
   return {
     ...validation,
     lines: commerceLineDetails(validation.lines),
@@ -32,7 +39,7 @@ async function bag(state, session) {
   };
 }
 
-async function wishlistProducts(productIds, session) {
+async function wishlistProducts(productIds, session, includeDisplay = false) {
   if (!productIds.length) return new Map();
   const rows = await Product.aggregate([
     { $match: { publicId: { $in: productIds } } },
@@ -93,6 +100,7 @@ async function wishlistProducts(productIds, session) {
         slug: 1,
         status: 1,
         demonstration: 1,
+        ...(includeDisplay ? { images: 1, publishedAt: 1 } : {}),
         published: {
           $and: [
             { $gt: [{ $size: '$category' }, 0] },
@@ -121,10 +129,11 @@ function savedStatus(row) {
   return row.available ? 'available' : 'sold-out';
 }
 
-async function wishlist(state, session) {
+async function wishlist(state, session, mediaOrigins) {
   const products = await wishlistProducts(
     state.wishlist.map(({ productId }) => productId),
     session,
+    Boolean(mediaOrigins),
   );
   return {
     items: state.wishlist.map(({ productId, addedAt }) => {
@@ -136,6 +145,13 @@ async function wishlist(state, session) {
         addedAt,
         status,
         product: published ? { id: productId, slug: row.slug, name: row.name } : null,
+        ...(mediaOrigins
+          ? {
+              display: published
+                ? publicProductDisplay(row, mediaOrigins)
+                : retainedProductDisplay(row),
+            }
+          : {}),
       };
     }),
     revision: state.revision,
@@ -275,11 +291,11 @@ function mergeBagAction(groups) {
   };
 }
 
-export function createCustomerCommerce(now = Date.now) {
+export function createCustomerCommerce(now = Date.now, { mediaOrigins = [] } = {}) {
   const mutate = (id, response, action, receipt) => modify(id, { action, response, receipt }, now);
   return {
     async getBag(id) {
-      return bag(stateOf(await record(id)));
+      return bag(stateOf(await record(id)), undefined, mediaOrigins);
     },
     addLine(id, input) {
       return mutate(id, bag, async (state, session) => {
@@ -325,7 +341,7 @@ export function createCustomerCommerce(now = Date.now) {
     },
 
     async getWishlist(id) {
-      return wishlist(stateOf(await record(id)));
+      return wishlist(stateOf(await record(id)), undefined, mediaOrigins);
     },
     setSaved(id, productId, saved) {
       return mutate(id, wishlist, async (state, session) => {

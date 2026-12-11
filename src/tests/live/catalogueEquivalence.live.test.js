@@ -13,11 +13,13 @@ import {
   loadPublicTaxonomy,
   TAXONOMY_INLINE_LIMIT,
 } from '../../services/catalogue/discovery.js';
+import { listStock } from '../../services/catalogue/inventory.js';
 import { MAX_VARIANTS } from '../../services/catalogue/shared.js';
 import { catalogueModels } from '../../services/catalogue/writeStorage.js';
 import { productListInput, productSearchInput } from '../../validation/catalogue.js';
 import { silentLogger } from '../helpers.js';
 import * as reference from './reference/phase20aDiscovery.js';
+import * as referenceStock from './reference/phase20aInventory.js';
 
 const origins = ['https://media.example.test'];
 const { ObjectId } = mongoose.Types;
@@ -291,6 +293,41 @@ describe('Phase 20A.1 catalogue query equivalence against disposable MongoDB', (
       expect(ids.length).toBeLessThanOrEqual(MAX_VARIANTS);
       expect(ids).toStrictEqual([...ids].sort());
     }
+  });
+
+  it('matches the Phase 20A admin stock list, including orphaned variants', async () => {
+    await reset();
+    await seedCatalogue(mongoose.connection.db, 61, 150);
+    // Variants whose product no longer exists must stay out of rows and totals.
+    const orphans = Array.from({ length: 7 }, (_, i) => ({
+      _id: new ObjectId(),
+      productId: new ObjectId(),
+      publicId: 'orphan-' + i,
+      optionKey: String(i),
+      status: i % 2 ? 'active' : 'archived',
+      pricePaise: 500,
+      currency: 'INR',
+    }));
+    await mongoose.connection.db.collection('productvariants').insertMany(orphans);
+    await mongoose.connection.db
+      .collection('inventories')
+      .insertOne({ variantId: orphans[0]._id, availableStock: 3, reservedStock: 0 });
+    let compared = 0;
+    for (const status of [undefined, 'active', 'archived', 'draft']) {
+      for (const [page, pageSize] of [
+        [1, 1],
+        [1, 24],
+        [2, 24],
+        [3, 7],
+        [50, 48],
+      ]) {
+        const query = { page, pageSize, ...(status ? { status } : {}) };
+        const expected = await referenceStock.listStock(query);
+        expect(await listStock(query), JSON.stringify(query)).toStrictEqual(expected);
+        compared += expected.data.items.length;
+      }
+    }
+    expect(compared).toBeGreaterThan(100);
   });
 
   it('pushes taxonomy scope into the indexed product match', async () => {

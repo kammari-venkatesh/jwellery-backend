@@ -2,6 +2,8 @@
 
 **READY_FOR_REVIEW** for this backend change set. Production import or release requires the owner decisions and operating controls listed below.
 
+> **Phase 20A.1 follow-up (2026-12-11):** the 20,000-product timeouts, the pool-saturation HTTP 500s and the slow admin stock list have been addressed. See [Phase 20A.1 handover](./PHASE20A1_HANDOVER.md). Two statements below are superseded by measurement. The 269 MiB peak RSS included the in-process load generator. "Known driver unavailability produces sanitized 503" did not hold for pool wait-queue timeouts until 20A.1.
+
 ## Implemented
 
 - Redacted raw request URLs from Pino access and child logs. Matched route patterns preserve correlation. Malformed Express parameter encoding maps to structured 400. Common MongoDB network, checkout and execution timeouts map to sanitized 503. HTTP and DB wait bounds protect stalled work.

@@ -259,7 +259,9 @@ export function buildCommerceRoutes({
     mediaOrigins: config.catalogue.mediaOrigins,
   });
   const payments = createPayments({ policy, now: commerceClock });
-  const customer = createCustomerCommerce(commerceClock);
+  const customer = createCustomerCommerce(commerceClock, {
+    mediaOrigins: config.catalogue.mediaOrigins,
+  });
   const ready = async (_req, _res, next) => {
     if (!(typeof commerceWrites === 'function' ? await commerceWrites() : commerceWrites))
       throw commerceUnavailable();

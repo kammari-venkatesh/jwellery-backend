@@ -1,0 +1,6126 @@
+{
+  "hardware": {
+    "arch": "arm64",
+    "cpu": "Apple M5",
+    "parallelism": 10,
+    "ramBytes": 17179869184,
+    "node": "v24.21.0"
+  },
+  "note": "Final Phase 20A.1 curve. 10,000-product rows from a separate re-run (rerun10k) because the curve run coincided with host load average 9-15 from other agents. Baseline = frozen Phase 20A tree; candidate = Phase 20A.1 tree.",
+  "hostLoad": {
+    "curve": [
+      "17:53  up  8:58, 1 user, load averages: 8.95 7.94 5.48",
+      "18:03  up  9:09, 1 user, load averages: 12.32 15.23 11.46"
+    ],
+    "rerun10k": [
+      "18:05  up  9:10, 1 user, load averages: 4.30 12.09 10.58",
+      "18:06  up  9:12, 1 user, load averages: 7.00 10.77 10.22"
+    ]
+  },
+  "series": [
+    {
+      "size": 100,
+      "label": "baseline",
+      "startMemory": {
+        "rss": 117,
+        "heapUsed": 31,
+        "heapTotal": 62,
+        "external": 21,
+        "arrayBuffers": 18,
+        "peakRss": 117
+      },
+      "cold": {
+        "latency": 33.08,
+        "status": 200
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 13.1,
+          "serviceMedianMs": 12.7,
+          "serviceFailures": {},
+          "docsExamined": 838,
+          "keysExamined": 997,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 4.7,
+          "serviceMedianMs": 5,
+          "serviceFailures": {},
+          "docsExamined": 246,
+          "keysExamined": 257,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 188.01,
+          "latency": {
+            "count": 24,
+            "p50": 2.68,
+            "p95": 13.71
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 132,
+            "heapUsed": 40,
+            "heapTotal": 67,
+            "external": 21,
+            "arrayBuffers": 18,
+            "peakRss": 131
+          },
+          "mongod": {
+            "cpuSeconds": 0.09,
+            "residentMiB": 385,
+            "cacheMiB": 351,
+            "docsExaminedPerRequest": 275,
+            "keysExaminedPerRequest": 260
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {},
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 13.71,
+              "p95": 15.45,
+              "meanBytes": 4439,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 5.57,
+              "p95": 5.97,
+              "meanBytes": 4061,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 1.52,
+              "p95": 2.46,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 2.3,
+              "p95": 4.35,
+              "meanBytes": 2076,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 10.43,
+              "p95": 10.99,
+              "meanBytes": 2576,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 2.26,
+              "p95": 5.05,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 1.47,
+              "p95": 5.35,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 1.63,
+              "p95": 2.68,
+              "meanBytes": 3839,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 524.46,
+          "latency": {
+            "count": 80,
+            "p50": 11.43,
+            "p95": 37.58
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 136,
+            "heapUsed": 45,
+            "heapTotal": 69,
+            "external": 22,
+            "arrayBuffers": 19,
+            "peakRss": 136
+          },
+          "mongod": {
+            "cpuSeconds": 0.52,
+            "residentMiB": 392,
+            "cacheMiB": 351,
+            "docsExaminedPerRequest": 249,
+            "keysExaminedPerRequest": 235
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 4,
+            "db abortTransaction NoSuchTransaction": 4
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 31.64,
+              "p95": 40.73,
+              "meanBytes": 4439,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 13.94,
+              "p95": 20.31,
+              "meanBytes": 4061,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 4.39,
+              "p95": 6.75,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 8.89,
+              "p95": 14.79,
+              "meanBytes": 2076,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 23.59,
+              "p95": 37.58,
+              "meanBytes": 2694,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 11.43,
+              "p95": 19.86,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 4.31,
+              "p95": 11.01,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 8.23,
+              "p95": 21.84,
+              "meanBytes": 3839,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 25.04,
+              "p95": 56.79,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 403.32,
+          "latency": {
+            "count": 200,
+            "p50": 21.88,
+            "p95": 138.43,
+            "p99": 230.91
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 168,
+            "heapUsed": 46,
+            "heapTotal": 105,
+            "external": 24,
+            "arrayBuffers": 21,
+            "peakRss": 168
+          },
+          "mongod": {
+            "cpuSeconds": 1.28,
+            "residentMiB": 400,
+            "cacheMiB": 351,
+            "docsExaminedPerRequest": 245,
+            "keysExaminedPerRequest": 231
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 75,
+            "db abortTransaction NoSuchTransaction": 75
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 33,
+              "p95": 63.65,
+              "meanBytes": 4439,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 14.93,
+              "p95": 56.94,
+              "meanBytes": 4061,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 7.22,
+              "p95": 24.35,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 14.93,
+              "p95": 44.76,
+              "meanBytes": 2076,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 34.13,
+              "p95": 58.79,
+              "meanBytes": 2728,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 22.49,
+              "p95": 59.07,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 12.47,
+              "p95": 42.51,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 13.53,
+              "p95": 47.02,
+              "meanBytes": 3839,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 109.86,
+              "p95": 276.07,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 404.47,
+          "latency": {
+            "count": 400,
+            "p50": 35.75,
+            "p95": 341.68,
+            "p99": 752.48
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 239,
+            "heapUsed": 65,
+            "heapTotal": 178,
+            "external": 25,
+            "arrayBuffers": 22,
+            "peakRss": 239
+          },
+          "mongod": {
+            "cpuSeconds": 2.68,
+            "residentMiB": 405,
+            "cacheMiB": 351,
+            "docsExaminedPerRequest": 247,
+            "keysExaminedPerRequest": 233
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 239,
+            "db abortTransaction NoSuchTransaction": 239
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 33.35,
+              "p95": 98.4,
+              "meanBytes": 4439,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 15.65,
+              "p95": 97.04,
+              "meanBytes": 4061,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 12.24,
+              "p95": 111.98,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 25.39,
+              "p95": 167.22,
+              "meanBytes": 2076,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 42.44,
+              "p95": 232.95,
+              "meanBytes": 2728,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 37.84,
+              "p95": 318,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 18.55,
+              "p95": 178.83,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 16.02,
+              "p95": 128.78,
+              "meanBytes": 3839,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 313.84,
+              "p95": 784.63,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            }
+          }
+        }
+      ],
+      "sustained": null,
+      "source": "curve2.jsonl"
+    },
+    {
+      "size": 100,
+      "label": "candidate",
+      "startMemory": {
+        "rss": 121,
+        "heapUsed": 39,
+        "heapTotal": 60,
+        "external": 21,
+        "arrayBuffers": 19,
+        "peakRss": 121
+      },
+      "cold": {
+        "latency": 16.25,
+        "status": 200
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 3.7,
+          "serviceMedianMs": 4.5,
+          "serviceFailures": {},
+          "docsExamined": 2112,
+          "keysExamined": 2616,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 2.4,
+          "serviceMedianMs": 2.8,
+          "serviceFailures": {},
+          "docsExamined": 175,
+          "keysExamined": 217,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 231.25,
+          "latency": {
+            "count": 24,
+            "p50": 3.79,
+            "p95": 8.06
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 132,
+            "heapUsed": 32,
+            "heapTotal": 67,
+            "external": 21,
+            "arrayBuffers": 18,
+            "peakRss": 132
+          },
+          "mongod": {
+            "cpuSeconds": 0.06,
+            "residentMiB": 407,
+            "cacheMiB": 353,
+            "docsExaminedPerRequest": 228,
+            "keysExaminedPerRequest": 185
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {},
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 8.06,
+              "p95": 8.6,
+              "meanBytes": 4439,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 4.97,
+              "p95": 5.02,
+              "meanBytes": 4061,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 2.39,
+              "p95": 3.37,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 2.35,
+              "p95": 3.7,
+              "meanBytes": 2076,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 6.23,
+              "p95": 6.57,
+              "meanBytes": 2576,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 3.79,
+              "p95": 4.79,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 2.86,
+              "p95": 5.04,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 2.65,
+              "p95": 4.07,
+              "meanBytes": 3839,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 847.7,
+          "latency": {
+            "count": 80,
+            "p50": 7.03,
+            "p95": 18.81
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 148,
+            "heapUsed": 57,
+            "heapTotal": 102,
+            "external": 22,
+            "arrayBuffers": 20,
+            "peakRss": 142
+          },
+          "mongod": {
+            "cpuSeconds": 0.17,
+            "residentMiB": 408,
+            "cacheMiB": 353,
+            "docsExaminedPerRequest": 206,
+            "keysExaminedPerRequest": 167
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 5,
+            "db abortTransaction NoSuchTransaction": 5
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 9.48,
+              "p95": 10.59,
+              "meanBytes": 4439,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 6.49,
+              "p95": 14.4,
+              "meanBytes": 4061,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 4.81,
+              "p95": 7.03,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 3.35,
+              "p95": 8,
+              "meanBytes": 2076,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 11.53,
+              "p95": 19.76,
+              "meanBytes": 2694,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 8.5,
+              "p95": 17.06,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 3.87,
+              "p95": 9.18,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 6.71,
+              "p95": 9.41,
+              "meanBytes": 3839,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 17.98,
+              "p95": 69.78,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 583.76,
+          "latency": {
+            "count": 200,
+            "p50": 10.9,
+            "p95": 71.85,
+            "p99": 191.83
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 177,
+            "heapUsed": 54,
+            "heapTotal": 111,
+            "external": 27,
+            "arrayBuffers": 24,
+            "peakRss": 176
+          },
+          "mongod": {
+            "cpuSeconds": 0.49,
+            "residentMiB": 409,
+            "cacheMiB": 353,
+            "docsExaminedPerRequest": 203,
+            "keysExaminedPerRequest": 165
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 69,
+            "db abortTransaction NoSuchTransaction": 69
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 11.57,
+              "p95": 18.54,
+              "meanBytes": 4439,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 9.88,
+              "p95": 13.83,
+              "meanBytes": 4061,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 5.62,
+              "p95": 10.9,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 11.55,
+              "p95": 19.74,
+              "meanBytes": 2076,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 16.73,
+              "p95": 26.19,
+              "meanBytes": 2728,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 15.98,
+              "p95": 28.3,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 8.04,
+              "p95": 27.45,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 10.24,
+              "p95": 15.98,
+              "meanBytes": 3839,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 70.9,
+              "p95": 214.05,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 784.57,
+          "latency": {
+            "count": 400,
+            "p50": 14.98,
+            "p95": 246.07,
+            "p99": 344.6
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 246,
+            "heapUsed": 79,
+            "heapTotal": 183,
+            "external": 26,
+            "arrayBuffers": 23,
+            "peakRss": 246
+          },
+          "mongod": {
+            "cpuSeconds": 0.94,
+            "residentMiB": 410,
+            "cacheMiB": 353,
+            "docsExaminedPerRequest": 205,
+            "keysExaminedPerRequest": 167
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 234,
+            "db abortTransaction NoSuchTransaction": 234
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 15.01,
+              "p95": 24.52,
+              "meanBytes": 4439,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 11.84,
+              "p95": 22.98,
+              "meanBytes": 4061,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 7.38,
+              "p95": 14.85,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 14.98,
+              "p95": 24.9,
+              "meanBytes": 2076,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 22.62,
+              "p95": 32.23,
+              "meanBytes": 2728,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 25.25,
+              "p95": 42.41,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 12.1,
+              "p95": 38.01,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 16.07,
+              "p95": 29.95,
+              "meanBytes": 3839,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 235.02,
+              "p95": 353.04,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            }
+          }
+        }
+      ],
+      "sustained": null,
+      "source": "curve2.jsonl"
+    },
+    {
+      "size": 1000,
+      "label": "baseline",
+      "startMemory": {
+        "rss": 132,
+        "heapUsed": 43,
+        "heapTotal": 65,
+        "external": 25,
+        "arrayBuffers": 22,
+        "peakRss": 132
+      },
+      "cold": {
+        "latency": 121.72,
+        "status": 200
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 114.7,
+          "serviceMedianMs": 125.1,
+          "serviceFailures": {},
+          "docsExamined": 8302,
+          "keysExamined": 9890,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 63.7,
+          "serviceMedianMs": 35.7,
+          "serviceFailures": {},
+          "docsExamined": 2342,
+          "keysExamined": 2456,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 31.67,
+          "latency": {
+            "count": 24,
+            "p50": 2.57,
+            "p95": 120.9
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 142,
+            "heapUsed": 40,
+            "heapTotal": 99,
+            "external": 21,
+            "arrayBuffers": 18,
+            "peakRss": 142
+          },
+          "mongod": {
+            "cpuSeconds": 0.72,
+            "residentMiB": 425,
+            "cacheMiB": 345,
+            "docsExaminedPerRequest": 2593,
+            "keysExaminedPerRequest": 2432
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {},
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 120.9,
+              "p95": 127.97,
+              "meanBytes": 11467,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 34.35,
+              "p95": 34.43,
+              "meanBytes": 6138,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 1.66,
+              "p95": 1.91,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 2.08,
+              "p95": 4.07,
+              "meanBytes": 2078,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 86,
+              "p95": 91.02,
+              "meanBytes": 2578,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 2.43,
+              "p95": 5.82,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 1.41,
+              "p95": 6.56,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 1.43,
+              "p95": 2.57,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 97.68,
+          "latency": {
+            "count": 80,
+            "p50": 5.48,
+            "p95": 219.46
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 165,
+            "heapUsed": 35,
+            "heapTotal": 101,
+            "external": 22,
+            "arrayBuffers": 19,
+            "peakRss": 165
+          },
+          "mongod": {
+            "cpuSeconds": 4.28,
+            "residentMiB": 438,
+            "cacheMiB": 345,
+            "docsExaminedPerRequest": 2334,
+            "keysExaminedPerRequest": 2189
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 2,
+            "db abortTransaction NoSuchTransaction": 2
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 219.46,
+              "p95": 253.3,
+              "meanBytes": 11467,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 72.59,
+              "p95": 77.04,
+              "meanBytes": 6138,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 1.81,
+              "p95": 4.33,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 3.35,
+              "p95": 7.4,
+              "meanBytes": 2078,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 182.72,
+              "p95": 217.05,
+              "meanBytes": 2696,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 4.77,
+              "p95": 12.22,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 1.93,
+              "p95": 9.63,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 2.87,
+              "p95": 6.22,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 8.96,
+              "p95": 25.91,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 120.61,
+          "latency": {
+            "count": 200,
+            "p50": 70.14,
+            "p95": 394.51,
+            "p99": 980.69
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 169,
+            "heapUsed": 60,
+            "heapTotal": 103,
+            "external": 24,
+            "arrayBuffers": 22,
+            "peakRss": 169
+          },
+          "mongod": {
+            "cpuSeconds": 12.7,
+            "residentMiB": 454,
+            "cacheMiB": 345,
+            "docsExaminedPerRequest": 2285,
+            "keysExaminedPerRequest": 2143
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 88,
+            "db abortTransaction NoSuchTransaction": 88
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 289.43,
+              "p95": 331.4,
+              "meanBytes": 11467,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 84.98,
+              "p95": 164.14,
+              "meanBytes": 6138,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 6.6,
+              "p95": 65.02,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 18.78,
+              "p95": 255.25,
+              "meanBytes": 2078,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 264.7,
+              "p95": 394.51,
+              "meanBytes": 2730,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 25.13,
+              "p95": 194.76,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 16.05,
+              "p95": 245.52,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 14.21,
+              "p95": 216.65,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 354.9,
+              "p95": 991.28,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 121.3,
+          "latency": {
+            "count": 400,
+            "p50": 168.07,
+            "p95": 1194.95,
+            "p99": 2020.71
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 229,
+            "heapUsed": 56,
+            "heapTotal": 169,
+            "external": 26,
+            "arrayBuffers": 24,
+            "peakRss": 229
+          },
+          "mongod": {
+            "cpuSeconds": 26.78,
+            "residentMiB": 458,
+            "cacheMiB": 345,
+            "docsExaminedPerRequest": 2308,
+            "keysExaminedPerRequest": 2159
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 333,
+            "db abortTransaction NoSuchTransaction": 333
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 307.73,
+              "p95": 530.56,
+              "meanBytes": 11467,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 93.16,
+              "p95": 242.44,
+              "meanBytes": 6138,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 11.51,
+              "p95": 112.33,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 97.57,
+              "p95": 465.13,
+              "meanBytes": 2078,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 309.68,
+              "p95": 632.47,
+              "meanBytes": 2730,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 170.38,
+              "p95": 574.23,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 18.87,
+              "p95": 384.91,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 83.24,
+              "p95": 304.86,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 1176.39,
+              "p95": 2504.66,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            }
+          }
+        }
+      ],
+      "sustained": {
+        "rounds": [
+          {
+            "round": 0,
+            "rps": 117.35,
+            "p95": 1363.59,
+            "rss": 240,
+            "heapUsed": 68,
+            "heapTotal": 176,
+            "external": 27,
+            "arrayBuffers": 24,
+            "peakRss": 240
+          },
+          {
+            "round": 1,
+            "rps": 115.39,
+            "p95": 1434.54,
+            "rss": 251,
+            "heapUsed": 91,
+            "heapTotal": 184,
+            "external": 37,
+            "arrayBuffers": 34,
+            "peakRss": 251
+          },
+          {
+            "round": 2,
+            "rps": 116.64,
+            "p95": 1301.8,
+            "rss": 274,
+            "heapUsed": 111,
+            "heapTotal": 197,
+            "external": 46,
+            "arrayBuffers": 43,
+            "peakRss": 274
+          },
+          {
+            "round": 3,
+            "rps": 115.59,
+            "p95": 1156.96,
+            "rss": 278,
+            "heapUsed": 85,
+            "heapTotal": 170,
+            "external": 27,
+            "arrayBuffers": 24,
+            "peakRss": 278
+          }
+        ],
+        "afterIdle15s": {
+          "rss": 125,
+          "heapUsed": 85,
+          "heapTotal": 170,
+          "external": 27,
+          "arrayBuffers": 24,
+          "peakRss": 278
+        },
+        "afterForcedGc": {
+          "rss": 157,
+          "heapUsed": 31,
+          "heapTotal": 41,
+          "external": 21,
+          "arrayBuffers": 18,
+          "peakRss": 278
+        }
+      },
+      "source": "curve2.jsonl"
+    },
+    {
+      "size": 1000,
+      "label": "candidate",
+      "startMemory": {
+        "rss": 132,
+        "heapUsed": 41,
+        "heapTotal": 65,
+        "external": 24,
+        "arrayBuffers": 21,
+        "peakRss": 132
+      },
+      "cold": {
+        "latency": 32.47,
+        "status": 200
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 18.8,
+          "serviceMedianMs": 19.1,
+          "serviceFailures": {},
+          "docsExamined": 21116,
+          "keysExamined": 26156,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 3.7,
+          "serviceMedianMs": 4.1,
+          "serviceFailures": {},
+          "docsExamined": 1737,
+          "keysExamined": 2151,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 118.77,
+          "latency": {
+            "count": 24,
+            "p50": 2.03,
+            "p95": 30.32
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 144,
+            "heapUsed": 36,
+            "heapTotal": 101,
+            "external": 21,
+            "arrayBuffers": 18,
+            "peakRss": 144
+          },
+          "mongod": {
+            "cpuSeconds": 0.18,
+            "residentMiB": 323,
+            "cacheMiB": 333,
+            "docsExaminedPerRequest": 2070,
+            "keysExaminedPerRequest": 1690
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {},
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 20.71,
+              "p95": 20.83,
+              "meanBytes": 11467,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 4.88,
+              "p95": 5.02,
+              "meanBytes": 6138,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 1.29,
+              "p95": 1.8,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 2.03,
+              "p95": 2.6,
+              "meanBytes": 2078,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 30.32,
+              "p95": 31.4,
+              "meanBytes": 2578,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 1.93,
+              "p95": 3.51,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 1.24,
+              "p95": 9.22,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 1.39,
+              "p95": 1.95,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 400.28,
+          "latency": {
+            "count": 80,
+            "p50": 6.39,
+            "p95": 60.93
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 167,
+            "heapUsed": 39,
+            "heapTotal": 103,
+            "external": 22,
+            "arrayBuffers": 20,
+            "peakRss": 166
+          },
+          "mongod": {
+            "cpuSeconds": 0.92,
+            "residentMiB": 331,
+            "cacheMiB": 333,
+            "docsExaminedPerRequest": 1864,
+            "keysExaminedPerRequest": 1521
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 4,
+            "db abortTransaction NoSuchTransaction": 4
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 28.52,
+              "p95": 34.93,
+              "meanBytes": 11467,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 9.68,
+              "p95": 13.35,
+              "meanBytes": 6138,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 1.93,
+              "p95": 5.97,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 3.76,
+              "p95": 8.13,
+              "meanBytes": 2078,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 60.93,
+              "p95": 75.11,
+              "meanBytes": 2696,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 5.77,
+              "p95": 8.82,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 1.63,
+              "p95": 8.99,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 3.99,
+              "p95": 9.08,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 13.86,
+              "p95": 45.95,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 446.95,
+          "latency": {
+            "count": 200,
+            "p50": 21.36,
+            "p95": 143.57,
+            "p99": 270.72
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 176,
+            "heapUsed": 71,
+            "heapTotal": 111,
+            "external": 27,
+            "arrayBuffers": 24,
+            "peakRss": 176
+          },
+          "mongod": {
+            "cpuSeconds": 2.71,
+            "residentMiB": 340,
+            "cacheMiB": 333,
+            "docsExaminedPerRequest": 1824,
+            "keysExaminedPerRequest": 1490
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 76,
+            "db abortTransaction NoSuchTransaction": 76
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 43.1,
+              "p95": 63.88,
+              "meanBytes": 11467,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 14.3,
+              "p95": 38.55,
+              "meanBytes": 6138,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 5.33,
+              "p95": 18.15,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 11.86,
+              "p95": 37,
+              "meanBytes": 2078,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 97.47,
+              "p95": 121.2,
+              "meanBytes": 2730,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 11.1,
+              "p95": 47.73,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 7.7,
+              "p95": 28.98,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 10.87,
+              "p95": 43.98,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 117.3,
+              "p95": 292.47,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 410.2,
+          "latency": {
+            "count": 400,
+            "p50": 40.72,
+            "p95": 348.42,
+            "p99": 666.95
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 244,
+            "heapUsed": 94,
+            "heapTotal": 179,
+            "external": 28,
+            "arrayBuffers": 26,
+            "peakRss": 244
+          },
+          "mongod": {
+            "cpuSeconds": 5.77,
+            "residentMiB": 349,
+            "cacheMiB": 333,
+            "docsExaminedPerRequest": 1847,
+            "keysExaminedPerRequest": 1505
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 254,
+            "db abortTransaction NoSuchTransaction": 254
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 47.8,
+              "p95": 115.27,
+              "meanBytes": 11467,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 21.56,
+              "p95": 91.41,
+              "meanBytes": 6138,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 9.6,
+              "p95": 55.02,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 24.69,
+              "p95": 96.01,
+              "meanBytes": 2078,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 105.91,
+              "p95": 196.39,
+              "meanBytes": 2730,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 54.8,
+              "p95": 146.36,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 14.33,
+              "p95": 84.08,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 23.56,
+              "p95": 115.07,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 344.27,
+              "p95": 679.38,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            }
+          }
+        }
+      ],
+      "sustained": {
+        "rounds": [
+          {
+            "round": 0,
+            "rps": 417.68,
+            "p95": 397.05,
+            "rss": 265,
+            "heapUsed": 78,
+            "heapTotal": 195,
+            "external": 38,
+            "arrayBuffers": 35,
+            "peakRss": 265
+          },
+          {
+            "round": 1,
+            "rps": 373.06,
+            "p95": 431.93,
+            "rss": 272,
+            "heapUsed": 60,
+            "heapTotal": 189,
+            "external": 30,
+            "arrayBuffers": 27,
+            "peakRss": 272
+          },
+          {
+            "round": 2,
+            "rps": 398.65,
+            "p95": 434.84,
+            "rss": 273,
+            "heapUsed": 67,
+            "heapTotal": 186,
+            "external": 28,
+            "arrayBuffers": 26,
+            "peakRss": 273
+          },
+          {
+            "round": 3,
+            "rps": 192.27,
+            "p95": 1010.36,
+            "rss": 275,
+            "heapUsed": 69,
+            "heapTotal": 198,
+            "external": 38,
+            "arrayBuffers": 36,
+            "peakRss": 275
+          }
+        ],
+        "afterIdle15s": {
+          "rss": 74,
+          "heapUsed": 70,
+          "heapTotal": 198,
+          "external": 38,
+          "arrayBuffers": 36,
+          "peakRss": 275
+        },
+        "afterForcedGc": {
+          "rss": 118,
+          "heapUsed": 33,
+          "heapTotal": 42,
+          "external": 21,
+          "arrayBuffers": 18,
+          "peakRss": 275
+        }
+      },
+      "source": "curve2.jsonl"
+    },
+    {
+      "size": 5000,
+      "label": "baseline",
+      "startMemory": {
+        "rss": 139,
+        "heapUsed": 42,
+        "heapTotal": 97,
+        "external": 25,
+        "arrayBuffers": 22,
+        "peakRss": 139
+      },
+      "cold": {
+        "latency": 566.82,
+        "status": 200
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 545.7,
+          "serviceMedianMs": 544.6,
+          "serviceFailures": {},
+          "docsExamined": 41482,
+          "keysExamined": 49421,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 145.3,
+          "serviceMedianMs": 145.9,
+          "serviceFailures": {},
+          "docsExamined": 11708,
+          "keysExamined": 12291,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 7.16,
+          "latency": {
+            "count": 24,
+            "p50": 3.73,
+            "p95": 546.04
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 164,
+            "heapUsed": 55,
+            "heapTotal": 100,
+            "external": 22,
+            "arrayBuffers": 19,
+            "peakRss": 162
+          },
+          "mongod": {
+            "cpuSeconds": 3.32,
+            "residentMiB": 425,
+            "cacheMiB": 310,
+            "docsExaminedPerRequest": 12846,
+            "keysExaminedPerRequest": 12037
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {},
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 546.04,
+              "p95": 548.06,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 146,
+              "p95": 147.26,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 1.33,
+              "p95": 1.79,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 3.73,
+              "p95": 5.7,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 410.81,
+              "p95": 414.82,
+              "meanBytes": 2580,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 2.36,
+              "p95": 4.48,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 1.35,
+              "p95": 5.99,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 1.46,
+              "p95": 2.12,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 19.91,
+          "latency": {
+            "count": 80,
+            "p50": 8.42,
+            "p95": 1121.09
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 169,
+            "heapUsed": 40,
+            "heapTotal": 101,
+            "external": 22,
+            "arrayBuffers": 19,
+            "peakRss": 169
+          },
+          "mongod": {
+            "cpuSeconds": 21.45,
+            "residentMiB": 508,
+            "cacheMiB": 310,
+            "docsExaminedPerRequest": 11562,
+            "keysExaminedPerRequest": 10834
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 1,
+            "db abortTransaction NoSuchTransaction": 1
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 1121.09,
+              "p95": 1208.32,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 361.05,
+              "p95": 389.54,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 2.14,
+              "p95": 4.34,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 8.18,
+              "p95": 20.67,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 931.38,
+              "p95": 1075.63,
+              "meanBytes": 2698,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 4.05,
+              "p95": 15.29,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 1.83,
+              "p95": 12.42,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 2.89,
+              "p95": 8.11,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 10.01,
+              "p95": 32.06,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 24.89,
+          "latency": {
+            "count": 200,
+            "p50": 403.71,
+            "p95": 2247.95,
+            "p99": 5302.59
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 172,
+            "heapUsed": 44,
+            "heapTotal": 103,
+            "external": 24,
+            "arrayBuffers": 21,
+            "peakRss": 172
+          },
+          "mongod": {
+            "cpuSeconds": 70.05,
+            "residentMiB": 607,
+            "cacheMiB": 311,
+            "docsExaminedPerRequest": 11307,
+            "keysExaminedPerRequest": 10595
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 78,
+            "db abortTransaction NoSuchTransaction": 78
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 1597.84,
+              "p95": 1830.59,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 445.31,
+              "p95": 847.8,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 9.03,
+              "p95": 248.51,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 47.72,
+              "p95": 1203.08,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 1423.36,
+              "p95": 2247.95,
+              "meanBytes": 2732,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 34.67,
+              "p95": 1292.99,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 26.78,
+              "p95": 407.69,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 146.6,
+              "p95": 1360.38,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 1390.54,
+              "p95": 5546.11,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 19.85,
+          "latency": {
+            "count": 400,
+            "p50": 1124.96,
+            "p95": 6702.13,
+            "p99": 13099.13
+          },
+          "errorRate": 0.0075,
+          "http503": 0,
+          "failures": {
+            "TimeoutError": 3
+          },
+          "server": {
+            "rss": 234,
+            "heapUsed": 75,
+            "heapTotal": 172,
+            "external": 23,
+            "arrayBuffers": 21,
+            "peakRss": 234
+          },
+          "mongod": {
+            "cpuSeconds": 142.67,
+            "residentMiB": 648,
+            "cacheMiB": 311,
+            "docsExaminedPerRequest": 11421,
+            "keysExaminedPerRequest": 10672
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 422,
+            "db abortTransaction NoSuchTransaction": 422
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 1742,
+              "p95": 3739.65,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 502.1,
+              "p95": 1874.19,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 27.07,
+              "p95": 590.45,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 452.58,
+              "p95": 3067.09,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 1871.22,
+              "p95": 4771.2,
+              "meanBytes": 2732,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 1035.36,
+              "p95": 3716.52,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 71.53,
+              "p95": 1837.36,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 428.6,
+              "p95": 2406.69,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 6278.32,
+              "p95": 15000.7,
+              "meanBytes": 411,
+              "failures": 3,
+              "http503": 0,
+              "statuses": {
+                "200": 41,
+                "TimeoutError": 3
+              }
+            }
+          }
+        }
+      ],
+      "sustained": null,
+      "source": "curve2.jsonl"
+    },
+    {
+      "size": 5000,
+      "label": "candidate",
+      "startMemory": {
+        "rss": 156,
+        "heapUsed": 46,
+        "heapTotal": 99,
+        "external": 24,
+        "arrayBuffers": 22,
+        "peakRss": 156
+      },
+      "cold": {
+        "latency": 128.02,
+        "status": 200
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 111.3,
+          "serviceMedianMs": 109,
+          "serviceFailures": {},
+          "docsExamined": 105635,
+          "keysExamined": 130853,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 16.3,
+          "serviceMedianMs": 15,
+          "serviceFailures": {},
+          "docsExamined": 8798,
+          "keysExamined": 10898,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 25.79,
+          "latency": {
+            "count": 24,
+            "p50": 4.43,
+            "p95": 170.99
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 179,
+            "heapUsed": 34,
+            "heapTotal": 101,
+            "external": 21,
+            "arrayBuffers": 18,
+            "peakRss": 179
+          },
+          "mongod": {
+            "cpuSeconds": 0.89,
+            "residentMiB": 683,
+            "cacheMiB": 340,
+            "docsExaminedPerRequest": 10208,
+            "keysExaminedPerRequest": 8327
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {},
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 107.1,
+              "p95": 110.15,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 16.82,
+              "p95": 17.14,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 1.7,
+              "p95": 2.13,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 4.86,
+              "p95": 5.28,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 170.99,
+              "p95": 176.33,
+              "meanBytes": 2580,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 2.36,
+              "p95": 4.43,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 1.42,
+              "p95": 4.67,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 1.56,
+              "p95": 2.24,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 75.41,
+          "latency": {
+            "count": 80,
+            "p50": 10.05,
+            "p95": 353.96
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 182,
+            "heapUsed": 36,
+            "heapTotal": 103,
+            "external": 23,
+            "arrayBuffers": 20,
+            "peakRss": 182
+          },
+          "mongod": {
+            "cpuSeconds": 5.01,
+            "residentMiB": 729,
+            "cacheMiB": 312,
+            "docsExaminedPerRequest": 9188,
+            "keysExaminedPerRequest": 7495
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 1,
+            "db abortTransaction NoSuchTransaction": 1
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 170.65,
+              "p95": 176.75,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 29.39,
+              "p95": 40.63,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 2.8,
+              "p95": 4.06,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 11.36,
+              "p95": 15.43,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 353.96,
+              "p95": 417.19,
+              "meanBytes": 2698,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 7.84,
+              "p95": 9.92,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 2.24,
+              "p95": 12.28,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 5.05,
+              "p95": 8.62,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 11.56,
+              "p95": 31.78,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 85.27,
+          "latency": {
+            "count": 200,
+            "p50": 88.32,
+            "p95": 766.54,
+            "p99": 1220.5
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 186,
+            "heapUsed": 39,
+            "heapTotal": 104,
+            "external": 24,
+            "arrayBuffers": 21,
+            "peakRss": 186
+          },
+          "mongod": {
+            "cpuSeconds": 15.94,
+            "residentMiB": 782,
+            "cacheMiB": 285,
+            "docsExaminedPerRequest": 8986,
+            "keysExaminedPerRequest": 7331
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 84,
+            "db abortTransaction NoSuchTransaction": 84
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 247.99,
+              "p95": 421.49,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 73.35,
+              "p95": 245.76,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 13.41,
+              "p95": 191.58,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 42.4,
+              "p95": 240.17,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 585.57,
+              "p95": 806.86,
+              "meanBytes": 2732,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 28.78,
+              "p95": 236.81,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 10.46,
+              "p95": 120.56,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 17.35,
+              "p95": 278.2,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 351.03,
+              "p95": 1639.48,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 42.17,
+          "latency": {
+            "count": 400,
+            "p50": 341.46,
+            "p95": 4026.27,
+            "p99": 6519.97
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 225,
+            "heapUsed": 62,
+            "heapTotal": 178,
+            "external": 24,
+            "arrayBuffers": 22,
+            "peakRss": 225
+          },
+          "mongod": {
+            "cpuSeconds": 34.95,
+            "residentMiB": 568,
+            "cacheMiB": 286,
+            "docsExaminedPerRequest": 9100,
+            "keysExaminedPerRequest": 7407
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 426,
+            "db abortTransaction NoSuchTransaction": 426
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 499.51,
+              "p95": 1099.13,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 129.95,
+              "p95": 1157.54,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 40.97,
+              "p95": 438.62,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 191.58,
+              "p95": 633.59,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 1128.03,
+              "p95": 1600.4,
+              "meanBytes": 2732,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 341.46,
+              "p95": 1511.56,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 87.45,
+              "p95": 803.55,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 162.15,
+              "p95": 1316.18,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 3217.66,
+              "p95": 7269.78,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            }
+          }
+        }
+      ],
+      "sustained": null,
+      "source": "curve2.jsonl"
+    },
+    {
+      "size": 10000,
+      "label": "baseline",
+      "startMemory": {
+        "rss": 176,
+        "heapUsed": 51,
+        "heapTotal": 104,
+        "external": 24,
+        "arrayBuffers": 21,
+        "peakRss": 176
+      },
+      "cold": {
+        "latency": 1163.6,
+        "status": 200
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 1119.1,
+          "serviceMedianMs": 1126,
+          "serviceFailures": {},
+          "docsExamined": 82950,
+          "keysExamined": 98829,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 298.6,
+          "serviceMedianMs": 298.8,
+          "serviceFailures": {},
+          "docsExamined": 23405,
+          "keysExamined": 24571,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 3.5,
+          "latency": {
+            "count": 24,
+            "p50": 5.4,
+            "p95": 1115.89
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 182,
+            "heapUsed": 53,
+            "heapTotal": 105,
+            "external": 22,
+            "arrayBuffers": 19,
+            "peakRss": 182
+          },
+          "mongod": {
+            "cpuSeconds": 6.83,
+            "residentMiB": 1606,
+            "cacheMiB": 394,
+            "docsExaminedPerRequest": 25659,
+            "keysExaminedPerRequest": 24041
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {},
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 1115.89,
+              "p95": 1133.26,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 298.96,
+              "p95": 304.29,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 1.52,
+              "p95": 2.46,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 6.53,
+              "p95": 9.09,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 846.44,
+              "p95": 851.7,
+              "meanBytes": 2580,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 2.73,
+              "p95": 5.17,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 1.6,
+              "p95": 5.4,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 1.58,
+              "p95": 2.31,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 10.22,
+          "latency": {
+            "count": 80,
+            "p50": 10.88,
+            "p95": 2176.5
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 184,
+            "heapUsed": 49,
+            "heapTotal": 106,
+            "external": 22,
+            "arrayBuffers": 20,
+            "peakRss": 184
+          },
+          "mongod": {
+            "cpuSeconds": 41.82,
+            "residentMiB": 1607,
+            "cacheMiB": 394,
+            "docsExaminedPerRequest": 23094,
+            "keysExaminedPerRequest": 21637
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 1,
+            "db abortTransaction NoSuchTransaction": 1
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 2172.04,
+              "p95": 2515.57,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 765.38,
+              "p95": 819.1,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 2.06,
+              "p95": 5.17,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 15.12,
+              "p95": 18.75,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 1804.29,
+              "p95": 2176.5,
+              "meanBytes": 2698,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 5.21,
+              "p95": 11.28,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 2.46,
+              "p95": 10.82,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 4.19,
+              "p95": 7.1,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 12.87,
+              "p95": 24.68,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 13.57,
+          "latency": {
+            "count": 200,
+            "p50": 752.45,
+            "p95": 4418.39,
+            "p99": 6635.2
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 188,
+            "heapUsed": 60,
+            "heapTotal": 104,
+            "external": 23,
+            "arrayBuffers": 20,
+            "peakRss": 188
+          },
+          "mongod": {
+            "cpuSeconds": 126.87,
+            "residentMiB": 1609,
+            "cacheMiB": 394,
+            "docsExaminedPerRequest": 22587,
+            "keysExaminedPerRequest": 21162
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 114,
+            "db abortTransaction NoSuchTransaction": 114
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 2865.53,
+              "p95": 3228.22,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 786.07,
+              "p95": 1461.48,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 13.33,
+              "p95": 358.65,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 65.56,
+              "p95": 866.15,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 2651.75,
+              "p95": 4350.5,
+              "meanBytes": 2732,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 116.17,
+              "p95": 1907.53,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 145.3,
+              "p95": 1635.9,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 49.83,
+              "p95": 1694.61,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 4325.03,
+              "p95": 10543.11,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 12.87,
+          "latency": {
+            "count": 400,
+            "p50": 1924.56,
+            "p95": 13330.29,
+            "p99": 15001.88
+          },
+          "errorRate": 0.045,
+          "http503": 0,
+          "failures": {
+            "TimeoutError": 18
+          },
+          "server": {
+            "rss": 241,
+            "heapUsed": 70,
+            "heapTotal": 172,
+            "external": 23,
+            "arrayBuffers": 20,
+            "peakRss": 241
+          },
+          "mongod": {
+            "cpuSeconds": 274.61,
+            "residentMiB": 1610,
+            "cacheMiB": 394,
+            "docsExaminedPerRequest": 22810,
+            "keysExaminedPerRequest": 21310
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 463,
+            "db abortTransaction NoSuchTransaction": 463
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 3297.23,
+              "p95": 5127.71,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 966.68,
+              "p95": 3051.53,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 177.28,
+              "p95": 2375.07,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 978.77,
+              "p95": 4487.54,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 3419.8,
+              "p95": 6352.43,
+              "meanBytes": 2732,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 1528.57,
+              "p95": 5777.95,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 363.47,
+              "p95": 3007.5,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 827.93,
+              "p95": 3062.21,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 11898.27,
+              "p95": 15002.56,
+              "meanBytes": 261,
+              "failures": 18,
+              "http503": 0,
+              "statuses": {
+                "200": 26,
+                "TimeoutError": 18
+              }
+            }
+          }
+        }
+      ],
+      "sustained": null,
+      "source": "rerun10k.jsonl"
+    },
+    {
+      "size": 10000,
+      "label": "candidate",
+      "startMemory": {
+        "rss": 175,
+        "heapUsed": 49,
+        "heapTotal": 104,
+        "external": 23,
+        "arrayBuffers": 21,
+        "peakRss": 175
+      },
+      "cold": {
+        "latency": 206.07,
+        "status": 200
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 195.5,
+          "serviceMedianMs": 196.6,
+          "serviceFailures": {},
+          "docsExamined": 211274,
+          "keysExamined": 261710,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 26,
+          "serviceMedianMs": 26.6,
+          "serviceFailures": {},
+          "docsExamined": 17596,
+          "keysExamined": 21796,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 15.09,
+          "latency": {
+            "count": 24,
+            "p50": 4.01,
+            "p95": 300.89
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 183,
+            "heapUsed": 34,
+            "heapTotal": 105,
+            "external": 21,
+            "arrayBuffers": 18,
+            "peakRss": 183
+          },
+          "mongod": {
+            "cpuSeconds": 1.56,
+            "residentMiB": 1670,
+            "cacheMiB": 414,
+            "docsExaminedPerRequest": 20379,
+            "keysExaminedPerRequest": 16623
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {},
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 186.7,
+              "p95": 192.69,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 26.25,
+              "p95": 26.55,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 1.43,
+              "p95": 2.08,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 6.25,
+              "p95": 8.67,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 300.89,
+              "p95": 306.04,
+              "meanBytes": 2580,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 2.21,
+              "p95": 3.8,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 1.26,
+              "p95": 4.01,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 1.43,
+              "p95": 2.06,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 41.05,
+          "latency": {
+            "count": 80,
+            "p50": 9.81,
+            "p95": 634.87
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 185,
+            "heapUsed": 36,
+            "heapTotal": 106,
+            "external": 23,
+            "arrayBuffers": 20,
+            "peakRss": 185
+          },
+          "mongod": {
+            "cpuSeconds": 9.2,
+            "residentMiB": 1670,
+            "cacheMiB": 414,
+            "docsExaminedPerRequest": 18342,
+            "keysExaminedPerRequest": 14962
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 1,
+            "db abortTransaction NoSuchTransaction": 1
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 321.57,
+              "p95": 379.75,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 53.44,
+              "p95": 59.23,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 2.56,
+              "p95": 4.15,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 12.12,
+              "p95": 15.75,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 634.87,
+              "p95": 703.16,
+              "meanBytes": 2698,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 4.73,
+              "p95": 8.6,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 1.96,
+              "p95": 9.23,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 3.22,
+              "p95": 8.79,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 10.3,
+              "p95": 20.48,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 53.56,
+          "latency": {
+            "count": 200,
+            "p50": 79.87,
+            "p95": 1169.16,
+            "p99": 2061.57
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 193,
+            "heapUsed": 38,
+            "heapTotal": 168,
+            "external": 21,
+            "arrayBuffers": 19,
+            "peakRss": 193
+          },
+          "mongod": {
+            "cpuSeconds": 30.27,
+            "residentMiB": 1672,
+            "cacheMiB": 414,
+            "docsExaminedPerRequest": 17936,
+            "keysExaminedPerRequest": 14631
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 78,
+            "db abortTransaction NoSuchTransaction": 78
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 439.32,
+              "p95": 682.25,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 71.31,
+              "p95": 431.71,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 13.87,
+              "p95": 337.78,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 67.48,
+              "p95": 364.94,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 983.4,
+              "p95": 1377,
+              "meanBytes": 2732,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 24.28,
+              "p95": 497.74,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 11.79,
+              "p95": 222.74,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 18.39,
+              "p95": 408.28,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 905.45,
+              "p95": 2098.03,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 46.2,
+          "latency": {
+            "count": 400,
+            "p50": 462.52,
+            "p95": 3006.09,
+            "p99": 5258.62
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 247,
+            "heapUsed": 72,
+            "heapTotal": 176,
+            "external": 29,
+            "arrayBuffers": 27,
+            "peakRss": 247
+          },
+          "mongod": {
+            "cpuSeconds": 76.23,
+            "residentMiB": 1675,
+            "cacheMiB": 414,
+            "docsExaminedPerRequest": 18163,
+            "keysExaminedPerRequest": 14783
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 400,
+            "db abortTransaction NoSuchTransaction": 400
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 547.33,
+              "p95": 1268.57,
+              "meanBytes": 11493,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 134.35,
+              "p95": 1118.01,
+              "meanBytes": 6157,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 25.22,
+              "p95": 627.61,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 118.78,
+              "p95": 1122.29,
+              "meanBytes": 2080,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 1234.25,
+              "p95": 2323.28,
+              "meanBytes": 2732,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 191.76,
+              "p95": 1403.56,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 29.82,
+              "p95": 996.7,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 100.21,
+              "p95": 1241.77,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 2884.3,
+              "p95": 5417.92,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            }
+          }
+        }
+      ],
+      "sustained": null,
+      "source": "rerun10k.jsonl"
+    },
+    {
+      "size": 20000,
+      "label": "baseline",
+      "startMemory": {
+        "rss": 172,
+        "heapUsed": 74,
+        "heapTotal": 133,
+        "external": 21,
+        "arrayBuffers": 19,
+        "peakRss": 172
+      },
+      "cold": {
+        "latency": 3569.49,
+        "status": 503
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 13092.2,
+          "serviceMedianMs": null,
+          "serviceFailures": {
+            "MaxTimeMSExpired": 5
+          },
+          "docsExamined": 165911,
+          "keysExamined": 197670,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 3794.2,
+          "serviceMedianMs": 3457.4,
+          "serviceFailures": {
+            "MaxTimeMSExpired": 4
+          },
+          "docsExamined": 46810,
+          "keysExamined": 49145,
+          "slotBasedEngine": false,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$lookup",
+            "$lookup",
+            "$set",
+            "$match",
+            "$lookup",
+            "$lookup",
+            "$match",
+            "$lookup",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 0.82,
+          "latency": {
+            "count": 24,
+            "p50": 32.81,
+            "p95": 3555.84
+          },
+          "errorRate": 0.25,
+          "http503": 6,
+          "failures": {
+            "503": 6
+          },
+          "server": {
+            "rss": 79,
+            "heapUsed": 33,
+            "heapTotal": 53,
+            "external": 21,
+            "arrayBuffers": 19,
+            "peakRss": 91
+          },
+          "mongod": {
+            "cpuSeconds": 21.98,
+            "residentMiB": 150,
+            "cacheMiB": 338,
+            "docsExaminedPerRequest": 8052,
+            "keysExaminedPerRequest": 8345
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db aggregate MaxTimeMSExpired": 16,
+            "http MongoServerError GET": 7,
+            "http response GET": 7
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 3525.67,
+              "p95": 3555.84,
+              "meanBytes": 165,
+              "failures": 3,
+              "http503": 3,
+              "statuses": {
+                "503": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 2499.65,
+              "p95": 2680,
+              "meanBytes": 6170,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 5.1,
+              "p95": 5.97,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 43.17,
+              "p95": 46.23,
+              "meanBytes": 2082,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 3530.62,
+              "p95": 3562.4,
+              "meanBytes": 165,
+              "failures": 3,
+              "http503": 3,
+              "statuses": {
+                "503": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 19.22,
+              "p95": 70.68,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 7.58,
+              "p95": 16.72,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 5.11,
+              "p95": 5.47,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 5.63,
+          "latency": {
+            "count": 80,
+            "p50": 39.24,
+            "p95": 3538.59
+          },
+          "errorRate": 0.2875,
+          "http503": 23,
+          "failures": {
+            "503": 23
+          },
+          "server": {
+            "rss": 88,
+            "heapUsed": 36,
+            "heapTotal": 42,
+            "external": 22,
+            "arrayBuffers": 19,
+            "peakRss": 99
+          },
+          "mongod": {
+            "cpuSeconds": 57.46,
+            "residentMiB": 381,
+            "cacheMiB": 308,
+            "docsExaminedPerRequest": 4322,
+            "keysExaminedPerRequest": 4439
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 1,
+            "db abortTransaction NoSuchTransaction": 1,
+            "db aggregate MaxTimeMSExpired": 23,
+            "http MongoServerError GET": 23,
+            "http response GET": 23
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 3521.44,
+              "p95": 3540.21,
+              "meanBytes": 165,
+              "failures": 9,
+              "http503": 9,
+              "statuses": {
+                "503": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 3510.27,
+              "p95": 3539.72,
+              "meanBytes": 2834,
+              "failures": 5,
+              "http503": 5,
+              "statuses": {
+                "200": 4,
+                "503": 5
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 4.83,
+              "p95": 36.57,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 62.28,
+              "p95": 126.24,
+              "meanBytes": 2082,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 3521.8,
+              "p95": 3597.03,
+              "meanBytes": 165,
+              "failures": 9,
+              "http503": 9,
+              "statuses": {
+                "503": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 6.77,
+              "p95": 152.09,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 6.88,
+              "p95": 80.84,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 6,
+              "p95": 64.72,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 15.71,
+              "p95": 191.6,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 7.9,
+          "latency": {
+            "count": 200,
+            "p50": 1946.69,
+            "p95": 6961.2,
+            "p99": 11774.93
+          },
+          "errorRate": 0.23,
+          "http503": 44,
+          "failures": {
+            "503": 44,
+            "TimeoutError": 2
+          },
+          "server": {
+            "rss": 117,
+            "heapUsed": 43,
+            "heapTotal": 62,
+            "external": 23,
+            "arrayBuffers": 20,
+            "peakRss": 117
+          },
+          "mongod": {
+            "cpuSeconds": 156.12,
+            "residentMiB": 545,
+            "cacheMiB": 308,
+            "docsExaminedPerRequest": 7089,
+            "keysExaminedPerRequest": 7347
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db aggregate MaxTimeMSExpired": 44,
+            "http MongoServerError GET": 44,
+            "http response GET": 44,
+            "db findAndModify WriteConflict": 135,
+            "db abortTransaction NoSuchTransaction": 135
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 3569.02,
+              "p95": 3929.04,
+              "meanBytes": 165,
+              "failures": 22,
+              "http503": 22,
+              "statuses": {
+                "503": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 2936.45,
+              "p95": 5533.63,
+              "meanBytes": 6170,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 21.42,
+              "p95": 852.39,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 227.43,
+              "p95": 3008.52,
+              "meanBytes": 2082,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 3726.36,
+              "p95": 6455.99,
+              "meanBytes": 165,
+              "failures": 22,
+              "http503": 22,
+              "statuses": {
+                "503": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 279.7,
+              "p95": 3593.15,
+              "meanBytes": 353,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 143.79,
+              "p95": 2850.86,
+              "meanBytes": 302,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 140.58,
+              "p95": 3396.13,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 5611.32,
+              "p95": 15002.07,
+              "meanBytes": 401,
+              "failures": 2,
+              "http503": 0,
+              "statuses": {
+                "200": 20,
+                "TimeoutError": 2
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 11.64,
+          "latency": {
+            "count": 400,
+            "p50": 3136.36,
+            "p95": 7526.83,
+            "p99": 10664.88
+          },
+          "errorRate": 0.4875,
+          "http503": 66,
+          "failures": {
+            "500": 129,
+            "503": 66
+          },
+          "server": {
+            "rss": 150,
+            "heapUsed": 50,
+            "heapTotal": 99,
+            "external": 23,
+            "arrayBuffers": 20,
+            "peakRss": 150
+          },
+          "mongod": {
+            "cpuSeconds": 307.43,
+            "residentMiB": 793,
+            "cacheMiB": 309,
+            "docsExaminedPerRequest": 6171,
+            "keysExaminedPerRequest": 6479
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "pool checkout timeout": 147,
+            "http WaitQueueTimeoutError GET": 87,
+            "http response GET": 153,
+            "http WaitQueueTimeoutError POST": 42,
+            "http response POST": 42,
+            "db aggregate MaxTimeMSExpired": 66,
+            "http MongoServerError GET": 66,
+            "db findAndModify WriteConflict": 28,
+            "db abortTransaction NoSuchTransaction": 28
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 3939.82,
+              "p95": 6055.37,
+              "meanBytes": 422,
+              "failures": 43,
+              "http503": 38,
+              "statuses": {
+                "200": 1,
+                "500": 5,
+                "503": 38
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 3000.82,
+              "p95": 4494.84,
+              "meanBytes": 5487,
+              "failures": 5,
+              "http503": 0,
+              "statuses": {
+                "200": 39,
+                "500": 5
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 1113.94,
+              "p95": 3001.57,
+              "meanBytes": 1030,
+              "failures": 3,
+              "http503": 0,
+              "statuses": {
+                "200": 41,
+                "500": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 3036.76,
+              "p95": 5077.81,
+              "meanBytes": 1338,
+              "failures": 17,
+              "http503": 0,
+              "statuses": {
+                "200": 27,
+                "500": 17
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 5587.93,
+              "p95": 7566.75,
+              "meanBytes": 162,
+              "failures": 45,
+              "http503": 28,
+              "statuses": {
+                "500": 17,
+                "503": 28
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 4026.06,
+              "p95": 7564.66,
+              "meanBytes": 230,
+              "failures": 28,
+              "http503": 0,
+              "statuses": {
+                "200": 17,
+                "500": 28
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 1849.92,
+              "p95": 4013.45,
+              "meanBytes": 273,
+              "failures": 9,
+              "http503": 0,
+              "statuses": {
+                "200": 36,
+                "500": 9
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 2871.79,
+              "p95": 4429.01,
+              "meanBytes": 2864,
+              "failures": 12,
+              "http503": 0,
+              "statuses": {
+                "200": 33,
+                "500": 12
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 5189.25,
+              "p95": 12505.11,
+              "meanBytes": 227,
+              "failures": 33,
+              "http503": 0,
+              "statuses": {
+                "200": 11,
+                "500": 33
+              }
+            }
+          }
+        }
+      ],
+      "sustained": null,
+      "source": "curve2.jsonl"
+    },
+    {
+      "size": 20000,
+      "label": "candidate",
+      "startMemory": {
+        "rss": 207,
+        "heapUsed": 82,
+        "heapTotal": 122,
+        "external": 30,
+        "arrayBuffers": 28,
+        "peakRss": 207
+      },
+      "cold": {
+        "latency": 1058.38,
+        "status": 200
+      },
+      "explain": {
+        "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+          "dbMedianMs": 1238.5,
+          "serviceMedianMs": 370.8,
+          "serviceFailures": {},
+          "docsExamined": 422594,
+          "keysExamined": 523478,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        },
+        "/search?q=pearl+fixture&categoryScope=category-1": {
+          "dbMedianMs": 52.2,
+          "serviceMedianMs": 53.9,
+          "serviceFailures": {},
+          "docsExamined": 35213,
+          "keysExamined": 43619,
+          "slotBasedEngine": true,
+          "collectionScans": false,
+          "stages": [
+            "$cursor",
+            "$set",
+            "$match",
+            "$set",
+            "$project",
+            "$set",
+            "$match",
+            "$set",
+            "$match",
+            "$set",
+            "$facet"
+          ]
+        }
+      },
+      "workloads": [
+        {
+          "concurrency": 1,
+          "samples": 24,
+          "rps": 7.62,
+          "latency": {
+            "count": 24,
+            "p50": 10.71,
+            "p95": 592.75
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 224,
+            "heapUsed": 46,
+            "heapTotal": 177,
+            "external": 21,
+            "arrayBuffers": 19,
+            "peakRss": 224
+          },
+          "mongod": {
+            "cpuSeconds": 3.11,
+            "residentMiB": 1009,
+            "cacheMiB": 389,
+            "docsExaminedPerRequest": 40723,
+            "keysExaminedPerRequest": 33218
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {},
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 3,
+              "p50": 374,
+              "p95": 384.07,
+              "meanBytes": 11512,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 3,
+              "p50": 50.65,
+              "p95": 51.38,
+              "meanBytes": 6170,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 3,
+              "p50": 1.62,
+              "p95": 2.13,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 3,
+              "p50": 12.14,
+              "p95": 13.07,
+              "meanBytes": 2082,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/admin/inventory": {
+              "count": 3,
+              "p50": 592.75,
+              "p95": 607.01,
+              "meanBytes": 2580,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/cart": {
+              "count": 3,
+              "p50": 4.07,
+              "p95": 10.71,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/checkout/validate": {
+              "count": 3,
+              "p50": 1.37,
+              "p95": 9.61,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            },
+            "/me/orders": {
+              "count": 3,
+              "p50": 1.49,
+              "p95": 1.97,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 3
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 10,
+          "samples": 80,
+          "rps": 16.1,
+          "latency": {
+            "count": 80,
+            "p50": 9.24,
+            "p95": 1767.26
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 244,
+            "heapUsed": 47,
+            "heapTotal": 178,
+            "external": 23,
+            "arrayBuffers": 20,
+            "peakRss": 244
+          },
+          "mongod": {
+            "cpuSeconds": 23.71,
+            "residentMiB": 1139,
+            "cacheMiB": 389,
+            "docsExaminedPerRequest": 36651,
+            "keysExaminedPerRequest": 29897
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 1,
+            "db abortTransaction NoSuchTransaction": 1
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 9,
+              "p50": 868.3,
+              "p95": 906.71,
+              "meanBytes": 11512,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 9,
+              "p50": 104.38,
+              "p95": 111.85,
+              "meanBytes": 6170,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 9,
+              "p50": 2.91,
+              "p95": 3.79,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 9,
+              "p50": 21.08,
+              "p95": 27.76,
+              "meanBytes": 2082,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory": {
+              "count": 9,
+              "p50": 1767.26,
+              "p95": 1884.32,
+              "meanBytes": 2698,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/cart": {
+              "count": 9,
+              "p50": 4.95,
+              "p95": 8.17,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/checkout/validate": {
+              "count": 9,
+              "p50": 2.58,
+              "p95": 8.99,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/me/orders": {
+              "count": 9,
+              "p50": 3.16,
+              "p95": 7.57,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 9
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 8,
+              "p50": 9.24,
+              "p95": 24.9,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 8
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 25,
+          "samples": 200,
+          "rps": 19.46,
+          "latency": {
+            "count": 200,
+            "p50": 226.12,
+            "p95": 3373.76,
+            "p99": 7042.67
+          },
+          "errorRate": 0,
+          "http503": 0,
+          "failures": {},
+          "server": {
+            "rss": 269,
+            "heapUsed": 41,
+            "heapTotal": 167,
+            "external": 22,
+            "arrayBuffers": 19,
+            "peakRss": 269
+          },
+          "mongod": {
+            "cpuSeconds": 80.23,
+            "residentMiB": 1409,
+            "cacheMiB": 389,
+            "docsExaminedPerRequest": 35840,
+            "keysExaminedPerRequest": 29235
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db findAndModify WriteConflict": 119,
+            "db abortTransaction NoSuchTransaction": 119
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 22,
+              "p50": 1244.82,
+              "p95": 2372.45,
+              "meanBytes": 11512,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 22,
+              "p50": 240.41,
+              "p95": 1474.2,
+              "meanBytes": 6170,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 22,
+              "p50": 15.86,
+              "p95": 1162.59,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 22,
+              "p50": 64.19,
+              "p95": 1063.4,
+              "meanBytes": 2082,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/admin/inventory": {
+              "count": 22,
+              "p50": 2819.33,
+              "p95": 3692.9,
+              "meanBytes": 2732,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/me/cart": {
+              "count": 22,
+              "p50": 59.44,
+              "p95": 689.03,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            },
+            "/checkout/validate": {
+              "count": 23,
+              "p50": 29.45,
+              "p95": 226.12,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/me/orders": {
+              "count": 23,
+              "p50": 82.33,
+              "p95": 1070.59,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 23
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 22,
+              "p50": 2478.68,
+              "p95": 7148.42,
+              "meanBytes": 441,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 22
+              }
+            }
+          }
+        },
+        {
+          "concurrency": 50,
+          "samples": 400,
+          "rps": 17.4,
+          "latency": {
+            "count": 400,
+            "p50": 1231.33,
+            "p95": 7920.94,
+            "p99": 15002.13
+          },
+          "errorRate": 0.075,
+          "http503": 20,
+          "failures": {
+            "503": 20,
+            "TimeoutError": 10
+          },
+          "server": {
+            "rss": 272,
+            "heapUsed": 94,
+            "heapTotal": 178,
+            "external": 30,
+            "arrayBuffers": 27,
+            "peakRss": 272
+          },
+          "mongod": {
+            "cpuSeconds": 151.69,
+            "residentMiB": 1543,
+            "cacheMiB": 368,
+            "docsExaminedPerRequest": 27908,
+            "keysExaminedPerRequest": 23554
+          },
+          "lingeringAggregations": 0,
+          "unhandledServerErrors": {
+            "db aggregate MaxTimeMSExpired": 20,
+            "http MongoServerError GET": 20,
+            "http response GET": 20,
+            "db findAndModify WriteConflict": 462,
+            "db abortTransaction NoSuchTransaction": 462
+          },
+          "endpoints": {
+            "/products?category=category-1&finish=matte&availability=in-stock&maxPricePaise=5000&pageSize=24": {
+              "count": 44,
+              "p50": 1432.71,
+              "p95": 4258.38,
+              "meanBytes": 10480,
+              "failures": 4,
+              "http503": 4,
+              "statuses": {
+                "200": 40,
+                "503": 4
+              }
+            },
+            "/search?q=pearl+fixture&categoryScope=category-1": {
+              "count": 44,
+              "p50": 310.78,
+              "p95": 3515.58,
+              "meanBytes": 6170,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/products/fixture-00001": {
+              "count": 44,
+              "p50": 61.63,
+              "p95": 2014,
+              "meanBytes": 1094,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/products?status=active": {
+              "count": 44,
+              "p50": 361.8,
+              "p95": 3588.15,
+              "meanBytes": 2082,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 44
+              }
+            },
+            "/admin/inventory": {
+              "count": 45,
+              "p50": 3361.41,
+              "p95": 7043.57,
+              "meanBytes": 1819,
+              "failures": 16,
+              "http503": 16,
+              "statuses": {
+                "200": 29,
+                "503": 16
+              }
+            },
+            "/me/cart": {
+              "count": 45,
+              "p50": 990.81,
+              "p95": 5026.46,
+              "meanBytes": 456,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/checkout/validate": {
+              "count": 45,
+              "p50": 99.94,
+              "p95": 2442.81,
+              "meanBytes": 405,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/me/orders": {
+              "count": 45,
+              "p50": 402,
+              "p95": 4027.2,
+              "meanBytes": 3849,
+              "failures": 0,
+              "http503": 0,
+              "statuses": {
+                "200": 45
+              }
+            },
+            "/admin/inventory/fixture-00001-0/adjustments": {
+              "count": 44,
+              "p50": 7181.36,
+              "p95": 15002.2,
+              "meanBytes": 341,
+              "failures": 10,
+              "http503": 0,
+              "statuses": {
+                "200": 34,
+                "TimeoutError": 10
+              }
+            }
+          }
+        }
+      ],
+      "sustained": null,
+      "source": "curve2.jsonl"
+    }
+  ]
+}

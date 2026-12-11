@@ -5,6 +5,7 @@ import { Inventory } from '../../models/Inventory.js';
 import { Product } from '../../models/Product.js';
 import { ProductVariant } from '../../models/ProductVariant.js';
 import { cartValidationInput } from '../../validation/catalogue.js';
+import { describeVariant, publicProductDisplay, retainedProductDisplay } from './display.js';
 import { catalogueConflict, imageReferences, QUERY_MS } from './shared.js';
 
 const byPublicId = (rows) => new Map(rows.map((row) => [row.publicId, row]));
@@ -26,7 +27,7 @@ function totalsFor(lines) {
 /** Read-only. Results reflect observed catalogue and available stock and never reserve it. */
 export async function validateCartLines(
   input,
-  { session, includeSnapshots = false, mediaOrigins = [] } = {},
+  { session, includeSnapshots = false, displayAccess, mediaOrigins = [] } = {},
 ) {
   const lines = cartValidationInput.parse(input);
   const totals = totalsFor(lines);
@@ -41,13 +42,15 @@ export async function validateCartLines(
         publicId: mongoose.trusted({ $in: [...new Set(lines.map(({ productId }) => productId))] }),
       },
       'publicId categoryId subcategoryId status demonstration' +
-        (includeSnapshots ? ' name slug images' : ''),
+        (includeSnapshots || displayAccess ? ' name slug images' : '') +
+        (displayAccess === 'owned' ? ' publishedAt' : ''),
     ),
     lookup(
       ProductVariant,
       { publicId: mongoose.trusted({ $in: [...totals.keys()] }) },
       'publicId productId status saleEnabled pricePaise currency' +
-        (includeSnapshots ? ' sku options' : ''),
+        (includeSnapshots ? ' sku' : '') +
+        (includeSnapshots || displayAccess ? ' options' : ''),
     ),
   );
   const [inventory, categories] = await readPair(
@@ -79,24 +82,39 @@ export async function validateCartLines(
   const results = lines.map((line) => {
     const product = productMap.get(line.productId);
     const variant = variantMap.get(line.variantId);
+    const root = categoryMap.get(String(product?.categoryId));
+    const child = categoryMap.get(String(product?.subcategoryId));
+    const matches = product && variant?.productId?.equals?.(product._id);
+    const publiclyVisible = Boolean(
+      matches &&
+      product.status === 'active' &&
+      !product.demonstration &&
+      root &&
+      !root.parentId &&
+      (!product.subcategoryId || child?.parentId?.equals(root._id)) &&
+      variant.status === 'active',
+    );
+    const display = displayAccess
+      ? {
+          display: publiclyVisible
+            ? publicProductDisplay(product, mediaOrigins)
+            : displayAccess === 'owned'
+              ? retainedProductDisplay(product)
+              : null,
+          variantDescription: publiclyVisible ? describeVariant(variant.options) : null,
+        }
+      : undefined;
     const unavailable = (status) => ({
       ...line,
       status,
       unitPricePaise: null,
       availableQuantity: 0,
+      ...display,
     });
 
-    if (!product || !variant || !variant.productId.equals(product._id))
-      return unavailable('removed');
-    const root = categoryMap.get(String(product.categoryId));
-    const child = categoryMap.get(String(product.subcategoryId));
+    if (!matches) return unavailable('removed');
     if (
-      product.status !== 'active' ||
-      product.demonstration ||
-      !root ||
-      root.parentId ||
-      (product.subcategoryId && !child?.parentId?.equals(root._id)) ||
-      variant.status !== 'active' ||
+      !publiclyVisible ||
       !variant.saleEnabled ||
       !Number.isSafeInteger(variant.pricePaise) ||
       variant.pricePaise < 0 ||
@@ -134,7 +152,7 @@ export async function validateCartLines(
         });
       }
     }
-    return { ...line, status, unitPricePaise: variant.pricePaise, availableQuantity };
+    return { ...line, status, unitPricePaise: variant.pricePaise, availableQuantity, ...display };
   });
   return {
     lines: results,
