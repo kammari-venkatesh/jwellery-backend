@@ -10,6 +10,49 @@ import { checkCatalogueWriteStorage } from '../src/services/catalogue/writeStora
 import { checkCommerceStorage } from '../src/services/commerce/storage.js';
 import { createLogger } from '../src/utils/logger.js';
 
+function dispatchExpress(app, req, res) {
+  if (typeof res?.once !== 'function') {
+    return app(req, res);
+  }
+  if (res.writableEnded) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const cleanup = () => {
+      res.off?.('finish', finish);
+      res.off?.('close', finish);
+    };
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve();
+    };
+    res.once('finish', finish);
+    res.once('close', finish);
+    try {
+      app(req, res, (error) => {
+        if (error) {
+          if (!settled) {
+            settled = true;
+            cleanup();
+            reject(error);
+          }
+          return;
+        }
+        finish();
+      });
+    } catch (error) {
+      if (!settled) {
+        settled = true;
+        cleanup();
+        reject(error);
+      }
+    }
+  });
+}
+
 /**
  * Vercel Serverless adapter wrapping the Express application without `server.listen()` or
  * process-killing `process.exit(1)` calls on cold starts. Safe to import in unit tests.
@@ -21,7 +64,11 @@ export function createServerlessHandler({ envSource } = {}) {
   async function initRuntime() {
     const config = loadEnv(envSource ?? process.env);
     const logger = createLogger(config);
-    const database = createDatabase({ ...config.database, logger });
+    const database = createDatabase({
+      ...config.database,
+      serverSelectionTimeoutMS: Math.min(config.database.serverSelectionTimeoutMS ?? 5000, 3500),
+      logger,
+    });
 
     const ensureConnected = async () => {
       if (mongoose.connection.readyState === 1) return true;
@@ -114,7 +161,7 @@ export function createServerlessHandler({ envSource } = {}) {
           }
         }
       }
-      return runtime.app(req, res);
+      await dispatchExpress(runtime.app, req, res);
     } catch (error) {
       runtime = null;
       if (error instanceof EnvValidationError) {
