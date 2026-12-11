@@ -1,5 +1,6 @@
 # Vercel backend deployment audit
 
+This audit records the earlier split-origin deployment state. The active two-project architecture and manual production settings are in the [deployment guide](./DEPLOYMENT_INTEGRATION.md).
 Audit date 2026-12-11.
 
 ## Hosted results

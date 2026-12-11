@@ -31,12 +31,18 @@ export function createAuthService({
       await challenges.request('verification', email);
     },
 
-    async signIn({ email, password, mfaCode }, { previousSecret, adminOrigin } = {}) {
+    async signIn({ email, password, mfaCode }, { previousSecret, adminOrigin, expectedRole } = {}) {
       const user = await User.findOne({ email })
         .select('+passwordHash +authVersion +adminMfaSecret')
         .lean();
       const validPassword = await verifyPassword(password, user?.passwordHash);
-      if (!user || !validPassword || user.status !== 'active' || !user.emailVerifiedAt) {
+      if (
+        !user ||
+        !validPassword ||
+        user.status !== 'active' ||
+        !user.emailVerifiedAt ||
+        (expectedRole && user.role !== expectedRole)
+      ) {
         throw invalidCredentials();
       }
 

@@ -2,10 +2,9 @@ import { Router } from 'express';
 import { z } from 'zod';
 
 import {
-  readSessionCookie,
+  resolveSessionIdentity,
   requireAuthentication,
   requireRole,
-  sessionCookie,
 } from '../../middlewares/authentication.js';
 import { requireTrustedOrigin } from '../../middlewares/csrf.js';
 import { validateRequest } from '../../middlewares/validateRequest.js';
@@ -65,8 +64,7 @@ export function createAdminCatalogueRouter({ config, authService, catalogueWrite
   router.use(
     requireAuthentication(async (req) => {
       if (!authService) throw ApiError.serviceUnavailable('Authentication is unavailable');
-      const cookie = sessionCookie(config.isProduction);
-      return authService.sessions.resolve(readSessionCookie(req, cookie.name));
+      return resolveSessionIdentity(req, config, authService.sessions, 'admin');
     }),
     requireRole('admin'),
     (req, _res, next) => {

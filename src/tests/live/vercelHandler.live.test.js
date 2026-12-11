@@ -15,6 +15,7 @@ import { StockAdjustment } from '../../models/StockAdjustment.js';
 import { User } from '../../models/User.js';
 import { sealAdminTotp, totpCode } from '../../services/auth/adminMfa.js';
 import { hashPassword } from '../../services/auth/password.js';
+import { digestSecret } from '../../services/auth/secrets.js';
 import {
   catalogueControlCollection,
   catalogueModels,
@@ -29,9 +30,9 @@ const adminSeed = randomBytes(20);
 const customerEmail = 'customer-vercel@example.test';
 const adminEmail = 'admin-vercel@example.test';
 
-function getCookie(response) {
+function getCookie(response, name = '__Host-ayra_session') {
   const [header] = response.headers['set-cookie'];
-  expect(header).toMatch(/^__Host-ayra_session=/);
+  expect(header.startsWith(name + '=')).toBe(true);
   expect(header).toMatch(/; Path=\//);
   expect(header).toContain('; Secure');
   expect(header).toContain('; HttpOnly');
@@ -246,5 +247,134 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
       .set('Origin', adminOrigin)
       .set('Cookie', cookie)
       .expect(503);
+  });
+
+  it('isolates customer and admin sessions on one production origin', async () => {
+    const seed = randomBytes(20);
+    const email = 'admin-unified-vercel@example.test';
+    const admin = new User({
+      email,
+      role: 'admin',
+      fullName: 'Unified Admin Fixture',
+      passwordHash: await hashPassword(password),
+      emailVerifiedAt: new Date(),
+    });
+    admin.adminMfaSecret = sealAdminTotp(seed, adminKey, admin.publicId);
+    await admin.save();
+
+    const unified = createServerlessHandler({
+      envSource: {
+        NODE_ENV: 'production',
+        MONGODB_URI: uri,
+        CLIENT_ORIGIN: clientOrigin,
+        ADMIN_ORIGIN: clientOrigin,
+        AUTH_ADMIN_TOTP_KEY: adminKey.toString('base64url'),
+        LOG_LEVEL: 'silent',
+      },
+    });
+    const login = () => request(unified).post('/api/v1/auth/login').set('Origin', clientOrigin);
+    const markAdmin = (call) => call.set('X-Ayra-Session', 'admin');
+    const mfaCode = totpCode(seed, Math.floor(Date.now() / 30000));
+    await login().send({ email, password, mfaCode }).expect(401);
+    await markAdmin(login()).send({ email, password }).expect(401);
+    await markAdmin(login()).send({ email: customerEmail, password }).expect(401);
+
+    const customerLogin = await login().send({ email: customerEmail, password }).expect(200);
+    const adminLogin = await markAdmin(login()).send({ email, password, mfaCode }).expect(200);
+    const customerCookie = getCookie(customerLogin);
+    const adminCookieName = '__Host-ayra_admin_session';
+    const adminCookie = getCookie(adminLogin, adminCookieName);
+    expect(customerLogin.headers['set-cookie'][0]).toContain('Max-Age=86400');
+    expect(adminLogin.headers['set-cookie'][0]).toContain('Max-Age=14400');
+    const both = customerCookie + '; ' + adminCookie;
+    const session = (cookie = both) =>
+      request(unified).get('/api/v1/auth/session').set('Cookie', cookie);
+    expect((await session().expect(200)).body.data.customer.email).toBe(customerEmail);
+    expect((await markAdmin(session()).expect(200)).body.data.administrator.email).toBe(email);
+    expect((await markAdmin(session(customerCookie)).expect(200)).body.data.customer).toBeNull();
+
+    const inventory = '/api/v1/admin/inventory/' + variant.publicId;
+    const withBoth = (call) => call.set('Origin', clientOrigin).set('Cookie', both);
+    await request(unified).get('/api/v1/products/vercel-fixture-ring').expect(200);
+    for (const path of ['/api/v1/admin/products', inventory]) {
+      await markAdmin(request(unified).get(path).set('Cookie', customerCookie)).expect(401);
+      await request(unified).get(path).set('Cookie', both).expect(200);
+    }
+    const initial = await withBoth(request(unified).get(inventory)).expect(200);
+    const adjustmentKey = randomUUID();
+    const adjust = () =>
+      withBoth(request(unified).post(inventory + '/adjustments'))
+        .set('Idempotency-Key', adjustmentKey)
+        .send({ delta: 1, reason: 'Unified origin fixture adjustment' });
+    const [adjusted, replay] = await Promise.all([adjust().expect(200), adjust().expect(200)]);
+    expect(adjusted.body.data).toEqual(replay.body.data);
+    expect(adjusted.body.data.inventory.availableStock).toBe(
+      initial.body.data.inventory.availableStock + 1,
+    );
+    expect(await StockAdjustment.countDocuments({ requestKey: adjustmentKey })).toBe(1);
+
+    const cart = '/api/v1/me/cart';
+    const wishlist = '/api/v1/me/wishlist';
+    const line = { productId: 'vercel-fixture-ring', variantId: variant.publicId, quantity: 2 };
+    await request(unified).get(cart).set('Cookie', adminCookie).expect(401);
+    const added = await withBoth(request(unified).post(cart + '/items'))
+      .send(line)
+      .expect(200);
+    expect(added.body.data.cart.lines).toEqual([expect.objectContaining(line)]);
+    const saved = await withBoth(
+      request(unified).put(wishlist + '/items/' + line.productId),
+    ).expect(200);
+    expect(saved.body.data.wishlist.items).toEqual([
+      expect.objectContaining({ productId: line.productId }),
+    ]);
+    const quote = await withBoth(request(unified).post('/api/v1/checkout/quote'))
+      .send({
+        lines: [line],
+        contact: { fullName: 'Customer Fixture', mobile: '9876543210', email: customerEmail },
+        deliveryAddress: {
+          line1: 'Fixture Street',
+          city: 'Mumbai',
+          state: 'Maharashtra',
+          pinCode: '400001',
+          country: 'IN',
+        },
+      })
+      .expect(200);
+    expect(quote.body.data.quote.totals).toMatchObject({
+      merchandiseSubtotalPaise: 250198,
+      payablePaise: null,
+    });
+    await withBoth(request(unified).post('/api/v1/orders'))
+      .set('Idempotency-Key', randomUUID())
+      .send({ quoteId: randomUUID() })
+      .expect(503);
+
+    const logout = (cookie = both) =>
+      request(unified).post('/api/v1/auth/logout').set('Cookie', cookie);
+    await markAdmin(logout()).expect(403);
+    await markAdmin(logout()).set('Origin', 'https://other.example.test').expect(403);
+    const wrongRoleCookie =
+      '__Host-ayra_session=' + adminCookie.slice(adminCookie.indexOf('=') + 1);
+    await logout(wrongRoleCookie).set('Origin', clientOrigin).expect(200);
+    expect((await markAdmin(session()).expect(200)).body.data.administrator.email).toBe(email);
+
+    const customerSecret = customerCookie.slice(customerCookie.indexOf('=') + 1);
+    await AuthSession.collection.updateOne(
+      { digest: digestSecret(customerSecret) },
+      { $set: { expiresAt: new Date(0) } },
+    );
+    expect((await session().expect(200)).body.data.customer).toBeNull();
+    expect((await markAdmin(session()).expect(200)).body.data.administrator.email).toBe(email);
+
+    const replacement = getCookie(
+      await login().send({ email: customerEmail, password }).expect(200),
+    );
+    const cleared = await markAdmin(logout()).set('Origin', clientOrigin).expect(200);
+    expect(getCookie(cleared, adminCookieName)).toBe(adminCookieName + '=');
+    expect((await markAdmin(session()).expect(200)).body.data.customer).toBeNull();
+    expect((await session(replacement).expect(200)).body.data.customer.email).toBe(customerEmail);
+    const customerLogout = await logout(replacement).set('Origin', clientOrigin).expect(200);
+    expect(getCookie(customerLogout)).toBe('__Host-ayra_session=');
+    expect((await session(replacement).expect(200)).body.data.customer).toBeNull();
   });
 });

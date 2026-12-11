@@ -2,10 +2,9 @@ import { raw, Router } from 'express';
 import { z } from 'zod';
 
 import {
-  readSessionCookie,
+  resolveSessionIdentity,
   requireAuthentication,
   requireRole,
-  sessionCookie,
 } from '../../middlewares/authentication.js';
 import { requireTrustedOrigin } from '../../middlewares/csrf.js';
 import { apiRateLimiter } from '../../middlewares/rateLimiter.js';
@@ -268,13 +267,13 @@ export function buildCommerceRoutes({
     next();
   };
   const trusted = requireTrustedOrigin([config.corsOrigins[0]]);
-  const cookie = sessionCookie(config.isProduction);
   const resolveIdentity = (req) =>
-    authService?.sessions.resolve(readSessionCookie(req, cookie.name));
-  const authenticate = requireAuthentication((req) => {
-    if (!authService) throw ApiError.serviceUnavailable('Authentication is unavailable');
-    return resolveIdentity(req);
-  });
+    resolveSessionIdentity(req, config, authService?.sessions, 'customer');
+  const authenticate = (role) =>
+    requireAuthentication((req) => {
+      if (!authService) throw ApiError.serviceUnavailable('Authentication is unavailable');
+      return resolveSessionIdentity(req, config, authService.sessions, role);
+    });
   const optionalActor = async (req) => {
     // A caller with an explicit guest capability accesses that guest order independently.
     const capability = guest(req);
@@ -284,9 +283,15 @@ export function buildCommerceRoutes({
     if (identity.user.role !== 'customer') throw forbidden();
     return { customerId: identity.userId, auditId: identity.user.id };
   };
-  mountCustomer(router, { authenticate, trusted, ready, customer, orders });
+  mountCustomer(router, {
+    authenticate: authenticate('customer'),
+    trusted,
+    ready,
+    customer,
+    orders,
+  });
   mountAdmin(router, {
-    authenticate,
+    authenticate: authenticate('admin'),
     adminOrigin: config.auth.adminOrigin,
     ready,
     orders,

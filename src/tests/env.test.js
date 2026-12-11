@@ -59,6 +59,21 @@ describe('loadEnv', () => {
     ).not.toThrow();
   });
 
+  it('accepts a shared bare production HTTPS origin and retains the session lifetimes', () => {
+    const origin = 'https://shop.example.test';
+    const env = {
+      NODE_ENV: 'production',
+      MONGODB_URI: 'mongodb+srv://cluster.example.net/app',
+      CLIENT_ORIGIN: origin,
+      ADMIN_ORIGIN: origin,
+    };
+    const config = loadEnv(env);
+    expect(config.corsOrigins).toEqual([origin]);
+    expect(config.auth.unifiedOrigin).toBe(true);
+    expect(config.auth.sessionTtlSeconds).toEqual({ customer: 86400, admin: 14400 });
+    expect(() => loadEnv({ ...env, ADMIN_ORIGIN: origin + '/admin' })).toThrow(/ADMIN_ORIGIN/);
+  });
+
   it('never echoes supplied values in the error message', () => {
     const secretUri = 'mysql://admin:SuperSecret123@db.internal/shop';
 

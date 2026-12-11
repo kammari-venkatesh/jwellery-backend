@@ -104,13 +104,6 @@ const envSchema = z
       });
     }
     if (env.NODE_ENV === 'production') {
-      if (env.AUTH_ADMIN_TOTP_KEY && env.CLIENT_ORIGIN === env.ADMIN_ORIGIN) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['ADMIN_ORIGIN'],
-          message: 'must differ from CLIENT_ORIGIN when administrator MFA is configured',
-        });
-      }
       for (const name of ['CLIENT_ORIGIN', 'ADMIN_ORIGIN']) {
         if (!env[name].startsWith('https://')) {
           ctx.addIssue({ code: 'custom', path: [name], message: 'must use https in production' });
@@ -146,7 +139,7 @@ export function loadEnv(source = process.env) {
     logLevel: env.LOG_LEVEL,
     trustProxy: env.TRUST_PROXY,
     jsonBodyLimit: env.JSON_BODY_LIMIT,
-    corsOrigins: Object.freeze([env.CLIENT_ORIGIN, env.ADMIN_ORIGIN]),
+    corsOrigins: Object.freeze([...new Set([env.CLIENT_ORIGIN, env.ADMIN_ORIGIN])]),
     rateLimit: Object.freeze({ windowMs: env.RATE_LIMIT_WINDOW_MS, max: env.RATE_LIMIT_MAX }),
     database: Object.freeze({
       uri: env.MONGODB_URI,
@@ -157,6 +150,7 @@ export function loadEnv(source = process.env) {
     catalogue: Object.freeze({ mediaOrigins: Object.freeze(env.CATALOGUE_MEDIA_ORIGINS) }),
     auth: Object.freeze({
       adminOrigin: env.ADMIN_ORIGIN,
+      unifiedOrigin: env.CLIENT_ORIGIN === env.ADMIN_ORIGIN,
       sessionTtlSeconds: Object.freeze({
         customer: env.AUTH_CUSTOMER_SESSION_TTL_SECONDS,
         admin: env.AUTH_ADMIN_SESSION_TTL_SECONDS,

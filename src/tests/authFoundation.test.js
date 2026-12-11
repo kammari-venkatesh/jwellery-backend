@@ -6,10 +6,17 @@ import { describe, expect, it } from 'vitest';
 
 import { createApp } from '../app.js';
 import { loadEnv } from '../config/env.js';
-import { requireOwner, requireRole } from '../middlewares/authentication.js';
+import {
+  ADMIN_SESSION_HEADER,
+  requireOwner,
+  requireRole,
+  resolveSessionIdentity,
+  sessionCookie,
+} from '../middlewares/authentication.js';
 import { errorHandler } from '../middlewares/errorHandler.js';
 import { matchingAdminStep, sealAdminTotp, totpCode } from '../services/auth/adminMfa.js';
 import { hashPassword, verifyPassword } from '../services/auth/password.js';
+import { newSecret } from '../services/auth/secrets.js';
 import { profileInput, registerInput, signInInput } from '../validation/auth.js';
 import { silentLogger, testConfig } from './helpers.js';
 
@@ -137,5 +144,84 @@ describe('authorization policies', () => {
     await request(app).get('/owned').set('X-Test-Role', 'customer').expect(200);
     await request(app).get('/other').set('X-Test-Role', 'customer').expect(404);
     await request(app).get('/other').set('X-Test-Role', 'admin').expect(404);
+  });
+});
+
+describe('unified origin cookie and CORS session isolation', () => {
+  it('assigns distinct host-locked HttpOnly Lax cookies per role in production', () => {
+    expect(sessionCookie(true, 'customer')).toEqual({
+      name: '__Host-ayra_session',
+      options: { httpOnly: true, secure: true, sameSite: 'lax', path: '/' },
+    });
+    expect(sessionCookie(true, 'admin')).toEqual({
+      name: '__Host-ayra_admin_session',
+      options: { httpOnly: true, secure: true, sameSite: 'lax', path: '/' },
+    });
+  });
+
+  it('prevents cross-role session resolution on a shared production origin', async () => {
+    const config = loadEnv({
+      NODE_ENV: 'production',
+      MONGODB_URI: 'mongodb+srv://cluster.example.net/ayra_production',
+      CLIENT_ORIGIN: 'https://jwellery-frontend-azure.vercel.app',
+      ADMIN_ORIGIN: 'https://jwellery-frontend-azure.vercel.app',
+      AUTH_ADMIN_TOTP_KEY: randomBytes(32).toString('base64url'),
+    });
+    const customerSecret = newSecret();
+    const adminSecret = newSecret();
+    const sessions = {
+      async resolve(secret) {
+        if (secret === customerSecret) return { userId: 'cust-1', user: { role: 'customer' } };
+        if (secret === adminSecret) return { userId: 'adm-1', user: { role: 'admin' } };
+        return null;
+      },
+    };
+    const mockReq = (cookieHeader) => ({ get: (name) => (name === 'Cookie' ? cookieHeader : '') });
+
+    const customerInAdminSlot = `__Host-ayra_admin_session=${customerSecret}`;
+    await expect(
+      resolveSessionIdentity(mockReq(customerInAdminSlot), config, sessions, 'admin'),
+    ).resolves.toBeNull();
+
+    const adminInCustomerSlot = `__Host-ayra_session=${adminSecret}`;
+    await expect(
+      resolveSessionIdentity(mockReq(adminInCustomerSlot), config, sessions, 'customer'),
+    ).resolves.toBeNull();
+
+    const bothCookies = `__Host-ayra_session=${customerSecret}; __Host-ayra_admin_session=${adminSecret}`;
+    await expect(
+      resolveSessionIdentity(mockReq(bothCookies), config, sessions, 'customer'),
+    ).resolves.toMatchObject({ userId: 'cust-1' });
+    await expect(
+      resolveSessionIdentity(mockReq(bothCookies), config, sessions, 'admin'),
+    ).resolves.toMatchObject({ userId: 'adm-1' });
+  });
+
+  it('allows X-Ayra-Session preflight on the unified origin while rejecting foreign origins', async () => {
+    const origin = 'https://jwellery-frontend-azure.vercel.app';
+    const app = createApp({
+      config: loadEnv({
+        NODE_ENV: 'production',
+        MONGODB_URI: 'mongodb+srv://cluster.example.net/ayra_production',
+        CLIENT_ORIGIN: origin,
+        ADMIN_ORIGIN: origin,
+      }),
+      logger: silentLogger,
+    });
+
+    const allowed = await request(app)
+      .options('/api/v1/auth/session')
+      .set('Origin', origin)
+      .set('Access-Control-Request-Method', 'GET')
+      .set('Access-Control-Request-Headers', ADMIN_SESSION_HEADER);
+    expect(allowed.status).toBe(204);
+    expect(allowed.headers['access-control-allow-origin']).toBe(origin);
+    expect(allowed.headers['access-control-allow-headers']).toContain(ADMIN_SESSION_HEADER);
+
+    const rejected = await request(app)
+      .get('/api/v1/health')
+      .set('Origin', 'https://untrusted.example');
+    expect(rejected.status).toBe(403);
+    expect(rejected.body.error.code).toBe('CORS_REJECTED');
   });
 });

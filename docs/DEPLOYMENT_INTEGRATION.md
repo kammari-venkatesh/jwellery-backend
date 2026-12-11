@@ -1,29 +1,31 @@
 # AYRA Vercel deployment integration
 
-The deployment uses three Vercel projects and a MongoDB Atlas replica set. The API project points to the backend repository root. The storefront and admin projects point to `client` and `admin` respectively in the frontend repository, with workspace source outside the project root included at build time. Use the Vite preset and `dist` relative to each frontend root. [Vercel monorepos](https://vercel.com/docs/monorepos/monorepo-faq)
+The deployment uses two Vercel projects and one MongoDB Atlas replica set. The API project uses the backend repository root. The frontend project builds both applications from the frontend repository, serving the storefront at `/` and AYRA Operations at `/admin`.
 
-- Storefront production alias verified on 2026-12-11. [AYRA storefront](https://jwellery-frontend-azure.vercel.app)
-- API production alias verified on 2026-12-11. [AYRA API](https://jwellery-backend-murex.vercel.app/api/v1/health)
-- Separate admin project and its public hostname are pending at this audit. Select an eligible Vercel team and its existing plan when preparing the project. Vercel Hobby is limited to personal or non-commercial use. [Vercel terms](https://vercel.com/legal/terms#hobby-plan)
+- [Storefront](https://jwellery-frontend-azure.vercel.app)
+- [AYRA Operations](https://jwellery-frontend-azure.vercel.app/admin)
+- [API liveness](https://jwellery-backend-murex.vercel.app/api/v1/health)
 
 ## Vercel project settings
 
 The API project's `vercel.json` sets `framework: null`. It rewrites requests to the exported Node handler in `api/index.js`. The hosted handler awaits the Express response and reuses initialized state in a warm instance. Local `npm start` uses the standalone listener. Both use the lockfile and Node 24.
 
-Both frontend configurations rewrite browser `/api/*` requests to the API origin. Keep the API base unset or relative (`/api/v1`) at build time. The storefront's Content Security Policy uses `connect-src 'self'`, so an absolute API-host override would fail the policy. Keep the proxy before the SPA fallback. For a storefront project building from the repository root, keep the root routing config aligned with `client/vercel.json`. [Vercel external rewrites](https://vercel.com/docs/routing/rewrites)
+The existing storefront project uses the Vite preset, Node 24.x, Root Directory `client` and “Include source files outside of the Root Directory”. Use `npm ci --prefix .. --include=dev` to install, `npm --prefix .. run build:unified` to build and `dist` for the output. The alternative existing repository-root configuration uses `npm ci --include=dev`, `npm run build:unified` and `client/dist`. Keep `VITE_SITE_ORIGIN=https://jwellery-frontend-azure.vercel.app` and `VITE_API_BASE_URL` unset or `/api/v1`. Each configuration proxies browser `/api/*` requests before routing either application shell. [Vercel monorepos](https://vercel.com/docs/monorepos/monorepo-faq) · [Vercel external rewrites](https://vercel.com/docs/routing/rewrites)
 
 Configure the following in the **Production** environment of the API project and then redeploy. These values apply at runtime.
 
-| Key                       | Production value                                                                                                                                       |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `NODE_ENV`                | `production`                                                                                                                                           |
-| `MONGODB_URI`             | Secret Atlas SRV URL from a dedicated runtime credential scoped to the explicit `ayra_production` database. Preserve Atlas TLS and connection options. |
-| `CLIENT_ORIGIN`           | `https://jwellery-frontend-azure.vercel.app`                                                                                                           |
-| `ADMIN_ORIGIN`            | Verified exact HTTPS origin of the separate AYRA admin Vercel project.                                                                                 |
-| `CATALOGUE_MEDIA_ORIGINS` | Comma-separated HTTPS asset origins after approval.                                                                                                    |
-| `AUTH_ADMIN_TOTP_KEY`     | Secret from secure enrollment. Administrator login requires this and a verified, enrolled operator.                                                    |
-| `LOG_LEVEL`               | `info` or the approved structured log level.                                                                                                           |
-| `TRUST_PROXY`             | Defaults to zero. Verify forwarded-IP behavior through both Vercel projects before selecting trusted hops or defining a shared ingress rate limit.     |
+| Key                                 | Production value                                                                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `NODE_ENV`                          | `production`                                                                                                                                           |
+| `MONGODB_URI`                       | Secret Atlas SRV URL from a dedicated runtime credential scoped to the explicit `ayra_production` database. Preserve Atlas TLS and connection options. |
+| `CLIENT_ORIGIN`                     | `https://jwellery-frontend-azure.vercel.app`                                                                                                           |
+| `ADMIN_ORIGIN`                      | `https://jwellery-frontend-azure.vercel.app`                                                                                                           |
+| `CATALOGUE_MEDIA_ORIGINS`           | Comma-separated HTTPS asset origins after approval.                                                                                                    |
+| `AUTH_ADMIN_TOTP_KEY`               | Secret from secure enrollment. Administrator login requires this and a verified, enrolled operator.                                                    |
+| `AUTH_CUSTOMER_SESSION_TTL_SECONDS` | `86400` (default, 24 hours).                                                                                                                           |
+| `AUTH_ADMIN_SESSION_TTL_SECONDS`    | `14400` (default, 4 hours).                                                                                                                            |
+| `LOG_LEVEL`                         | `info` or the approved structured log level.                                                                                                           |
+| `TRUST_PROXY`                       | Defaults to zero. Verify forwarded-IP behavior through both Vercel projects before selecting trusted hops or defining a shared ingress rate limit.     |
 
 Use bare HTTPS origins without paths or trailing slashes. Store credentials and TOTP material in the deployment secret store. Production and preview values apply independently, so a preview alias needs a separate isolated configuration before using authenticated features. Keep the build's `VITE_SITE_ORIGIN` tied to the approved storefront alias and indexing and structured data offers gated by owner decisions.
 
@@ -31,9 +33,9 @@ Review database network access for the selected Vercel region and connectivity f
 
 ## Verification order
 
-1. Deploy the existing admin app separately and record its actual production HTTPS origin. Apply both origins to the API project and redeploy. Confirm JSON 200 at the direct API's `/api/v1/health`, `/api/v1/ready`, `/api/v1/ready/writes` and `/api/v1/products?pageSize=1`. Empty results are normal for an empty approved catalogue.
-2. Repeat through each Vercel frontend. Verify same-origin proxy requests preserve the Origin, request ID, Set-Cookie and no-store headers needed by authentication. Check the storefront's page title, CSP and private-path headers.
-3. Use an actually verified customer and an enrolled admin. In a fresh browser, verify sign-in, reload, logout, role isolation and blocked CSRF. Verify inventory writes and idempotency only against expressly designated fixture records. Keep payment and commercial order flows disabled.
+1. Save the two matching Production origins and deploy the backend commit containing shared-origin support. Confirm JSON HTTP 200 at the direct API's `/api/v1/health`, `/api/v1/ready`, `/api/v1/ready/writes` and `/api/v1/products?pageSize=1`. An empty approved catalogue returns an empty result page.
+2. Deploy the unified frontend commit on the existing storefront project. Repeat the API checks through its HTTPS origin and verify `/admin/login`, an admin deep link and private-path `noindex, nofollow` and `no-store` headers.
+3. From one browser, use a verified customer and a TOTP-enrolled administrator. Verify login, reload, logout, independent sessions and CSRF. The customer cookie is `__Host-ayra_session`. The admin uses `__Host-ayra_admin_session` with `X-Ayra-Session: admin` on shared authentication endpoints. Admin APIs validate the stored administrator role. Both cookies are host-only, Secure, HttpOnly and SameSite=Lax. The shared origin means both applications rely on the same CSP and XSS protections. Verify inventory writes and idempotency against expressly designated fixture records and keep commercial features fail-closed.
 4. After the owner approves catalogue records, verify taxonomy pages, price and stock visibility, search and product details with those records. See the [demonstration release checklist](./DEMO_CATALOGUE_APPROVAL.md).
 
 See the [deployment audit](./VERCEL_DEPLOYMENT_AUDIT.md) for observed hosted responses, runtime limits and the remaining Phase 21 blockers.

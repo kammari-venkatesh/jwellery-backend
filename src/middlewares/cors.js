@@ -2,6 +2,7 @@ import { ERROR_CODES } from '../constants/api.js';
 import cors from 'cors';
 
 import { ApiError } from '../utils/ApiError.js';
+import { ADMIN_SESSION_HEADER } from './authentication.js';
 
 /**
  * Allows only the configured storefront and admin origins. Requests without an Origin header
@@ -20,7 +21,13 @@ export function corsMiddleware(allowedOrigins) {
     },
     credentials: true,
     methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id', 'Idempotency-Key'],
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'X-Request-Id',
+      'Idempotency-Key',
+      ADMIN_SESSION_HEADER,
+    ],
     exposedHeaders: ['X-Request-Id'],
     maxAge: 600,
   });

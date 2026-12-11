@@ -1,7 +1,9 @@
 import { Router } from 'express';
 
 import {
+  ADMIN_SESSION_HEADER,
   readSessionCookie,
+  resolveSessionIdentity,
   requireAuthentication,
   sessionCookie,
 } from '../../middlewares/authentication.js';
@@ -47,20 +49,28 @@ export function createAuthRouter({ config, authService, authenticationReady }) {
     next();
   };
   const { sessions, challenges } = authService;
-  const cookie = sessionCookie(config.isProduction);
   const isAdminOrigin = (req) => req.get('Origin') === config.auth.adminOrigin;
-  const cookieSecret = (req) => readSessionCookie(req, cookie.name);
+  // Legacy split-origin deployments keep their single cookie per host.
+  const roleFor = (req) =>
+    config.auth.unifiedOrigin
+      ? req.get(ADMIN_SESSION_HEADER) === 'admin'
+        ? 'admin'
+        : 'customer'
+      : undefined;
+  const cookieFor = (req) => sessionCookie(config.isProduction, roleFor(req));
   const resolveIdentity = async (req) => {
-    const identity = await sessions.resolve(cookieSecret(req));
+    const identity = await resolveSessionIdentity(req, config, sessions, roleFor(req));
     if (identity?.user.role === 'admin' && req.get('Origin') && !isAdminOrigin(req)) return null;
     return identity;
   };
   const authenticator = requireAuthentication(resolveIdentity);
   const replaceableSecret = async (req) => {
-    const secret = cookieSecret(req);
-    if (secret && !isAdminOrigin(req) && (await sessions.resolve(secret))?.user.role === 'admin') {
-      throw forbidden();
-    }
+    const secret = readSessionCookie(req, cookieFor(req).name);
+    if (!secret) return undefined;
+    const role = roleFor(req);
+    const identity = await sessions.resolve(secret);
+    if (role && identity?.user.role !== role) return undefined;
+    if (identity?.user.role === 'admin' && !isAdminOrigin(req)) throw forbidden();
     return secret;
   };
   const throttle = apiRateLimiter({ ...config.auth.rateLimit, id: 'auth' });
@@ -93,7 +103,9 @@ export function createAuthRouter({ config, authService, authenticationReady }) {
       const { user, session } = await authService.signIn(input(res), {
         previousSecret: await replaceableSecret(req),
         adminOrigin: isAdminOrigin(req),
+        expectedRole: roleFor(req),
       });
+      const cookie = cookieFor(req);
       res.cookie(cookie.name, session.secret, { ...cookie.options, maxAge: session.maxAge });
       sendSuccess(req, res, identityData(user));
     },
@@ -101,6 +113,7 @@ export function createAuthRouter({ config, authService, authenticationReady }) {
 
   router.post('/auth/logout', trusted, async (req, res) => {
     await sessions.revoke(await replaceableSecret(req));
+    const cookie = cookieFor(req);
     res.clearCookie(cookie.name, cookie.options);
     sendSuccess(req, res, { signedOut: true });
   });
