@@ -179,7 +179,13 @@ function validateSeedBundle(seed, { mediaOrigin, mediaPrefix, publish, checkLoca
       }
     }
     if (publish && !imageRefs.some((img) => img.role === 'primary')) {
-      errors.push(`Product ${prod.id}: primary image is required for publication`);
+      if (imageRefs.length === 0) {
+        warnings.push(
+          `Product ${prod.id}: no approved image; storefront uses labelled placeholder`,
+        );
+      } else {
+        errors.push(`Product ${prod.id}: primary image is required when images are provided`);
+      }
     }
     if (imageRefs.filter((img) => img.role === 'primary').length > 1) {
       errors.push(`Product ${prod.id}: at most one primary image allowed`);

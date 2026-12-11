@@ -175,7 +175,7 @@
       "id": "demo-ring-01",
       "slug": "demo-ring-01",
       "name": "Aurelia Solitaire Ring",
-      "description": "Four-prong crystal solitaire silhouette set cleanly over a tapered champagne-tone band.",
+      "description": "Four-prong crystal solitaire silhouette set cleanly over a tapered champagne-tone band. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "rings",
       "subcategory": "solitaire",
       "collections": ["signature", "bridal"],
@@ -535,7 +535,7 @@
       "id": "demo-necklace-01",
       "slug": "demo-necklace-01",
       "name": "Celeste Pendant Necklace",
-      "description": "Fine trace chain carrying a luminous bezel-set crystal solitaire pendant.",
+      "description": "Fine trace chain carrying a luminous bezel-set crystal solitaire pendant. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "necklaces",
       "subcategory": "pendant",
       "collections": ["signature"],
@@ -593,7 +593,7 @@
       "id": "demo-earrings-01",
       "slug": "demo-earrings-01",
       "name": "Lumière Drop Earrings",
-      "description": "Fluid sculptural links framed with light-catching crystal pavé facets.",
+      "description": "Fluid sculptural links framed with light-catching crystal pavé facets. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "earrings",
       "subcategory": "drop",
       "collections": ["modern-heirlooms", "signature"],
@@ -651,7 +651,7 @@
       "id": "demo-bracelet-01",
       "slug": "demo-bracelet-01",
       "name": "Riviera Tennis Bracelet",
-      "description": "Articulated line bracelet linking matched brilliant-cut crystal stones in crisp bezel mounts.",
+      "description": "Articulated line bracelet linking matched brilliant-cut crystal stones in crisp bezel mounts. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "bracelets",
       "subcategory": "tennis",
       "collections": ["signature", "modern-heirlooms"],
@@ -698,7 +698,7 @@
       "id": "demo-ring-02",
       "slug": "demo-ring-02",
       "name": "Solenne Bezel Signet Ring",
-      "description": "Architectural signet proportions holding a flush-set round brilliant-cut crystal centre.",
+      "description": "Architectural signet proportions holding a flush-set round brilliant-cut crystal centre. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "rings",
       "subcategory": "statement",
       "collections": ["modern-heirlooms"],
@@ -719,12 +719,6 @@
           "sourceAsset": "products/product-solenne-ring.webp",
           "role": "primary",
           "alt": "Champagne-tone bezel-set crystal signet ring resting on draped sand silk"
-        },
-        {
-          "fileName": "collection-modern-heirlooms.webp",
-          "sourceAsset": "collections/collection-modern-heirlooms.webp",
-          "role": "alternate",
-          "alt": "Champagne-tone bezel signet ring resting beside luminous faux pearls on silk"
         }
       ],
       "variants": [
@@ -950,7 +944,7 @@
       "id": "demo-earrings-02",
       "slug": "demo-earrings-02",
       "name": "Onda Sculpted Hoops",
-      "description": "Hollow-formed molten-inspired hoops shaped for featherlight everyday comfort.",
+      "description": "Hollow-formed molten-inspired hoops shaped for featherlight everyday comfort. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "earrings",
       "subcategory": "hoop",
       "collections": ["everyday-gold"],
@@ -971,12 +965,6 @@
           "sourceAsset": "products/product-onda-hoops.webp",
           "role": "primary",
           "alt": "Pair of molten sculptural gold-tone hoop earrings on warm travertine stone"
-        },
-        {
-          "fileName": "occasion-everyday.webp",
-          "sourceAsset": "occasions/occasion-everyday.webp",
-          "role": "alternate",
-          "alt": "Woman wearing everyday gold-tone hoops and minimal chain in natural daylight"
         }
       ],
       "variants": [
@@ -1008,7 +996,7 @@
       "id": "demo-ring-03",
       "slug": "demo-ring-03",
       "name": "Verona Stacking Trio",
-      "description": "Set of three minimalist bands mixing mirror polish with rope-textured detailing.",
+      "description": "Set of three minimalist bands mixing mirror polish with rope-textured detailing. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "rings",
       "subcategory": "stackable",
       "collections": ["everyday-gold"],
@@ -1029,12 +1017,6 @@
           "sourceAsset": "products/product-verona-rings.webp",
           "role": "primary",
           "alt": "Three minimalist smooth and rope-textured gold-tone stacking rings on travertine"
-        },
-        {
-          "fileName": "lifestyle-ring-edit.webp",
-          "sourceAsset": "lifestyle/lifestyle-ring-edit.webp",
-          "role": "alternate",
-          "alt": "Duo of gold-tone solitaire and contoured band rings in sunlight"
         }
       ],
       "variants": [
@@ -1368,7 +1350,7 @@
       "id": "demo-ring-04",
       "slug": "demo-ring-04",
       "name": "Lia Contoured Band",
-      "description": "Low-profile wave band sculpted to sit flush beside solitaire ring settings.",
+      "description": "Low-profile wave band sculpted to sit flush beside solitaire ring settings. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "rings",
       "subcategory": "bands",
       "collections": ["everyday-gold", "bridal"],
@@ -1740,7 +1722,7 @@
       "id": "demo-ring-05",
       "slug": "demo-ring-05",
       "name": "Noemi Cathedral Solitaire",
-      "description": "Elevated gallery arches allowing generous natural light beneath the faceted centre stone.",
+      "description": "Elevated gallery arches allowing generous natural light beneath the faceted centre stone. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "rings",
       "subcategory": "solitaire",
       "collections": ["signature", "bridal"],
@@ -1986,7 +1968,7 @@
       "id": "demo-ring-06",
       "slug": "demo-ring-06",
       "name": "Sora Satin Signet Band",
-      "description": "Soft brushed band crafted for tonal stacking or solitary everyday wear.",
+      "description": "Soft brushed band crafted for tonal stacking or solitary everyday wear. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "rings",
       "subcategory": "everyday",
       "collections": ["everyday-gold"],
@@ -2038,7 +2020,7 @@
       "id": "demo-earrings-03",
       "slug": "demo-earrings-03",
       "name": "Iris Bezel Crystal Studs",
-      "description": "Low-set bezel crystal studs engineered to sit flush against the earlobe for daily comfort.",
+      "description": "Low-set bezel crystal studs engineered to sit flush against the earlobe for daily comfort. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "earrings",
       "subcategory": "stud",
       "collections": ["signature", "everyday-gold"],
@@ -2101,7 +2083,7 @@
       "id": "demo-earrings-04",
       "slug": "demo-earrings-04",
       "name": "Maren Huggie Links",
-      "description": "Articulated double-hoop silhouettes with seamless hinged clasps for effortless daily wear.",
+      "description": "Articulated double-hoop silhouettes with seamless hinged clasps for effortless daily wear. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "earrings",
       "subcategory": "everyday",
       "collections": ["everyday-gold"],
@@ -2153,7 +2135,7 @@
       "id": "demo-earrings-05",
       "slug": "demo-earrings-05",
       "name": "Vesper Faux-Pearl Chandeliers",
-      "description": "Cascading gold-tone tendrils balancing lustrous simulated pearls for fluid evening movement.",
+      "description": "Cascading gold-tone tendrils balancing lustrous simulated pearls for fluid evening movement. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "earrings",
       "subcategory": "drop",
       "collections": ["modern-heirlooms", "bridal"],
@@ -2194,7 +2176,7 @@
       "id": "demo-earrings-06",
       "slug": "demo-earrings-06",
       "name": "Clio Petit Hoops",
-      "description": "Tapered crescent hoops shaped for daily comfort and subtle light reflection.",
+      "description": "Tapered crescent hoops shaped for daily comfort and subtle light reflection. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "earrings",
       "subcategory": "hoop",
       "collections": ["everyday-gold"],
@@ -2209,14 +2191,7 @@
       "featured": false,
       "newArrival": false,
       "bestsellerRank": 16,
-      "images": [
-        {
-          "fileName": "product-onda-hoops.webp",
-          "sourceAsset": "products/product-onda-hoops.webp",
-          "role": "primary",
-          "alt": "Sculptural crescent gold-tone hoops on warm travertine surface"
-        }
-      ],
+      "images": [],
       "variants": [
         {
           "id": "demo-earrings-06--polished",
@@ -2246,7 +2221,7 @@
       "id": "demo-necklace-02",
       "slug": "demo-necklace-02",
       "name": "Elara Box Chain",
-      "description": "Smooth square-link box chain catching directional light along the collarbone.",
+      "description": "Smooth square-link box chain catching directional light along the collarbone. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "necklaces",
       "subcategory": "chain",
       "collections": ["everyday-gold"],
@@ -2298,7 +2273,7 @@
       "id": "demo-necklace-03",
       "slug": "demo-necklace-03",
       "name": "Lyra Duo Layering Set",
-      "description": "Pre-proportioned collar and matinee strands accented with simulated pearls, styled to wear together.",
+      "description": "Pre-proportioned collar and matinee strands accented with simulated pearls, styled to wear together. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "necklaces",
       "subcategory": "layering",
       "collections": ["modern-heirlooms", "everyday-gold"],
@@ -2313,14 +2288,7 @@
       "featured": false,
       "newArrival": false,
       "bestsellerRank": 13,
-      "images": [
-        {
-          "fileName": "lifestyle-layering-edit.webp",
-          "sourceAsset": "lifestyle/lifestyle-layering-edit.webp",
-          "role": "primary",
-          "alt": "Lyra Duo Layering Set double-strand chain necklace styling on ivory stone (illustrative studio preview)"
-        }
-      ],
+      "images": [],
       "variants": [
         {
           "id": "demo-necklace-03--40-cm",
@@ -2350,7 +2318,7 @@
       "id": "demo-necklace-04",
       "slug": "demo-necklace-04",
       "name": "Seraphina Rivière Collar",
-      "description": "Graduated brilliant-cut crystal stones articulated cleanly to trace the collarbone.",
+      "description": "Graduated brilliant-cut crystal stones articulated cleanly to trace the collarbone. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "necklaces",
       "subcategory": "statement",
       "collections": ["signature", "bridal"],
@@ -2391,7 +2359,7 @@
       "id": "demo-necklace-05",
       "slug": "demo-necklace-05",
       "name": "Nora Halo Pendant",
-      "description": "Fine crystal cluster halo framed in softly bevelled champagne-tone metalwork.",
+      "description": "Fine crystal cluster halo framed in softly bevelled champagne-tone metalwork. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "necklaces",
       "subcategory": "pendant",
       "collections": ["signature"],
@@ -2406,20 +2374,7 @@
       "featured": false,
       "newArrival": false,
       "bestsellerRank": 18,
-      "images": [
-        {
-          "fileName": "lifestyle-layering-edit.webp",
-          "sourceAsset": "lifestyle/lifestyle-layering-edit.webp",
-          "role": "primary",
-          "alt": "Round crystal pendant on delicate gold-tone chain across linen"
-        },
-        {
-          "fileName": "occasion-everyday.webp",
-          "sourceAsset": "occasions/occasion-everyday.webp",
-          "role": "alternate",
-          "alt": "Halo crystal pendant worn effortlessly against champagne silk"
-        }
-      ],
+      "images": [],
       "variants": [
         {
           "id": "demo-necklace-05--yellow-gold",
@@ -2449,7 +2404,7 @@
       "id": "demo-necklace-06",
       "slug": "demo-necklace-06",
       "name": "Talia Paperclip Link Chain",
-      "description": "Elongated geometric links crafted for modern charms or sleek everyday stacking.",
+      "description": "Elongated geometric links crafted for modern charms or sleek everyday stacking. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "necklaces",
       "subcategory": "chain",
       "collections": ["everyday-gold"],
@@ -2464,14 +2419,7 @@
       "featured": false,
       "newArrival": false,
       "bestsellerRank": 19,
-      "images": [
-        {
-          "fileName": "collection-everyday-gold.webp",
-          "sourceAsset": "collections/collection-everyday-gold.webp",
-          "role": "primary",
-          "alt": "Talia Paperclip Link Chain styled as warm everyday gold-tone necklace (illustrative studio preview)"
-        }
-      ],
+      "images": [],
       "variants": [
         {
           "id": "demo-necklace-06--40-cm",
@@ -2501,7 +2449,7 @@
       "id": "demo-bracelet-02",
       "slug": "demo-bracelet-02",
       "name": "Celine Sculpted Bangle",
-      "description": "Architectural oval cuff tailored with an invisible hinged clasp for smooth wrist comfort.",
+      "description": "Architectural oval cuff tailored with an invisible hinged clasp for smooth wrist comfort. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "bracelets",
       "subcategory": "bangle",
       "collections": ["everyday-gold", "signature"],
@@ -2564,7 +2512,7 @@
       "id": "demo-bracelet-03",
       "slug": "demo-bracelet-03",
       "name": "Alba Faux-Pearl Station Bracelet",
-      "description": "Fine rose-tone and gold-tone chain punctuated evenly with three lustrous simulated pearls.",
+      "description": "Fine rose-tone and gold-tone chain punctuated evenly with three lustrous simulated pearls. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "bracelets",
       "subcategory": "chain",
       "collections": ["modern-heirlooms"],
@@ -2616,7 +2564,7 @@
       "id": "demo-bracelet-04",
       "slug": "demo-bracelet-04",
       "name": "Siena Rope Chain Bracelet",
-      "description": "Twisted rope-textured strand built for solitary wear or everyday watch stacking.",
+      "description": "Twisted rope-textured strand built for solitary wear or everyday watch stacking. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "bracelets",
       "subcategory": "everyday",
       "collections": ["everyday-gold"],
@@ -2668,7 +2616,7 @@
       "id": "demo-bracelet-05",
       "slug": "demo-bracelet-05",
       "name": "Vogue Half-Bezel Crystal Line",
-      "description": "Slim alternating half-bezels set with luminous crystal stones for supple drape on slender wrists.",
+      "description": "Slim alternating half-bezels set with luminous crystal stones for supple drape on slender wrists. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "bracelets",
       "subcategory": "tennis",
       "collections": ["signature", "bridal"],
@@ -2720,7 +2668,7 @@
       "id": "demo-bracelet-06",
       "slug": "demo-bracelet-06",
       "name": "Aria Pavé Crest Bangle",
-      "description": "Knife-edge cuff finished along its upper crest with micro-set crystal pavé accents.",
+      "description": "Knife-edge cuff finished along its upper crest with micro-set crystal pavé accents. Illustrative preview piece — shown for browse preview only; not available for purchase.",
       "category": "bracelets",
       "subcategory": "bangle",
       "collections": ["modern-heirlooms", "signature"],
