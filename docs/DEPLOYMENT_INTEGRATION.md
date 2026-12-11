@@ -1,39 +1,39 @@
-# AYRA deployment integration
+# AYRA Vercel deployment integration
 
-The public storefront at `https://jwellery-frontend.vercel.app` served HTML for the home page and its API paths. The GitHub revision serving that deployment used an unrestricted SPA rewrite. Express must be the upstream for `/api/v1/:path*`. A shell page or 200 with `text/html` is a failed API probe.
+The deployment uses three Vercel projects and a MongoDB Atlas replica set. The API project points to the backend repository root. The storefront and admin projects point to `client` and `admin` respectively in the frontend repository, with workspace source outside the project root included at build time. Use the Vite preset and `dist` relative to each frontend root. [Vercel monorepos](https://vercel.com/docs/monorepos/monorepo-faq)
 
-## Render and Atlas
+- Storefront production alias verified on 2026-12-11. [AYRA storefront](https://jwellery-frontend-azure.vercel.app)
+- API production alias verified on 2026-12-11. [AYRA API](https://jwellery-backend-murex.vercel.app/api/v1/health)
+- Separate admin project and its public hostname are pending at this audit. Select an eligible Vercel team and its existing plan when preparing the project. Vercel Hobby is limited to personal or non-commercial use. [Vercel terms](https://vercel.com/legal/terms#hobby-plan)
 
-The Render Blueprint requests one Free Node web service and uses the repository lockfile and Node 24. Production starts with `npm start`, uses Render's injected `PORT`, and gates deploy health on `/api/v1/ready/writes`. Free Render instances can sleep, and Free Atlas has shared compute and operational limits. Use this combination for integration verification. [Render free instances](https://render.com/docs/free) · [Atlas Free limits](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/)
+## Vercel project settings
 
-Set these values in the Render dashboard:
+The API project's `vercel.json` sets `framework: null`. It rewrites requests to the exported Node handler in `api/index.js`. The hosted handler awaits the Express response and reuses initialized state in a warm instance. Local `npm start` uses the standalone listener. Both use the lockfile and Node 24.
 
-| Key                       | Production value                                                                                                                                          |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                | `production`                                                                                                                                              |
-| `MONGODB_URI`             | Secret Atlas SRV URI for a dedicated runtime user scoped to `ayra_production`. Set the database path explicitly. Retain Atlas TLS and connection options. |
-| `CLIENT_ORIGIN`           | Exact approved HTTPS storefront origin, with no path or trailing slash                                                                                    |
-| `ADMIN_ORIGIN`            | Exact distinct HTTPS origin of the separate admin Vercel project                                                                                          |
-| `CATALOGUE_MEDIA_ORIGINS` | Approved comma-separated HTTPS asset origins once the owner has approved images                                                                           |
-| `AUTH_ADMIN_TOTP_KEY`     | Optional secret from a secure enrollment procedure. Required when enabling administrator sign-in with a verified, enrolled administrator.                 |
-| `LOG_LEVEL`               | `info`                                                                                                                                                    |
-| `TRUST_PROXY`             | Defaults to zero. Measure and verify the actual Render and Vercel forwarding chain before changing the hop count.                                         |
+Both frontend configurations rewrite browser `/api/*` requests to the API origin. Keep the API base unset or relative (`/api/v1`) at build time. The storefront's Content Security Policy uses `connect-src 'self'`, so an absolute API-host override would fail the policy. Keep the proxy before the SPA fallback. For a storefront project building from the repository root, keep the root routing config aligned with `client/vercel.json`. [Vercel external rewrites](https://vercel.com/docs/routing/rewrites)
 
-Use Render's dashboard to obtain outbound CIDRs and allowlist only the needed ranges in Atlas. A temporary local Atlas entry for the index operator can be removed when the operator work is complete. Use a scoped runtime credential and a separate maintenance identity for index changes. Keep URIs, database passwords, TOTP seeds and keys inside private dashboard fields or the ignored local environment file. [Render outbound IP addresses](https://render.com/docs/outbound-ip-addresses)
+Configure the following in the **Production** environment of the API project and then redeploy. These values apply at runtime.
 
-The Atlas index promotion uses `scripts/prepare-storage.mjs --plan ayra_production`, an explicitly reviewed `--apply`, and then `--plan` again. The verification script checks authentication, catalogue and commerce storage. In production, a service without the required auth indexes exits during start.
+| Key                       | Production value                                                                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `NODE_ENV`                | `production`                                                                                                                                           |
+| `MONGODB_URI`             | Secret Atlas SRV URL from a dedicated runtime credential scoped to the explicit `ayra_production` database. Preserve Atlas TLS and connection options. |
+| `CLIENT_ORIGIN`           | `https://jwellery-frontend-azure.vercel.app`                                                                                                           |
+| `ADMIN_ORIGIN`            | Verified exact HTTPS origin of the separate AYRA admin Vercel project.                                                                                 |
+| `CATALOGUE_MEDIA_ORIGINS` | Comma-separated HTTPS asset origins after approval.                                                                                                    |
+| `AUTH_ADMIN_TOTP_KEY`     | Secret from secure enrollment. Administrator login requires this and a verified, enrolled operator.                                                    |
+| `LOG_LEVEL`               | `info` or the approved structured log level.                                                                                                           |
+| `TRUST_PROXY`             | Defaults to zero. Verify forwarded-IP behavior through both Vercel projects before selecting trusted hops or defining a shared ingress rate limit.     |
 
-## Vercel routing and admin
+Use bare HTTPS origins without paths or trailing slashes. Store credentials and TOTP material in the deployment secret store. Production and preview values apply independently, so a preview alias needs a separate isolated configuration before using authenticated features. Keep the build's `VITE_SITE_ORIGIN` tied to the approved storefront alias and indexing and structured data offers gated by owner decisions.
 
-Keep two projects on the same frontend Git repository, using `client` and `admin` as their respective project roots. Build using the Vite preset and install with the workspace lockfile, keeping the repository's shared workspace available. Each application outputs `dist` relative to its root. The storefront's build retains the static SEO pages, robots policy, CSP and other headers in its Vercel routing configuration. Keep `VITE_API_BASE_URL` unset so browser calls remain same-origin at `/api/v1`. Configure `VITE_SITE_ORIGIN` using the approved storefront origin and keep indexing and structured data offers off until approved.
+Review database network access for the selected Vercel region and connectivity feature. Do not assume a cold worker has a stable outbound address or that localhost-to-Atlas success proves cloud access. If MongoDB reachability fails after environment validation, use an owner-approved network path. Treat any need for paid static networking as an infrastructure decision rather than opening Atlas to the internet. Use a separate index operator, run `scripts/prepare-storage.mjs --plan ayra_production`, review the explicit `--apply` step and re-run the plan. See [database index review](./DATABASE_INDEX_REVIEW.md).
 
-Once the actual Render service URL serves API JSON, put a rewrite from `/api/v1/:path*` to the actual Render HTTPS origin followed by `/api/v1/:path*` ahead of the SPA fallback in each app's `vercel.json`. Mirror storefront routing in the root config if the storefront project builds from repository root. Keep all current response headers. Use no browser redirect or client-side host override. Verify through the deployed domains that cookies survive the proxy and private endpoints remain uncached. [Vercel external rewrites](https://vercel.com/docs/routing/rewrites) · [Vercel monorepos](https://vercel.com/docs/monorepos)
+## Verification order
 
-## Smoke verification order
+1. Deploy the existing admin app separately and record its actual production HTTPS origin. Apply both origins to the API project and redeploy. Confirm JSON 200 at the direct API's `/api/v1/health`, `/api/v1/ready`, `/api/v1/ready/writes` and `/api/v1/products?pageSize=1`. Empty results are normal for an empty approved catalogue.
+2. Repeat through each Vercel frontend. Verify same-origin proxy requests preserve the Origin, request ID, Set-Cookie and no-store headers needed by authentication. Check the storefront's page title, CSP and private-path headers.
+3. Use an actually verified customer and an enrolled admin. In a fresh browser, verify sign-in, reload, logout, role isolation and blocked CSRF. Verify inventory writes and idempotency only against expressly designated fixture records. Keep payment and commercial order flows disabled.
+4. After the owner approves catalogue records, verify taxonomy pages, price and stock visibility, search and product details with those records. See the [demonstration release checklist](./DEMO_CATALOGUE_APPROVAL.md).
 
-1. Directly against the actual Render service, confirm `/api/v1/health`, `/api/v1/ready`, `/api/v1/ready/writes`, and `/api/v1/products?pageSize=1` return 200 and JSON. Empty catalogue results at this step are expected for freshly prepared storage.
-2. Through both Vercel projects, compare JSON/status, response request IDs, Origin restrictions and cache headers. Open storefront catalogue routes directly and on refresh to check SPA/static SEO and CSS.
-3. After the owner approves catalogue records, verify each taxonomy, curated listing, search, known product detail and missing product. Use an existing test account with genuinely verified email for sign-in, session, bag and wishlist. Use provisioned TOTP for admin checks. Checkout must still be unavailable for commercial order placement.
-4. Review the [demonstration release checklist](./DEMO_CATALOGUE_APPROVAL.md) before any import. Phase 17 commerce gates, shipping, tax, provider and email policies apply.
-
-Vercel Hobby is limited to personal or non-commercial use. Confirm the existing team's eligibility for this business deployment. An eligible existing plan is required if the use is commercial. [Vercel terms](https://vercel.com/legal/terms#hobby-plan)
+See the [deployment audit](./VERCEL_DEPLOYMENT_AUDIT.md) for observed hosted responses, runtime limits and the remaining Phase 21 blockers.

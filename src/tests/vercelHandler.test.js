@@ -56,6 +56,23 @@ describe('Vercel serverless API handler (api/index.js)', () => {
     expect(res.body.error.details.some((line) => line.includes('MONGODB_URI'))).toBe(true);
   });
 
+  it('does not dispatch Express after the client disconnects during initialization', async () => {
+    const handler = createServerlessHandler({
+      envSource: { NODE_ENV: 'development', LOG_LEVEL: 'silent' },
+    });
+    const response = {
+      ...mockRes(),
+      destroyed: true,
+      once() {
+        throw new Error('Response listeners should not be attached after socket closure');
+      },
+    };
+    await expect(
+      handler({ method: 'GET', url: '/api/v1/health', headers: {} }, response),
+    ).resolves.toBeUndefined();
+    expect(response.body).toBeUndefined();
+  });
+
   it('awaits synchronous and async Express responses over HTTP without dropping requests', async () => {
     const handler = createServerlessHandler({
       envSource: {

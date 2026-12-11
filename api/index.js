@@ -1,9 +1,8 @@
-import mongoose from 'mongoose';
-
 import { createApp } from '../src/app.js';
 import { createDatabase } from '../src/config/database.js';
 import { EnvValidationError, loadEnv } from '../src/config/env.js';
 import { createStorageCheck } from '../src/config/storageReadiness.js';
+import { API_BASE_PATH } from '../src/constants/api.js';
 import { createAuthService } from '../src/services/auth/authService.js';
 import { assertAuthenticationIndexes } from '../src/services/auth/indexes.js';
 import { checkCatalogueWriteStorage } from '../src/services/catalogue/writeStorage.js';
@@ -14,7 +13,7 @@ function dispatchExpress(app, req, res) {
   if (typeof res?.once !== 'function') {
     return app(req, res);
   }
-  if (res.writableEnded) {
+  if (res.writableEnded || res.destroyed) {
     return Promise.resolve();
   }
   return new Promise((resolve, reject) => {
@@ -58,112 +57,101 @@ function dispatchExpress(app, req, res) {
  * process-killing `process.exit(1)` calls on cold starts. Safe to import in unit tests.
  */
 export function createServerlessHandler({ envSource } = {}) {
-  let runtime = null;
-  let connectPromise = null;
+  let runtime;
 
-  async function initRuntime() {
+  function initRuntime() {
     const config = loadEnv(envSource ?? process.env);
     const logger = createLogger(config);
     const database = createDatabase({
       ...config.database,
-      serverSelectionTimeoutMS: Math.min(config.database.serverSelectionTimeoutMS ?? 5000, 3500),
+      serverSelectionTimeoutMS: Math.min(config.database.serverSelectionTimeoutMS, 3500),
       logger,
     });
 
-    const ensureConnected = async () => {
-      if (mongoose.connection.readyState === 1) return true;
-      if (!database.isConfigured) return false;
-      if (!connectPromise) {
-        connectPromise = database
-          .connect()
-          .catch((error) => {
-            logger.error({ errorType: error.constructor.name }, 'MongoDB connection failed');
-            return false;
-          })
-          .finally(() => {
-            connectPromise = null;
-          });
-      }
-      return connectPromise;
-    };
-
-    const connected = await ensureConnected();
-    let authService;
-    if (connected) {
-      try {
-        await assertAuthenticationIndexes();
-        const { adminTotpKey, sessionTtlSeconds } = config.auth;
-        authService = createAuthService({
-          logger,
-          sessionTtlSeconds,
-          adminTotpKey: adminTotpKey ? Buffer.from(adminTotpKey, 'base64url') : undefined,
-        });
-      } catch {
-        logger.warn(
-          'Authentication indexes unavailable on startup; /auth and /admin routes stay 503 until prepared',
-        );
-      }
-    }
-
     const authentication = createStorageCheck(database, async () => {
-      if (!authService) return false;
       await assertAuthenticationIndexes();
       return true;
     });
     const catalogueWrites = createStorageCheck(database, checkCatalogueWriteStorage);
     const commerceWrites = createStorageCheck(database, checkCommerceStorage);
 
-    const writeReadinessCheck = async () => {
-      const [authReady, catalogueReady, commerceReady] = await Promise.all([
-        authentication(),
-        catalogueWrites(),
-        commerceWrites(),
-      ]);
-      return {
-        authentication: authReady,
-        catalogue: catalogueReady,
-        commerceStorage: commerceReady,
-      };
-    };
+    const buildApp = (authService) =>
+      createApp({
+        config,
+        logger,
+        authService,
+        catalogueWrites,
+        commerceWrites,
+        writeReadinessCheck: async () => {
+          const [authReady, catalogueReady, commerceReady] = await Promise.all([
+            authentication(),
+            catalogueWrites(),
+            commerceWrites(),
+          ]);
+          return {
+            authentication: authReady,
+            catalogue: catalogueReady,
+            commerceStorage: commerceReady,
+          };
+        },
+        authenticationReady: authentication,
+        readinessCheck: async () => ({ database: await database.checkHealth() }),
+      });
 
-    const app = createApp({
-      config,
-      logger,
-      authService,
-      catalogueWrites,
-      commerceWrites,
-      writeReadinessCheck,
-      authenticationReady: authentication,
-      readinessCheck: async () => ({ database: await database.checkHealth() }),
-    });
+    const limitedApp = buildApp();
+    let readyApp;
+    let pending;
+
+    async function prepareStorage() {
+      if (database.connectionGeneration === null) {
+        try {
+          await database.connect();
+        } catch (error) {
+          logger.error({ errorType: error.constructor.name }, 'MongoDB connection failed');
+          return limitedApp;
+        }
+      }
+      if (!readyApp && (await authentication())) {
+        const { adminTotpKey, sessionTtlSeconds } = config.auth;
+        readyApp = buildApp(
+          createAuthService({
+            logger,
+            sessionTtlSeconds,
+            adminTotpKey: adminTotpKey ? Buffer.from(adminTotpKey, 'base64url') : undefined,
+          }),
+        );
+      }
+      return readyApp ?? limitedApp;
+    }
 
     return {
-      app,
-      config,
-      hasAuthService: Boolean(authService),
-      ensureConnected,
+      getApp(req) {
+        const path = req.url?.split('?', 1)[0].replace(/\/$/, '').toLowerCase();
+        const isLiveness =
+          (req.method === 'GET' || req.method === 'HEAD') && path === API_BASE_PATH + '/health';
+        if (isLiveness) return readyApp ?? limitedApp;
+        if (!database.isConfigured) return limitedApp;
+        if (readyApp && database.connectionGeneration !== null) return readyApp;
+
+        // One bootstrap or reconnect per warm worker, shared by overlapping invocations.
+        pending ??= prepareStorage().finally(() => {
+          pending = undefined;
+        });
+        return pending;
+      },
     };
   }
 
   return async function handler(req, res) {
     try {
-      if (!runtime) {
-        runtime = await initRuntime();
-      } else {
-        const connected = await runtime.ensureConnected();
-        // If database/indexes were prepared after an earlier cold start without authService, rebuild once.
-        if (connected && !runtime.hasAuthService) {
-          try {
-            await assertAuthenticationIndexes();
-            runtime = await initRuntime();
-          } catch {
-            // Keep serving non-auth endpoints cleanly while /auth remains 503.
-          }
-        }
-      }
-      await dispatchExpress(runtime.app, req, res);
+      runtime ??= initRuntime();
+      const app = await runtime.getApp(req);
+      await dispatchExpress(app, req, res);
     } catch (error) {
-      runtime = null;
+      if (res.headersSent || res.writableEnded || res.destroyed) {
+        if (!res.writableEnded && !res.destroyed) res.destroy();
+        return;
+      }
       if (error instanceof EnvValidationError) {
         return res.status(503).json({
           success: false,
