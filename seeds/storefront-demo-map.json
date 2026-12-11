@@ -1,0 +1,2087 @@
+[
+  {
+    "id": "demo-ring-01",
+    "slug": "demo-ring-01",
+    "category": "rings",
+    "subcategory": "solitaire",
+    "collections": ["signature", "bridal"],
+    "variants": [
+      {
+        "id": "demo-ring-01--yellow-gold--10",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--yellow-gold--11",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--yellow-gold--12",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--yellow-gold--13",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--yellow-gold--14",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--yellow-gold--15",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--yellow-gold--16",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--yellow-gold--17",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--yellow-gold--18",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--rose-gold--10",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--rose-gold--11",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--rose-gold--12",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--rose-gold--13",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--rose-gold--14",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--rose-gold--15",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--rose-gold--16",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--rose-gold--17",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--rose-gold--18",
+        "pricePaise": 18500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--white-gold--10",
+        "pricePaise": 18900000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--white-gold--11",
+        "pricePaise": 18900000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--white-gold--12",
+        "pricePaise": 18900000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--white-gold--13",
+        "pricePaise": 18900000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--white-gold--14",
+        "pricePaise": 18900000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--white-gold--15",
+        "pricePaise": 18900000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--white-gold--16",
+        "pricePaise": 18900000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--white-gold--17",
+        "pricePaise": 18900000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-01--white-gold--18",
+        "pricePaise": 18900000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-necklace-01",
+    "slug": "demo-necklace-01",
+    "category": "necklaces",
+    "subcategory": "pendant",
+    "collections": ["signature"],
+    "variants": [
+      {
+        "id": "demo-necklace-01--rose-gold",
+        "pricePaise": 9650000,
+        "options": {
+          "finish": "demo-rose-tone"
+        }
+      },
+      {
+        "id": "demo-necklace-01--yellow-gold",
+        "pricePaise": 9650000,
+        "options": {
+          "finish": "demo-yellow-tone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-earrings-01",
+    "slug": "demo-earrings-01",
+    "category": "earrings",
+    "subcategory": "drop",
+    "collections": ["modern-heirlooms", "signature"],
+    "variants": [
+      {
+        "id": "demo-earrings-01--white-gold",
+        "pricePaise": 6425000,
+        "options": {
+          "finish": "demo-white-tone"
+        }
+      },
+      {
+        "id": "demo-earrings-01--yellow-gold",
+        "pricePaise": 6425000,
+        "options": {
+          "finish": "demo-yellow-tone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-bracelet-01",
+    "slug": "demo-bracelet-01",
+    "category": "bracelets",
+    "subcategory": "tennis",
+    "collections": ["signature", "modern-heirlooms"],
+    "variants": [
+      {
+        "id": "demo-bracelet-01--standard",
+        "pricePaise": 42000000,
+        "options": {}
+      }
+    ]
+  },
+  {
+    "id": "demo-ring-02",
+    "slug": "demo-ring-02",
+    "category": "rings",
+    "subcategory": "statement",
+    "collections": ["modern-heirlooms"],
+    "variants": [
+      {
+        "id": "demo-ring-02--yellow-gold--10",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--yellow-gold--11",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--yellow-gold--12",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--yellow-gold--13",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--yellow-gold--14",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--yellow-gold--15",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--yellow-gold--16",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--yellow-gold--17",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--yellow-gold--18",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--rose-gold--10",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--rose-gold--11",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--rose-gold--12",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--rose-gold--13",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--rose-gold--14",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--rose-gold--15",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--rose-gold--16",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--rose-gold--17",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-02--rose-gold--18",
+        "pricePaise": 12800000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-earrings-02",
+    "slug": "demo-earrings-02",
+    "category": "earrings",
+    "subcategory": "hoop",
+    "collections": ["everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-earrings-02--small",
+        "pricePaise": 4850000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "small"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-earrings-02--medium",
+        "pricePaise": 5150000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "medium"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-ring-03",
+    "slug": "demo-ring-03",
+    "category": "rings",
+    "subcategory": "stackable",
+    "collections": ["everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-ring-03--yellow-gold--10",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--yellow-gold--11",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--yellow-gold--12",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--yellow-gold--13",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--yellow-gold--14",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--yellow-gold--15",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--yellow-gold--16",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--yellow-gold--17",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--yellow-gold--18",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--rose-gold--10",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--rose-gold--11",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--rose-gold--12",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--rose-gold--13",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--rose-gold--14",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--rose-gold--15",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--rose-gold--16",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--rose-gold--17",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--rose-gold--18",
+        "pricePaise": 5400000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--white-gold--10",
+        "pricePaise": 5700000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--white-gold--11",
+        "pricePaise": 5700000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--white-gold--12",
+        "pricePaise": 5700000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--white-gold--13",
+        "pricePaise": 5700000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--white-gold--14",
+        "pricePaise": 5700000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--white-gold--15",
+        "pricePaise": 5700000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--white-gold--16",
+        "pricePaise": 5700000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--white-gold--17",
+        "pricePaise": 5700000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-03--white-gold--18",
+        "pricePaise": 5700000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-ring-04",
+    "slug": "demo-ring-04",
+    "category": "rings",
+    "subcategory": "bands",
+    "collections": ["everyday-gold", "bridal"],
+    "variants": [
+      {
+        "id": "demo-ring-04--yellow-gold--10",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--yellow-gold--11",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--yellow-gold--12",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--yellow-gold--13",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--yellow-gold--14",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--yellow-gold--15",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--yellow-gold--16",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--yellow-gold--17",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--yellow-gold--18",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--rose-gold--10",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--rose-gold--11",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--rose-gold--12",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--rose-gold--13",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--rose-gold--14",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--rose-gold--15",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--rose-gold--16",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--rose-gold--17",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--rose-gold--18",
+        "pricePaise": 4200000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--white-gold--10",
+        "pricePaise": 4500000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--white-gold--11",
+        "pricePaise": 4500000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--white-gold--12",
+        "pricePaise": 4500000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--white-gold--13",
+        "pricePaise": 4500000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--white-gold--14",
+        "pricePaise": 4500000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--white-gold--15",
+        "pricePaise": 4500000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--white-gold--16",
+        "pricePaise": 4500000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--white-gold--17",
+        "pricePaise": 4500000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-04--white-gold--18",
+        "pricePaise": 4500000,
+        "options": {
+          "finish": "demo-white-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-ring-05",
+    "slug": "demo-ring-05",
+    "category": "rings",
+    "subcategory": "solitaire",
+    "collections": ["signature", "bridal"],
+    "variants": [
+      {
+        "id": "demo-ring-05--rose-gold--10",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--rose-gold--11",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--rose-gold--12",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--rose-gold--13",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--rose-gold--14",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--rose-gold--15",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--rose-gold--16",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--rose-gold--17",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--rose-gold--18",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-rose-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--yellow-gold--10",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--yellow-gold--11",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--yellow-gold--12",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--yellow-gold--13",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--yellow-gold--14",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--yellow-gold--15",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "15"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--yellow-gold--16",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--yellow-gold--17",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-05--yellow-gold--18",
+        "pricePaise": 21500000,
+        "options": {
+          "finish": "demo-yellow-tone",
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "18"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-ring-06",
+    "slug": "demo-ring-06",
+    "category": "rings",
+    "subcategory": "everyday",
+    "collections": ["everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-ring-06--12",
+        "pricePaise": 1650000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-ring-06--14",
+        "pricePaise": 1650000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "14"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-earrings-03",
+    "slug": "demo-earrings-03",
+    "category": "earrings",
+    "subcategory": "stud",
+    "collections": ["signature", "everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-earrings-03--yellow-gold",
+        "pricePaise": 7200000,
+        "options": {
+          "finish": "demo-yellow-tone"
+        }
+      },
+      {
+        "id": "demo-earrings-03--rose-gold",
+        "pricePaise": 7200000,
+        "options": {
+          "finish": "demo-rose-tone"
+        }
+      },
+      {
+        "id": "demo-earrings-03--white-gold",
+        "pricePaise": 7500000,
+        "options": {
+          "finish": "demo-white-tone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-earrings-04",
+    "slug": "demo-earrings-04",
+    "category": "earrings",
+    "subcategory": "everyday",
+    "collections": ["everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-earrings-04--rose-gold",
+        "pricePaise": 3850000,
+        "options": {
+          "finish": "demo-rose-tone"
+        }
+      },
+      {
+        "id": "demo-earrings-04--yellow-gold",
+        "pricePaise": 3850000,
+        "options": {
+          "finish": "demo-yellow-tone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-earrings-05",
+    "slug": "demo-earrings-05",
+    "category": "earrings",
+    "subcategory": "drop",
+    "collections": ["modern-heirlooms", "bridal"],
+    "variants": [
+      {
+        "id": "demo-earrings-05--standard",
+        "pricePaise": 8900000,
+        "options": {}
+      }
+    ]
+  },
+  {
+    "id": "demo-earrings-06",
+    "slug": "demo-earrings-06",
+    "category": "earrings",
+    "subcategory": "hoop",
+    "collections": ["everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-earrings-06--polished",
+        "pricePaise": 1950000,
+        "options": {
+          "finish": "demo-polished"
+        }
+      },
+      {
+        "id": "demo-earrings-06--satin",
+        "pricePaise": 1950000,
+        "options": {
+          "finish": "demo-satin"
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-necklace-02",
+    "slug": "demo-necklace-02",
+    "category": "necklaces",
+    "subcategory": "chain",
+    "collections": ["everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-necklace-02--40-cm",
+        "pricePaise": 5800000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "40-cm"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-necklace-02--45-cm",
+        "pricePaise": 6000000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "45-cm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-necklace-03",
+    "slug": "demo-necklace-03",
+    "category": "necklaces",
+    "subcategory": "layering",
+    "collections": ["modern-heirlooms", "everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-necklace-03--40-cm",
+        "pricePaise": 8400000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "40-cm"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-necklace-03--45-cm",
+        "pricePaise": 8650000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "45-cm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-necklace-04",
+    "slug": "demo-necklace-04",
+    "category": "necklaces",
+    "subcategory": "statement",
+    "collections": ["signature", "bridal"],
+    "variants": [
+      {
+        "id": "demo-necklace-04--standard",
+        "pricePaise": 49500000,
+        "options": {}
+      }
+    ]
+  },
+  {
+    "id": "demo-necklace-05",
+    "slug": "demo-necklace-05",
+    "category": "necklaces",
+    "subcategory": "pendant",
+    "collections": ["signature"],
+    "variants": [
+      {
+        "id": "demo-necklace-05--yellow-gold",
+        "pricePaise": 6850000,
+        "options": {
+          "finish": "demo-yellow-tone"
+        }
+      },
+      {
+        "id": "demo-necklace-05--rose-gold",
+        "pricePaise": 6850000,
+        "options": {
+          "finish": "demo-rose-tone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-necklace-06",
+    "slug": "demo-necklace-06",
+    "category": "necklaces",
+    "subcategory": "chain",
+    "collections": ["everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-necklace-06--40-cm",
+        "pricePaise": 2450000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "40-cm"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-necklace-06--45-cm",
+        "pricePaise": 2600000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "45-cm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-bracelet-02",
+    "slug": "demo-bracelet-02",
+    "category": "bracelets",
+    "subcategory": "bangle",
+    "collections": ["everyday-gold", "signature"],
+    "variants": [
+      {
+        "id": "demo-bracelet-02--s",
+        "pricePaise": 11200000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "s"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-bracelet-02--m",
+        "pricePaise": 11200000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "m"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-bracelet-02--l",
+        "pricePaise": 11200000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "l"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-bracelet-03",
+    "slug": "demo-bracelet-03",
+    "category": "bracelets",
+    "subcategory": "chain",
+    "collections": ["modern-heirlooms"],
+    "variants": [
+      {
+        "id": "demo-bracelet-03--rose-gold",
+        "pricePaise": 4650000,
+        "options": {
+          "finish": "demo-rose-tone"
+        }
+      },
+      {
+        "id": "demo-bracelet-03--yellow-gold",
+        "pricePaise": 4650000,
+        "options": {
+          "finish": "demo-yellow-tone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-bracelet-04",
+    "slug": "demo-bracelet-04",
+    "category": "bracelets",
+    "subcategory": "everyday",
+    "collections": ["everyday-gold"],
+    "variants": [
+      {
+        "id": "demo-bracelet-04--16-5-cm",
+        "pricePaise": 3450000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16-5-cm"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-bracelet-04--17-5-cm",
+        "pricePaise": 3550000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17-5-cm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-bracelet-05",
+    "slug": "demo-bracelet-05",
+    "category": "bracelets",
+    "subcategory": "tennis",
+    "collections": ["signature", "bridal"],
+    "variants": [
+      {
+        "id": "demo-bracelet-05--16-5-cm",
+        "pricePaise": 24800000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "16-5-cm"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-bracelet-05--17-5-cm",
+        "pricePaise": 25400000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "17-5-cm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo-bracelet-06",
+    "slug": "demo-bracelet-06",
+    "category": "bracelets",
+    "subcategory": "bangle",
+    "collections": ["modern-heirlooms", "signature"],
+    "variants": [
+      {
+        "id": "demo-bracelet-06--s",
+        "pricePaise": 14200000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "s"
+            }
+          ]
+        }
+      },
+      {
+        "id": "demo-bracelet-06--m",
+        "pricePaise": 14200000,
+        "options": {
+          "other": [
+            {
+              "name": "demo-size",
+              "value": "m"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

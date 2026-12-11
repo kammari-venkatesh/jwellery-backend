@@ -1,0 +1,16 @@
+# Production configuration checklist
+
+Complete in an isolated deployment before activating storefront traffic.
+
+- [ ] Use the repository's supported Node.js major and lockfile with `npm ci`. Verify artifact provenance, approved registries and npm audit results. Schedule recurring dependency triage manually through the owning team.
+- [ ] Use `NODE_ENV=production` and controlled secret injection. Supply an explicit TLS MongoDB replica-set URI for the correct logical DB, with least-privilege authenticated runtime credentials. Keep index administration, backup and application credentials separate. Confirm driver settings do not disable certificate/host verification.
+- [ ] Apply and verify indexes using the reviewed maintenance workflow. Keep implicit `autoIndex` and `autoCreate` disabled. Monitor replication, pool errors, scan workload and index drift.
+- [ ] Configure distinct bare HTTPS `CLIENT_ORIGIN` and `ADMIN_ORIGIN`. Verify the intended same-site HTTPS API layout and host-only cookie behavior, including logout. Keep `TRUST_PROXY=0` when direct. When behind proxies, allow only verified ingress paths, overwrite forwarding headers, and verify the configured hop count across every reachable route.
+- [ ] Apply shared rate limits at ingress before using multiple processes and confirm account/login, administrative and guest workloads through staging. Keep API preflight and probe traffic under infrastructure-level controls.
+- [ ] Default ingress limits should be consistent with the 100 KiB request body default and 15 s headers / 30 s receipt windows. The API accepts an explicit JSON limit from 1 B through 1 MiB. Align proxy timeout and health intervals with datastore deadlines and the shutdown drain window.
+- [ ] Securely provision administrator identity and TOTP, private 32-byte base64url key, enrollment, escrow-free recovery and key rotation through approved procedures. Document administrator isolation and operator offboarding. Review separately configurable 24 h customer and 4 h admin hard expiry defaults.
+- [ ] Approve transactional email, sender identity, deliverability, verification/recovery web origins and operations before opening registration to customers. Keep provider credentials and token URLs out of logs.
+- [ ] Use approved HTTPS `CATALOGUE_MEDIA_ORIGINS` only. Verify no signed/query-based links are expected. Apply media service ingress controls independently.
+- [ ] Monitor per-route status and latency, Node RSS/CPU, upstream queue and 429s, Mongo primary state and pool checkout timeouts, readiness, backup age, stock anomalies and reconciliation flags. Correlate with generated or validated request IDs. Apply retention and role-based access to logs. Scrub ingress URLs including query strings and dynamic route values.
+- [ ] Encrypt backups in transit and at rest and prove recovery under a separate restore principal. Confirm owner-defined recovery objectives and incident contacts. Exercise least-privilege access and monitor unauthorized restore/download attempts.
+- [ ] Keep commercial providers and policy absent until the owner approves the [release blockers](./COMMERCIAL_RELEASE_BLOCKERS.md). Confirm the selected environment and secrets never supply a test adapter in production.

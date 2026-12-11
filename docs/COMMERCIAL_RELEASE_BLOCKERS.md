@@ -1,0 +1,12 @@
+# Commercial release blockers
+
+| Decision                          | Owner input and release evidence                                                                                                                                                                                  |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Real placement, payment and COD   | Approve payment provider, allowed methods, settlement/reconciliation, webhook replay policy and COD operations. Sandbox orders, synthetic adapters and admin simulation actions provide test evidence only.       |
+| Delivery and tax                  | Approve shipping provider, serviceability and rate rules, tax treatment and rounding, address validation and fulfilment operations. Merchandise subtotal in INR paise excludes shipping, discount and tax policy. |
+| Inventory reservations            | Approve reservation duration, expiry/release operations, retry and late-payment handling, and incident escalation. TTL cleanup of receipts and quotes has no inventory-release semantics.                         |
+| Cancellation, returns and refunds | Approve eligibility, state transitions, return logistics, partial/full refunds, restock rules and operator permissions.                                                                                           |
+| Email and admin recovery          | Approve a provider plus mail identity and verification, recovery and delivery operations. TOTP enrollment, secret rotation and administrator recovery need owner-operated procedures.                             |
+| Deployment operations             | Verify ingress topology/shared limits, DB roles and backups, restore drill, production latency/error budgets, capacity, alert ownership and image-origin approvals.                                               |
+
+Approved guest checkout direction permits validation before sign-in. It provides no authorization to place a commercial guest order. Public validation reports authoritative merchandise subtotal only. Commercial quote, placement, real payment, shipping and financial mutation remain fail-closed. The isolated production-mode test checks that existing control paths leave synthetic quotes, orders, events and inventory unchanged.
