@@ -5,6 +5,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { createServerlessHandler } from '../../../api/index.js';
+import { provisionAdministrator } from '../../../scripts/provision-admin.mjs';
 import { requireTestDatabaseUri } from '../../config/testDatabase.js';
 import { AuthSession } from '../../models/AuthSession.js';
 import { Category } from '../../models/Category.js';
@@ -376,5 +377,53 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
     const customerLogout = await logout(replacement).set('Origin', clientOrigin).expect(200);
     expect(getCookie(customerLogout)).toBe('__Host-ayra_session=');
     expect((await session(replacement).expect(200)).body.data.customer).toBeNull();
+  });
+
+  it('provisions an enrolled administrator cleanly and authenticates via sealed TOTP', async () => {
+    const email = 'provisioned-admin@example.test';
+    const seed = randomBytes(20);
+    const provisioned = await provisionAdministrator({
+      uri,
+      dbName: mongoose.connection.db.databaseName,
+      email,
+      fullName: 'Provisioned Admin',
+      password,
+      adminTotpKey: adminKey.toString('base64url'),
+      seed,
+    });
+    expect(provisioned.role).toBe('admin');
+    expect(provisioned.manualSecret).toMatch(/^[A-Z2-7]+$/);
+
+    // Duplicate email must never overwrite or silently escalate an account.
+    await expect(
+      provisionAdministrator({
+        uri,
+        dbName: mongoose.connection.db.databaseName,
+        email,
+        fullName: 'Duplicate Admin',
+        password,
+        adminTotpKey: adminKey.toString('base64url'),
+      }),
+    ).rejects.toThrow(/already exists/);
+
+    const mfaCode = totpCode(seed, Math.floor(Date.now() / 30000));
+    const unified = createServerlessHandler({
+      envSource: {
+        NODE_ENV: 'production',
+        MONGODB_URI: uri,
+        CLIENT_ORIGIN: clientOrigin,
+        ADMIN_ORIGIN: clientOrigin,
+        AUTH_ADMIN_TOTP_KEY: adminKey.toString('base64url'),
+        LOG_LEVEL: 'silent',
+      },
+    });
+    const login = await request(unified)
+      .post('/api/v1/auth/login')
+      .set('Origin', clientOrigin)
+      .set('X-Ayra-Session', 'admin')
+      .send({ email, password, mfaCode })
+      .expect(200);
+    expect(login.body.data.administrator.email).toBe(email);
+    getCookie(login, '__Host-ayra_admin_session');
   });
 });

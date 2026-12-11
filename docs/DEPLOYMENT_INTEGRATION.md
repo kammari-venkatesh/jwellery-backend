@@ -29,7 +29,19 @@ Configure the following in the **Production** environment of the API project and
 
 Use bare HTTPS origins without paths or trailing slashes. Store credentials and TOTP material in the deployment secret store. Production and preview values apply independently, so a preview alias needs a separate isolated configuration before using authenticated features. Keep the build's `VITE_SITE_ORIGIN` tied to the approved storefront alias and indexing and structured data offers gated by owner decisions.
 
-Review database network access for the selected Vercel region and connectivity feature. Do not assume a cold worker has a stable outbound address or that localhost-to-Atlas success proves cloud access. If MongoDB reachability fails after environment validation, use an owner-approved network path. Treat any need for paid static networking as an infrastructure decision rather than opening Atlas to the internet. Use a separate index operator, run `scripts/prepare-storage.mjs --plan ayra_production`, review the explicit `--apply` step and re-run the plan. See [database index review](./DATABASE_INDEX_REVIEW.md).
+Review database network access for the selected Vercel region and connectivity feature. Do not assume a cold worker has a stable outbound address or that localhost-to-Atlas success proves cloud access. If MongoDB reachability fails after environment validation, use an owner-approved network path. Treat any need for paid static networking as an infrastructure decision rather than opening Atlas to the internet. Use a separate index operator, run `scripts/prepare-storage.mjs --plan ayra_production`, review the explicit `--apply` step and re-run the plan. Direct inspection on 2026-12-11 confirmed all 37 declared schema indexes and `catalogue_write_control` are already `present` on `ayra_production` (an earlier check showed `pending` only because local `.env` pointed at an empty `jewellery_dev` database). See [database index review](./DATABASE_INDEX_REVIEW.md).
+
+## Initial administrator provisioning
+
+After `AUTH_ADMIN_TOTP_KEY` is generated (32 random bytes encoded as `base64url`) and stored in Vercel Secrets, provision the initial administrator interactively over a private terminal targeting `ayra_production`:
+
+```bash
+MONGODB_URI="<ayra_production SRV URI>" \
+AUTH_ADMIN_TOTP_KEY="<32-byte base64url key>" \
+node scripts/provision-admin.mjs --database ayra_production --email "<admin-email>" --name "<Full Name>"
+```
+
+The script reads the 15–128 character passphrase without terminal echo (refusing `--password` flags), verifies authentication indexes exist, seals a random 20-byte TOTP seed bound to `publicId`, refuses duplicate emails, and prints the one-time Base32 secret and `otpauth://` URI once. Scan it into an authenticator app and clear terminal scrollback.
 
 ## Verification order
 
