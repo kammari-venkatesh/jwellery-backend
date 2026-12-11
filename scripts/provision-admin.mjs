@@ -13,7 +13,7 @@ import {
 } from '../src/services/auth/adminIdentity.js';
 import { assertAuthenticationIndexes } from '../src/services/auth/indexes.js';
 import { hashPassword } from '../src/services/auth/password.js';
-import { adminProvisionInput } from '../src/validation/auth.js';
+import { adminProvisionInput, adminSignInInput } from '../src/validation/auth.js';
 
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
@@ -46,37 +46,14 @@ export function buildTotpUri({ issuer = 'AYRA Operations', email, seed }) {
   };
 }
 
-/** Provisions a username account using an explicit database and prepared auth indexes. */
-export async function provisionAdministrator({
-  uri,
-  dbName,
-  username,
-  fullName,
-  password,
-  localDevelopment = false,
-  nodeEnv = 'production',
-}) {
+function validateDatabaseTarget({ uri, dbName, nodeEnv }) {
   if (!uri || !dbName) throw new Error('Explicit database name and MONGODB_URI are required.');
   if (resolveDatabaseSelection({ nodeEnv, uri, dbName }).issues.length) {
     throw new Error('Database target must match the configured MongoDB database.');
   }
+}
 
-  const parsed = adminProvisionInput.safeParse({ body: { username, fullName, password } });
-  if (!parsed.success) {
-    const first = parsed.error.issues[0];
-    throw new Error(`Invalid administrator input (${first.path.join('.')}): ${first.message}`);
-  }
-  if (localDevelopment) {
-    if (nodeEnv !== 'development' || !isLocalAdminDatabase(uri, dbName)) {
-      throw new Error(
-        'Local-development administrators require the loopback ayra_admin_dev database and NODE_ENV=development.',
-      );
-    }
-  } else if (!isStrongAdminPassword(password)) {
-    throw new Error('Use an administrator passphrase of 15–128 characters.');
-  }
-  const { username: normalizedUsername, fullName: normalizedName } = parsed.data.body;
-  const accountKey = adminAccountKey(normalizedUsername);
+async function withAdministratorDatabase({ uri, dbName }, operation) {
   const shouldDisconnect = mongoose.connection.readyState === 0;
   if (shouldDisconnect) {
     try {
@@ -101,6 +78,44 @@ export async function provisionAdministrator({
       throw new Error('A writable replica-set primary is required.');
     }
     await assertAuthenticationIndexes();
+    return await operation();
+  } finally {
+    if (shouldDisconnect) await mongoose.disconnect();
+  }
+}
+
+function validateAdministratorPassword({ uri, dbName, nodeEnv, localDevelopment, password }) {
+  if (localDevelopment) {
+    if (nodeEnv !== 'development' || !isLocalAdminDatabase(uri, dbName)) {
+      throw new Error(
+        'Local-development administrators require the loopback ayra_admin_dev database and NODE_ENV=development.',
+      );
+    }
+  } else if (!isStrongAdminPassword(password)) {
+    throw new Error('Use an administrator passphrase of 15–128 characters.');
+  }
+}
+
+/** Provisions a username account using an explicit database and prepared auth indexes. */
+export async function provisionAdministrator({
+  uri,
+  dbName,
+  username,
+  fullName,
+  password,
+  localDevelopment = false,
+  nodeEnv = 'production',
+}) {
+  validateDatabaseTarget({ uri, dbName, nodeEnv });
+  const parsed = adminProvisionInput.safeParse({ body: { username, fullName, password } });
+  if (!parsed.success) {
+    const first = parsed.error.issues[0];
+    throw new Error(`Invalid administrator input (${first.path.join('.')}): ${first.message}`);
+  }
+  validateAdministratorPassword({ uri, dbName, nodeEnv, localDevelopment, password });
+  const { username: normalizedUsername, fullName: normalizedName } = parsed.data.body;
+  const accountKey = adminAccountKey(normalizedUsername);
+  return withAdministratorDatabase({ uri, dbName }, async () => {
     if (await User.exists({ email: accountKey })) {
       throw new Error('An administrator with that username already exists.');
     }
@@ -121,9 +136,41 @@ export async function provisionAdministrator({
       }
       throw error;
     }
-  } finally {
-    if (shouldDisconnect) await mongoose.disconnect();
+  });
+}
+
+/** Replaces a single administrator's password and revokes existing sessions atomically. */
+export async function rotateAdministratorPassword({
+  uri,
+  dbName,
+  username,
+  password,
+  localDevelopment = false,
+  nodeEnv = 'production',
+}) {
+  validateDatabaseTarget({ uri, dbName, nodeEnv });
+  const parsed = adminSignInInput.safeParse({ body: { username, password } });
+  if (!parsed.success) {
+    const first = parsed.error.issues[0];
+    throw new Error(`Invalid administrator input (${first.path.join('.')}): ${first.message}`);
   }
+  validateAdministratorPassword({ uri, dbName, nodeEnv, localDevelopment, password });
+  const normalizedUsername = parsed.data.body.username;
+  return withAdministratorDatabase({ uri, dbName }, async () => {
+    const passwordHash = await hashPassword(password);
+    const result = await User.findOneAndUpdate(
+      {
+        email: adminAccountKey(normalizedUsername),
+        role: 'admin',
+        adminDevelopmentOnly: localDevelopment ? true : mongoose.trusted({ $ne: true }),
+      },
+      { $set: { passwordHash }, $inc: { authVersion: 1 } },
+      { returnDocument: 'after', runValidators: true },
+    ).select('publicId');
+    if (!result)
+      throw new Error('No administrator with that username exists in the selected account type.');
+    return { publicId: result.publicId, username: normalizedUsername };
+  });
 }
 
 async function readHiddenPassphrase(promptText) {
@@ -181,6 +228,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         username: { type: 'string' },
         name: { type: 'string' },
         'local-development': { type: 'boolean' },
+        'rotate-password': { type: 'boolean' },
       },
     });
     const config = loadEnv();
@@ -193,7 +241,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (passphrase !== confirm) {
       throw new Error('Passphrases do not match.');
     }
-    const enrolled = await provisionAdministrator({
+    const rotate = values['rotate-password'];
+    const operation = rotate ? rotateAdministratorPassword : provisionAdministrator;
+    const account = await operation({
       uri: config.database.uri,
       dbName: values.database,
       username: values.username,
@@ -203,7 +253,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       nodeEnv: config.nodeEnv,
     });
     process.stdout.write(
-      `Administrator provisioned: ${enrolled.username} (publicId=${enrolled.publicId})\n`,
+      `Administrator ${rotate ? 'password rotated' : 'provisioned'}: ${account.username} (publicId=${account.publicId})\n`,
     );
   } catch (error) {
     process.stderr.write(

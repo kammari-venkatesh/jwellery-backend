@@ -49,6 +49,22 @@ From the backend repository in a private macOS Terminal using zsh, run the produ
 
 The script checks the selected database and indexes, hashes the password with scrypt and refuses duplicate usernames without modifying existing accounts. The browser login uses the username and passphrase. TOTP and administrator email verification are inactive. Existing email-only administrator accounts require fresh username provisioning before their operators can use the new sign-in. No index or catalogue migration is needed.
 
+### Rotate an administrator password
+
+Use the same private Terminal and database environment shown above. Replace the last command with the following command and enter the replacement passphrase at both hidden prompts.
+
+```zsh
+node scripts/provision-admin.mjs --database ayra_production --rotate-password --username admin
+```
+
+Rotation updates the existing administrator's scrypt hash and increments the authentication version in one database write. The old password and all prior sessions for that administrator lose access. The operator credential needs update access to the authentication user collection. For a local-only account, use the loopback configuration and include `--local-development`.
+
+### Restrict hosted administrator access
+
+Apply any network allowlist to both Vercel projects. The storefront rule must cover the admin page and proxied requests. The backend rule must independently cover direct access, including generated deployment URLs. Protect the admin namespace and realm-marked authentication requests, including login, session and logout. The shared customer authentication endpoints and catalogue must stay public.
+
+Confirm that requests from outside the allowlist are denied at the firewall, that the operator can still reach the admin page and API through the storefront, and that an anonymous request to the direct API stays blocked by the firewall. Test both projects before relying on the controls. Vercel Hobby's Standard Deployment Protection leaves production domains public. [WAF custom rules](https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules) · [Deployment Protection](https://vercel.com/docs/deployment-protection)
+
 ### Local development
 
 Use a running loopback replica set and an isolated `ayra_admin_dev` database. Start the backend from the same terminal after provisioning so it uses that database and the default local admin origin. If you already set a conflicting database name or origins in your shell, use a fresh terminal or set the local values explicitly.

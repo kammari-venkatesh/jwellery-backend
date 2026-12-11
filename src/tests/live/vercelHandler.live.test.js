@@ -5,7 +5,10 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { createServerlessHandler } from '../../../api/index.js';
-import { provisionAdministrator } from '../../../scripts/provision-admin.mjs';
+import {
+  provisionAdministrator,
+  rotateAdministratorPassword,
+} from '../../../scripts/provision-admin.mjs';
 import { requireTestDatabaseUri } from '../../config/testDatabase.js';
 import { AuthSession } from '../../models/AuthSession.js';
 import { Category } from '../../models/Category.js';
@@ -415,6 +418,57 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
     expect(login.body.data.administrator).toMatchObject({ username, emailVerified: false });
     expect(login.body.data.administrator).not.toHaveProperty('email');
     getCookie(login, '__Host-ayra_admin_session');
+  });
+
+  it('rotates only the selected administrator password and revokes existing admin sessions', async () => {
+    const username = 'admin-rotation-fixture';
+    const dbName = mongoose.connection.db.databaseName;
+    const replacement = 'fresh isolated rotation passphrase';
+    await provisionAdministrator({ uri, dbName, username, fullName: 'Rotation Fixture', password });
+
+    const login = (passphrase) =>
+      request(handler)
+        .post('/api/v1/auth/login')
+        .set('Origin', adminOrigin)
+        .set('X-Ayra-Session', 'admin')
+        .send({ username, password: passphrase });
+    const customerLogin = await request(handler)
+      .post('/api/v1/auth/login')
+      .set('Origin', clientOrigin)
+      .send({ email: customerEmail, password })
+      .expect(200);
+    const oldAdmin = getCookie(await login(password).expect(200), '__Host-ayra_admin_session');
+    const customer = getCookie(customerLogin);
+    await request(handler).get('/api/v1/admin/products').set('Cookie', oldAdmin).expect(200);
+    await expect(
+      rotateAdministratorPassword({ uri, dbName, username, password: 'too-short' }),
+    ).rejects.toThrow(/15–128/);
+
+    await expect(
+      rotateAdministratorPassword({
+        uri,
+        dbName,
+        username: username.toUpperCase(),
+        password: replacement,
+      }),
+    ).resolves.toMatchObject({ username });
+    await request(handler).get('/api/v1/admin/products').set('Cookie', oldAdmin).expect(401);
+    const customerSession = await request(handler)
+      .get('/api/v1/auth/session')
+      .set('Cookie', customer)
+      .expect(200);
+    expect(customerSession.body.data.customer.email).toBe(customerEmail);
+    await login(password).expect(401);
+    await login(replacement).expect(200);
+    await expect(
+      rotateAdministratorPassword({
+        uri,
+        dbName,
+        username: 'absent-rotation-fixture',
+        password: replacement,
+      }),
+    ).rejects.toThrow(/No administrator/);
+    expect(await User.exists({ email: adminAccountKey('absent-rotation-fixture') })).toBeNull();
   });
 
   it('keeps local-only administrators and short passwords out of production', async () => {
