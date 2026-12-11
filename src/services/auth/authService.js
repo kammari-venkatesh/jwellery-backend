@@ -1,20 +1,18 @@
-import mongoose from 'mongoose';
-
 import { User } from '../../models/User.js';
 import { invalidCredentials, unauthorized } from '../../utils/authErrors.js';
-import { matchingAdminStep } from './adminMfa.js';
+import { adminAccountKey, isStrongAdminPassword } from './adminIdentity.js';
 import { createChallenges } from './challenges.js';
 import { hashPassword, verifyPassword } from './password.js';
 import { createSessions, publicUser } from './sessions.js';
 
 export function createAuthService({
   now = Date.now,
-  adminTotpKey,
+  allowLocalAdmin = false,
   sessionTtlSeconds,
   deliver,
   logger,
 } = {}) {
-  const sessions = createSessions({ now, adminTotpKey, sessionTtlSeconds });
+  const sessions = createSessions({ now, allowLocalAdmin, sessionTtlSeconds });
   const challenges = createChallenges({ now, deliver, logger });
 
   return {
@@ -31,45 +29,22 @@ export function createAuthService({
       await challenges.request('verification', email);
     },
 
-    async signIn({ email, password, mfaCode }, { previousSecret, adminOrigin, expectedRole } = {}) {
-      const user = await User.findOne({ email })
-        .select('+passwordHash +authVersion +adminMfaSecret')
+    async signIn({ email, username, password }, { previousSecret, adminOrigin, expectedRole }) {
+      const admin = expectedRole === 'admin';
+      const role = admin ? 'admin' : 'customer';
+      const accountKey = admin ? adminAccountKey(username) : email;
+      const user = await User.findOne({ email: accountKey, role })
+        .select('+passwordHash +authVersion +adminDevelopmentOnly')
         .lean();
       const validPassword = await verifyPassword(password, user?.passwordHash);
-      if (
-        !user ||
-        !validPassword ||
-        user.status !== 'active' ||
-        !user.emailVerifiedAt ||
-        (expectedRole && user.role !== expectedRole)
-      ) {
+      if (!user || !validPassword || user.status !== 'active') throw invalidCredentials();
+      if (admin) {
+        const validPolicy = user.adminDevelopmentOnly
+          ? allowLocalAdmin
+          : isStrongAdminPassword(password);
+        if (!adminOrigin || !validPolicy) throw invalidCredentials();
+      } else if (!user.emailVerifiedAt) {
         throw invalidCredentials();
-      }
-
-      if (user.role === 'admin') {
-        if (!adminOrigin) throw invalidCredentials();
-        const step = matchingAdminStep({
-          code: mfaCode,
-          key: adminTotpKey,
-          envelope: user.adminMfaSecret,
-          publicId: user.publicId,
-          now: now(),
-        });
-        if (step === null) throw invalidCredentials();
-        const result = await User.updateOne(
-          {
-            _id: user._id,
-            role: 'admin',
-            status: 'active',
-            authVersion: user.authVersion,
-            $or: [
-              { adminMfaLastStep: mongoose.trusted({ $exists: false }) },
-              { adminMfaLastStep: mongoose.trusted({ $lt: step }) },
-            ],
-          },
-          { $set: { adminMfaLastStep: step } },
-        );
-        if (result.modifiedCount !== 1) throw invalidCredentials();
       }
 
       await sessions.revoke(previousSecret);

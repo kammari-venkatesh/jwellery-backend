@@ -1,5 +1,3 @@
-import { randomBytes } from 'node:crypto';
-
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -24,27 +22,30 @@ describe('administrator provisioning helper', () => {
     expect(totpCode(rfcSeed, 1)).toBe('287082');
   });
 
-  it('rejects missing key, mismatched seed length, or short passphrase without touching DB', async () => {
+  it('rejects a weak passphrase and refuses local-development mode outside loopback', async () => {
+    const config = {
+      uri: 'mongodb+srv://fixture.example.test/ayra_production',
+      dbName: 'ayra_production',
+      username: 'ops.fixture',
+      fullName: 'Operations Lead',
+      password: 'too-short',
+    };
+    await expect(provisionAdministrator(config)).rejects.toThrow(/15–128 characters/);
+    await expect(provisionAdministrator({ ...config, localDevelopment: true })).rejects.toThrow(
+      /loopback/,
+    );
     await expect(
       provisionAdministrator({
-        uri: 'mongodb://127.0.0.1:27017/unused',
-        dbName: 'ayra_production',
-        email: 'ops@ayra.example',
-        fullName: 'Operations Lead',
-        password: 'Valid long passphrase 123',
-        adminTotpKey: undefined,
+        ...config,
+        nodeEnv: 'development',
+        localDevelopment: true,
       }),
-    ).rejects.toThrow(/AUTH_ADMIN_TOTP_KEY/);
-
+    ).rejects.toThrow(/loopback/);
     await expect(
       provisionAdministrator({
-        uri: 'mongodb://127.0.0.1:27017/unused',
-        dbName: 'ayra_production',
-        email: 'ops@ayra.example',
-        fullName: 'Operations Lead',
-        password: 'too-short',
-        adminTotpKey: randomBytes(32).toString('base64url'),
+        ...config,
+        dbName: 'wrong-database',
       }),
-    ).rejects.toThrow(/Invalid administrator input/);
+    ).rejects.toThrow(/target must match/);
   });
 });

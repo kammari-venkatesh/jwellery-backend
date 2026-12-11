@@ -1,13 +1,14 @@
 import { DEFAULT_SESSION_TTL_SECONDS } from '../../constants/index.js';
 import { AuthSession } from '../../models/AuthSession.js';
 import { User } from '../../models/User.js';
+import { adminUsername } from './adminIdentity.js';
 import { digestSecret, newSecret, TOKEN_PATTERN } from './secrets.js';
 
 export function publicUser(user) {
   return {
     id: user.publicId,
     fullName: user.fullName,
-    email: user.email,
+    ...(user.role === 'admin' ? { username: adminUsername(user.email) } : { email: user.email }),
     mobile: user.mobile ?? null,
     role: user.role,
     emailVerified: Boolean(user.emailVerifiedAt),
@@ -17,7 +18,7 @@ export function publicUser(user) {
 
 export function createSessions({
   now,
-  adminTotpKey,
+  allowLocalAdmin,
   sessionTtlSeconds = DEFAULT_SESSION_TTL_SECONDS,
 }) {
   return {
@@ -40,16 +41,23 @@ export function createSessions({
         .select('userId role expiresAt +authVersion')
         .lean();
       if (!session || session.expiresAt.getTime() <= now()) return null;
-      if (session.role === 'admin' && !adminTotpKey) return null;
       const user = await User.findOne({
         _id: session.userId,
         role: session.role,
         status: 'active',
         authVersion: session.authVersion,
       })
-        .select('publicId fullName email mobile role emailVerifiedAt createdAt')
+        .select(
+          'publicId fullName email mobile role emailVerifiedAt createdAt +adminDevelopmentOnly',
+        )
         .lean();
-      if (!user?.emailVerifiedAt) return null;
+      if (!user) return null;
+      if (user.role === 'admin') {
+        if (!adminUsername(user.email) || (user.adminDevelopmentOnly && !allowLocalAdmin))
+          return null;
+      } else if (!user.emailVerifiedAt) {
+        return null;
+      }
       return { userId: user._id, authVersion: session.authVersion, user: publicUser(user) };
     },
 

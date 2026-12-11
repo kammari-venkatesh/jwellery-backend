@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 
 import mongoose from 'mongoose';
 import request from 'supertest';
@@ -13,6 +13,7 @@ import { Inventory } from '../../models/Inventory.js';
 import { Product } from '../../models/Product.js';
 import { ProductVariant } from '../../models/ProductVariant.js';
 import { User } from '../../models/User.js';
+import { adminAccountKey } from '../../services/auth/adminIdentity.js';
 import { createAuthService } from '../../services/auth/authService.js';
 import { validateCartLines } from '../../services/catalogue/cartValidation.js';
 import { cataloguePipeline } from '../../services/catalogue/discovery.js';
@@ -93,7 +94,7 @@ describe('Phase 16 catalogue API against disposable MongoDB', () => {
       .insertOne({ _id: 'catalogue', revision: 0 });
     const writesReady = await checkCatalogueWriteStorage();
     if (!writesReady) throw new Error('Phase 16 live tests require a disposable replica set');
-    const authService = createAuthService({ adminTotpKey: randomBytes(32) });
+    const authService = createAuthService();
     app = createApp({
       config: testConfig({ CATALOGUE_MEDIA_ORIGINS: media }),
       logger: silentLogger,
@@ -102,14 +103,14 @@ describe('Phase 16 catalogue API against disposable MongoDB', () => {
     });
     for (const role of ['admin', 'customer']) {
       const user = await User.create({
-        email: role + '@isolated.example.test',
+        email: role === 'admin' ? adminAccountKey(role) : role + '@isolated.example.test',
         fullName: role,
         role,
         passwordHash: 'test-only-no-login',
         emailVerifiedAt: new Date(),
       });
       const session = await authService.sessions.issue(user);
-      const cookie = 'ayra_session=' + session.secret;
+      const cookie = (role === 'admin' ? 'ayra_admin_session=' : 'ayra_session=') + session.secret;
       if (role === 'admin') adminCookie = cookie;
       else customerCookie = cookie;
     }
@@ -280,7 +281,7 @@ describe('Phase 16 catalogue API against disposable MongoDB', () => {
 
   it('enforces administrator sessions, exact mutation origin and mass assignment checks', async () => {
     await get('/admin/products').expect(401);
-    await get('/admin/products').set('Cookie', customerCookie).expect(403);
+    await get('/admin/products').set('Cookie', customerCookie).expect(401);
     await adminGet('/products').set('Origin', 'http://localhost:5173').expect(403);
     await request(app)
       .post(api + '/admin/products')

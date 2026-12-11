@@ -15,6 +15,7 @@ import { ApiError } from '../../utils/ApiError.js';
 import { forbidden } from '../../utils/authErrors.js';
 import { sendSuccess } from '../../utils/response.js';
 import {
+  adminSignInInput,
   emailInput,
   profileInput,
   registerInput,
@@ -50,13 +51,7 @@ export function createAuthRouter({ config, authService, authenticationReady }) {
   };
   const { sessions, challenges } = authService;
   const isAdminOrigin = (req) => req.get('Origin') === config.auth.adminOrigin;
-  // Legacy split-origin deployments keep their single cookie per host.
-  const roleFor = (req) =>
-    config.auth.unifiedOrigin
-      ? req.get(ADMIN_SESSION_HEADER) === 'admin'
-        ? 'admin'
-        : 'customer'
-      : undefined;
+  const roleFor = (req) => (req.get(ADMIN_SESSION_HEADER) === 'admin' ? 'admin' : 'customer');
   const cookieFor = (req) => sessionCookie(config.isProduction, roleFor(req));
   const resolveIdentity = async (req) => {
     const identity = await resolveSessionIdentity(req, config, sessions, roleFor(req));
@@ -69,7 +64,7 @@ export function createAuthRouter({ config, authService, authenticationReady }) {
     if (!secret) return undefined;
     const role = roleFor(req);
     const identity = await sessions.resolve(secret);
-    if (role && identity?.user.role !== role) return undefined;
+    if (identity?.user.role !== role) return undefined;
     if (identity?.user.role === 'admin' && !isAdminOrigin(req)) throw forbidden();
     return secret;
   };
@@ -77,8 +72,14 @@ export function createAuthRouter({ config, authService, authenticationReady }) {
   const identityThrottle = apiRateLimiter({
     ...config.auth.rateLimit,
     id: 'sign-in',
-    keyGenerator: (_req, res) => digestSecret(input(res).email),
+    keyGenerator: (req, res) => {
+      const { username, email } = input(res);
+      return digestSecret(roleFor(req) === 'admin' ? 'admin:' + username : email);
+    },
   });
+  const adminThrottle = apiRateLimiter({ ...config.auth.rateLimit, id: 'admin-sign-in' });
+  const validateCustomerSignIn = validateRequest(signInInput);
+  const validateAdminSignIn = validateRequest(adminSignInInput);
 
   router.post(
     '/auth/register',
@@ -96,7 +97,9 @@ export function createAuthRouter({ config, authService, authenticationReady }) {
     '/auth/login',
     trusted,
     throttle,
-    validateRequest(signInInput),
+    (req, res, next) => (roleFor(req) === 'admin' ? adminThrottle(req, res, next) : next()),
+    (req, res, next) =>
+      (roleFor(req) === 'admin' ? validateAdminSignIn : validateCustomerSignIn)(req, res, next),
     identityThrottle,
     requireWriteStorage,
     async (req, res) => {

@@ -24,10 +24,9 @@ export function readSessionCookie(req, name) {
 
 /** Dedicated route namespaces choose the cookie and verify the persisted role. */
 export async function resolveSessionIdentity(req, config, sessions, role) {
-  const scopedRole = config.auth.unifiedOrigin ? role : undefined;
-  const cookie = sessionCookie(config.isProduction, scopedRole);
+  const cookie = sessionCookie(config.isProduction, role);
   const identity = await sessions?.resolve(readSessionCookie(req, cookie.name));
-  return scopedRole && identity?.user.role !== scopedRole ? null : identity;
+  return identity?.user.role === role ? identity : null;
 }
 
 export function requireAuthentication(resolveIdentity) {

@@ -112,12 +112,11 @@ export function createServerlessHandler({ envSource } = {}) {
         }
       }
       if (!readyApp && (await authentication())) {
-        const { adminTotpKey, sessionTtlSeconds } = config.auth;
+        const { sessionTtlSeconds } = config.auth;
         readyApp = buildApp(
           createAuthService({
             logger,
             sessionTtlSeconds,
-            adminTotpKey: adminTotpKey ? Buffer.from(adminTotpKey, 'base64url') : undefined,
           }),
         );
       }

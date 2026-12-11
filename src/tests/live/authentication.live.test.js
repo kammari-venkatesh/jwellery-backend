@@ -11,7 +11,8 @@ import { loadEnv } from '../../config/env.js';
 import { requireTestDatabaseUri } from '../../config/testDatabase.js';
 import { AuthSession } from '../../models/AuthSession.js';
 import { User } from '../../models/User.js';
-import { sealAdminTotp, totpCode } from '../../services/auth/adminMfa.js';
+import { adminAccountKey } from '../../services/auth/adminIdentity.js';
+import { consumeAdminTotp, sealAdminTotp, totpCode } from '../../services/auth/adminMfa.js';
 import { createAuthService } from '../../services/auth/authService.js';
 import { assertAuthenticationIndexes } from '../../services/auth/indexes.js';
 import { hashPassword } from '../../services/auth/password.js';
@@ -79,7 +80,6 @@ describe('authentication against disposable MongoDB', () => {
     passwordHash = await hashPassword(password);
     authService = createAuthService({
       now: () => timestamp,
-      adminTotpKey,
       logger: silentLogger,
       deliver: (message) => inbox.push(message),
     });
@@ -427,34 +427,48 @@ describe('authentication against disposable MongoDB', () => {
     expect(account.verification).toBeUndefined();
   });
 
-  it('requires enrolled administrator MFA, prevents concurrent TOTP replay and excludes public admin recovery', async () => {
-    const email = 'administrator-fixture@example.test';
-    const seed = randomBytes(20);
+  it('enforces the admin origin and role for password-only login without verified email', async () => {
+    const username = 'administrator-fixture';
     const adminSite = 'http://localhost:5174';
+    await user(adminAccountKey(username), { role: 'admin' });
+    const adminLogin = (site) =>
+      post('/auth/login', { username, password }, app, site).set('X-Ayra-Session', 'admin');
+    await adminLogin(origin).expect(401);
+    const signedIn = await adminLogin(adminSite).expect(200);
+    expect(signedIn.headers['set-cookie'][0]).toMatch(/^ayra_admin_session=.*Max-Age=14400/);
+    expect(signedIn.body.data.administrator).toMatchObject({ username, emailVerified: false });
+    expect(signedIn.body.data.administrator).not.toHaveProperty('email');
+    const token = cookie(signedIn);
+    const adminProfile = () =>
+      request(app)
+        .get(api + '/me')
+        .set('X-Ayra-Session', 'admin')
+        .set('Cookie', token);
+    await adminProfile().set('Origin', origin).expect(401);
+    await adminProfile().expect(200);
+    await post('/auth/logout').set('X-Ayra-Session', 'admin').set('Cookie', token).expect(403);
+    await post('/auth/logout', undefined, app, adminSite)
+      .set('X-Ayra-Session', 'admin')
+      .set('Cookie', token)
+      .expect(200);
+    await adminProfile().expect(401);
+
+    await post('/auth/register', { username, password, fullName: 'No public admin' }).expect(400);
+    await post('/auth/password-reset', { email: adminAccountKey(username) }).expect(400);
+    expect(inbox.some((message) => message.email === adminAccountKey(username))).toBe(false);
+  });
+
+  it('keeps dormant TOTP verification replay-safe and legacy email accounts outside the new flow', async () => {
+    const email = 'legacy-administrator@example.test';
+    const seed = randomBytes(20);
     const enrollment = await user(email, { ...verified(), role: 'admin' });
     enrollment.adminMfaSecret = sealAdminTotp(seed, adminTotpKey, enrollment.publicId);
     await enrollment.save();
-    expect((await signIn(email, {}, app, adminSite)).status).toBe(401);
     const mfaCode = totpCode(seed, Math.floor(timestamp / 30_000));
-    expect((await signIn(email, { mfaCode })).status).toBe(401);
-    const attempts = await Promise.all([
-      signIn(email, { mfaCode }, app, adminSite),
-      signIn(email, { mfaCode }, app, adminSite),
-    ]);
-    expect(attempts.map(({ status }) => status).sort()).toEqual([200, 401]);
-    const signedIn = attempts.find(({ status }) => status === 200);
-    expect(signedIn.headers['set-cookie'][0]).toContain('Max-Age=14400');
-    await request(app)
-      .get(api + '/me')
-      .set('Origin', origin)
-      .set('Cookie', cookie(signedIn))
-      .expect(401);
-    await post('/auth/logout').set('Cookie', cookie(signedIn)).expect(403);
-    await request(app)
-      .get(api + '/me')
-      .set('Cookie', cookie(signedIn))
-      .expect(200)
-      .expect(({ body }) => expect(body.data.administrator.email).toBe(email));
+    expect((await signIn(email, { mfaCode }, app, 'http://localhost:5174')).status).toBe(401);
+    const options = { user: enrollment, key: adminTotpKey, code: mfaCode, now: timestamp };
+    const attempts = await Promise.all([consumeAdminTotp(options), consumeAdminTotp(options)]);
+    expect(attempts.sort()).toEqual([false, true]);
     await post('/auth/password-reset', { email }).expect(202);
     expect(inbox.some((message) => message.email === email)).toBe(false);
   });
@@ -467,25 +481,21 @@ describe('authentication against disposable MongoDB', () => {
     let clock = Date.now();
     const service = createAuthService({
       now: () => clock,
-      adminTotpKey,
       sessionTtlSeconds: config.auth.sessionTtlSeconds,
     });
     const target = createApp({ config, logger: silentLogger, authService: service });
     const customerEmail = 'custom-ttl-customer@example.test';
-    const adminEmail = 'custom-ttl-admin@example.test';
-    const seed = randomBytes(20);
+    const adminUsername = 'custom-ttl-admin';
     await user(customerEmail, verified());
-    const admin = await user(adminEmail, { ...verified(), role: 'admin' });
-    admin.adminMfaSecret = sealAdminTotp(seed, adminTotpKey, admin.publicId);
-    await admin.save();
+    await user(adminAccountKey(adminUsername), { role: 'admin' });
 
     const customerResponse = await signIn(customerEmail, {}, target);
-    const adminResponse = await signIn(
-      adminEmail,
-      { mfaCode: totpCode(seed, Math.floor(clock / 30_000)) },
+    const adminResponse = await post(
+      '/auth/login',
+      { username: adminUsername, password },
       target,
       config.auth.adminOrigin,
-    );
+    ).set('X-Ayra-Session', 'admin');
     for (const [response, seconds] of [
       [customerResponse, 900],
       [adminResponse, 600],
@@ -500,6 +510,7 @@ describe('authentication against disposable MongoDB', () => {
     clock += 600_000;
     await request(target)
       .get(api + '/me')
+      .set('X-Ayra-Session', 'admin')
       .set('Cookie', cookie(adminResponse))
       .expect(401);
     await request(target)

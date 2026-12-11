@@ -1,15 +1,19 @@
-import { randomBytes, randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import mongoose from 'mongoose';
 
+import { resolveDatabaseSelection } from '../src/config/databaseSelection.js';
 import { loadEnv } from '../src/config/env.js';
 import { User } from '../src/models/User.js';
-import { sealAdminTotp } from '../src/services/auth/adminMfa.js';
+import {
+  adminAccountKey,
+  isLocalAdminDatabase,
+  isStrongAdminPassword,
+} from '../src/services/auth/adminIdentity.js';
 import { assertAuthenticationIndexes } from '../src/services/auth/indexes.js';
 import { hashPassword } from '../src/services/auth/password.js';
-import { registerInput } from '../src/validation/auth.js';
+import { adminProvisionInput } from '../src/validation/auth.js';
 
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
@@ -42,101 +46,83 @@ export function buildTotpUri({ issuer = 'AYRA Operations', email, seed }) {
   };
 }
 
-/**
- * Provisions an active, email-verified, TOTP-enrolled administrator account using an explicit
- * database target and pre-prepared authentication indexes.
- */
+/** Provisions a username account using an explicit database and prepared auth indexes. */
 export async function provisionAdministrator({
   uri,
   dbName,
-  email,
+  username,
   fullName,
   password,
-  adminTotpKey,
-  issuer = 'AYRA Operations',
-  seed = randomBytes(20),
+  localDevelopment = false,
+  nodeEnv = 'production',
 }) {
   if (!uri || !dbName) throw new Error('Explicit database name and MONGODB_URI are required.');
-  if (!adminTotpKey) {
-    throw new Error('AUTH_ADMIN_TOTP_KEY (32-byte base64url) is required before provisioning.');
-  }
-  const keyBuffer = Buffer.from(adminTotpKey, 'base64url');
-  if (keyBuffer.length !== 32) {
-    throw new Error('AUTH_ADMIN_TOTP_KEY must decode to 32 bytes.');
-  }
-  if (!(seed instanceof Uint8Array) || seed.length !== 20) {
-    throw new Error('TOTP seed must be 20 bytes.');
+  if (resolveDatabaseSelection({ nodeEnv, uri, dbName }).issues.length) {
+    throw new Error('Database target must match the configured MongoDB database.');
   }
 
-  const parsed = registerInput.safeParse({ body: { email, fullName, password } });
+  const parsed = adminProvisionInput.safeParse({ body: { username, fullName, password } });
   if (!parsed.success) {
     const first = parsed.error.issues[0];
-    throw new Error(
-      `Invalid administrator input (${first?.path?.join('.') || 'body'}): ${first?.message || 'check email, name and 15-128 char passphrase'}`,
-    );
+    throw new Error(`Invalid administrator input (${first.path.join('.')}): ${first.message}`);
   }
-  const normalized = parsed.data.body;
-
+  if (localDevelopment) {
+    if (nodeEnv !== 'development' || !isLocalAdminDatabase(uri, dbName)) {
+      throw new Error(
+        'Local-development administrators require the loopback ayra_admin_dev database and NODE_ENV=development.',
+      );
+    }
+  } else if (!isStrongAdminPassword(password)) {
+    throw new Error('Use an administrator passphrase of 15–128 characters.');
+  }
+  const { username: normalizedUsername, fullName: normalizedName } = parsed.data.body;
+  const accountKey = adminAccountKey(normalizedUsername);
   const shouldDisconnect = mongoose.connection.readyState === 0;
   if (shouldDisconnect) {
-    await mongoose.connect(uri, {
-      autoIndex: false,
-      autoCreate: false,
-      serverSelectionTimeoutMS: 5000,
-    });
+    try {
+      await mongoose.connect(uri, {
+        dbName,
+        autoIndex: false,
+        autoCreate: false,
+        serverSelectionTimeoutMS: 5000,
+      });
+    } catch {
+      throw new Error('Could not connect to the selected MongoDB database.');
+    }
   }
 
   try {
     const { db } = mongoose.connection;
     if (db.databaseName !== dbName) {
-      throw new Error(
-        `Connected database "${db.databaseName}" does not match --database "${dbName}".`,
-      );
+      throw new Error('Connected database does not match --database.');
     }
     const hello = await db.admin().command({ hello: 1 }, { timeoutMS: 2000 });
     if (!hello.setName || !hello.isWritablePrimary) {
       throw new Error('A writable replica-set primary is required.');
     }
     await assertAuthenticationIndexes();
-
-    const existing = await User.exists({ email: normalized.email });
-    if (existing) {
-      throw new Error('An account with that email already exists; refusing silent escalation.');
+    if (await User.exists({ email: accountKey })) {
+      throw new Error('An administrator with that username already exists.');
     }
 
-    const publicId = randomUUID();
-    const passwordHash = await hashPassword(normalized.password);
-    const adminMfaSecret = sealAdminTotp(Buffer.from(seed), keyBuffer, publicId);
-
-    const created = await User.create({
-      publicId,
-      email: normalized.email,
-      fullName: normalized.fullName,
-      passwordHash,
-      role: 'admin',
-      status: 'active',
-      emailVerifiedAt: new Date(),
-      adminMfaSecret,
-    });
-
-    const { secret, otpauthUri } = buildTotpUri({
-      issuer,
-      email: normalized.email,
-      seed,
-    });
-    return {
-      publicId: created.publicId,
-      email: created.email,
-      fullName: created.fullName,
-      role: created.role,
-      manualSecret: secret,
-      otpauthUri,
-    };
+    const passwordHash = await hashPassword(password);
+    try {
+      const created = await User.create({
+        email: accountKey,
+        fullName: normalizedName,
+        passwordHash,
+        role: 'admin',
+        ...(localDevelopment ? { adminDevelopmentOnly: true } : {}),
+      });
+      return { publicId: created.publicId, username: normalizedUsername, role: created.role };
+    } catch (error) {
+      if (error?.code === 11000 && error.keyPattern?.email === 1) {
+        throw new Error('An administrator with that username already exists.', { cause: error });
+      }
+      throw error;
+    }
   } finally {
-    keyBuffer.fill(0);
-    if (shouldDisconnect) {
-      await mongoose.disconnect();
-    }
+    if (shouldDisconnect) await mongoose.disconnect();
   }
 }
 
@@ -192,13 +178,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const { values } = parseArgs({
       options: {
         database: { type: 'string' },
-        email: { type: 'string' },
+        username: { type: 'string' },
         name: { type: 'string' },
+        'local-development': { type: 'boolean' },
       },
     });
     const config = loadEnv();
     const passphrase = await readHiddenPassphrase(
-      'Enter administrator passphrase (15-128 chars): ',
+      values['local-development']
+        ? 'Enter local-development administrator password: '
+        : 'Enter administrator passphrase (15–128 characters): ',
     );
     const confirm = await readHiddenPassphrase('Confirm administrator passphrase: ');
     if (passphrase !== confirm) {
@@ -207,22 +196,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const enrolled = await provisionAdministrator({
       uri: config.database.uri,
       dbName: values.database,
-      email: values.email,
+      username: values.username,
       fullName: values.name,
       password: passphrase,
-      adminTotpKey: config.auth.adminTotpKey,
+      localDevelopment: values['local-development'],
+      nodeEnv: config.nodeEnv,
     });
     process.stdout.write(
-      [
-        `Administrator provisioned: ${enrolled.email} (publicId=${enrolled.publicId})`,
-        `Authenticator manual secret (display once, never log): ${enrolled.manualSecret}`,
-        `otpauth URI: ${enrolled.otpauthUri}`,
-        'Clear your terminal scrollback after saving this secret in your authenticator app.',
-        '',
-      ].join('\n'),
+      `Administrator provisioned: ${enrolled.username} (publicId=${enrolled.publicId})\n`,
     );
   } catch (error) {
-    process.stderr.write(`${error instanceof Error ? error.message : 'Provisioning failed'}\n`);
+    process.stderr.write(
+      `${error?.constructor === Error || error instanceof TypeError ? error.message : 'Administrator provisioning failed'}\n`,
+    );
     process.exitCode = 1;
   }
 }

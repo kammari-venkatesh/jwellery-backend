@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { adminUsernamePattern } from '../services/auth/adminIdentity.js';
 import { isSafePasswordInput } from '../services/auth/password.js';
 import { TOKEN_PATTERN } from '../services/auth/secrets.js';
 
@@ -33,6 +34,16 @@ export const signInInput = body({
     .regex(/^\d{6}$/)
     .optional(),
 });
+const adminUsername = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(
+    adminUsernamePattern,
+    'Use 3–32 letters, numbers, dots, underscores or hyphens, starting with a letter or number',
+  );
+export const adminSignInInput = body({ username: adminUsername, password });
+export const adminProvisionInput = body({ username: adminUsername, fullName, password });
 export const emailInput = body({ email });
 export const resetInput = body({ token, password: newPassword });
 export const verifyInput = body({ token, password });

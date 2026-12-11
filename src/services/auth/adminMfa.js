@@ -5,6 +5,9 @@ import {
   randomBytes,
   timingSafeEqual,
 } from 'node:crypto';
+import mongoose from 'mongoose';
+
+import { User } from '../../models/User.js';
 
 const stepMs = 30_000;
 const codePattern = /^\d{6}$/;
@@ -59,4 +62,30 @@ export function matchingAdminStep({ code, key, envelope, publicId, now }) {
   }
   seed.fill(0);
   return matched;
+}
+
+/** Dormant second-factor verifier for future enrollment, including atomic replay protection. */
+export async function consumeAdminTotp({ user, code, key, now }) {
+  const step = matchingAdminStep({
+    code,
+    key,
+    envelope: user.adminMfaSecret,
+    publicId: user.publicId,
+    now,
+  });
+  if (step === null) return false;
+  const result = await User.updateOne(
+    {
+      _id: user._id,
+      role: 'admin',
+      status: 'active',
+      authVersion: user.authVersion,
+      $or: [
+        { adminMfaLastStep: mongoose.trusted({ $exists: false }) },
+        { adminMfaLastStep: mongoose.trusted({ $lt: step }) },
+      ],
+    },
+    { $set: { adminMfaLastStep: step } },
+  );
+  return result.modifiedCount === 1;
 }

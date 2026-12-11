@@ -4,6 +4,7 @@ import { createApp } from './app.js';
 import { createDatabase } from './config/database.js';
 import { createStorageCheck } from './config/storageReadiness.js';
 import { loadEnv } from './config/env.js';
+import { isLocalAdminDatabase } from './services/auth/adminIdentity.js';
 import { createAuthService } from './services/auth/authService.js';
 import { assertAuthenticationIndexes } from './services/auth/indexes.js';
 import { checkCommerceStorage } from './services/commerce/storage.js';
@@ -44,11 +45,13 @@ async function start() {
   if (connected) {
     try {
       await assertAuthenticationIndexes();
-      const { adminTotpKey, sessionTtlSeconds } = config.auth;
+      const { sessionTtlSeconds } = config.auth;
       authService = createAuthService({
         logger,
         sessionTtlSeconds,
-        adminTotpKey: adminTotpKey ? Buffer.from(adminTotpKey, 'base64url') : undefined,
+        allowLocalAdmin:
+          config.nodeEnv === 'development' &&
+          isLocalAdminDatabase(config.database.uri, config.database.dbName),
       });
     } catch {
       logger.error(

@@ -120,17 +120,20 @@ export async function seed(backend, mongoose, size, verify) {
     await db.collection('inventories').insertMany(inventory);
   }
   const { createAuthService } = await moduleAt(backend, 'services/auth/authService.js');
-  const authService = createAuthService({ adminTotpKey: Buffer.alloc(32, 20) });
+  const { adminAccountKey } = await moduleAt(backend, 'services/auth/adminIdentity.js');
+  const authService = createAuthService();
   const cookies = {};
   for (const role of ['admin', 'customer']) {
     const user = await User.create({
       role,
-      email: role + '@example.test',
+      email: role === 'admin' ? adminAccountKey(role) : role + '@example.test',
       fullName: 'Synthetic ' + role,
       emailVerifiedAt: clock,
       passwordHash: 'test-only-no-login',
     });
-    cookies[role] = 'ayra_session=' + (await authService.sessions.issue(user)).secret;
+    cookies[role] =
+      (role === 'admin' ? 'ayra_admin_session=' : 'ayra_session=') +
+      (await authService.sessions.issue(user)).secret;
     if (role !== 'customer') continue;
     await db.collection('customercommerces').insertOne({
       customerId: user._id,

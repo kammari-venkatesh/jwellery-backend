@@ -19,6 +19,7 @@ import { PaymentEvent } from '../../models/PaymentEvent.js';
 import { Product } from '../../models/Product.js';
 import { ProductVariant } from '../../models/ProductVariant.js';
 import { User } from '../../models/User.js';
+import { adminAccountKey } from '../../services/auth/adminIdentity.js';
 import { createAuthService } from '../../services/auth/authService.js';
 import { hashPassword } from '../../services/auth/password.js';
 import {
@@ -200,17 +201,17 @@ describe('Phase 17 commerce using an isolated replica set', () => {
       throw new Error('Phase 17 live tests require a disposable replica set with declared indexes');
 
     config = testConfig({ AUTH_RATE_LIMIT_MAX: '100', CATALOGUE_MEDIA_ORIGINS: mediaOrigin });
-    authService = createAuthService({ adminTotpKey: randomBytes(32) });
+    authService = createAuthService();
     for (const name of ['alice', 'bob', 'admin']) {
       const account = await User.create({
-        email: name + '@isolated.example.test',
+        email: name === 'admin' ? adminAccountKey(name) : name + '@isolated.example.test',
         fullName: name,
         role: name === 'admin' ? name : 'customer',
         emailVerifiedAt: new Date(),
         passwordHash: 'test-only-no-login',
       });
       const session = await authService.sessions.issue(account);
-      cookies[name] = 'ayra_session=' + session.secret;
+      cookies[name] = (name === 'admin' ? 'ayra_admin_session=' : 'ayra_session=') + session.secret;
     }
     root = await Category.create({ name: 'Fixtures', slug: 'fixtures', status: 'active' });
     const adapter = createSandboxPaymentAdapter({
@@ -246,7 +247,7 @@ describe('Phase 17 commerce using an isolated replica set', () => {
   it('persists variant-specific bag mutations with authoritative prices and owner-only access', async () => {
     const item = await inventory(6);
     await get('/me/cart').expect(401);
-    await get('/me/cart', { cookies: cookies.admin }).expect(403);
+    await get('/me/cart', { cookies: cookies.admin }).expect(401);
     await send(
       'post',
       '/me/cart/items',
@@ -468,7 +469,7 @@ describe('Phase 17 commerce using an isolated replica set', () => {
     const adminRequest = {
       target,
       origin: 'https://admin.example.test',
-      cookies: cookies.admin.replace(/^ayra_session=/, '__Host-ayra_session='),
+      cookies: '__Host-' + cookies.admin,
     };
     const orderId = randomUUID();
     for (const action of ['cancellation', 'refund-request']) {
@@ -532,7 +533,7 @@ describe('Phase 17 commerce using an isolated replica set', () => {
       unitPricePaise: 1000,
     });
     await get('/me/orders/' + id, { cookies: cookies.bob }).expect(404);
-    await get('/admin/orders?id=' + id, { cookies: cookies.bob }).expect(403);
+    await get('/admin/orders?id=' + id, { cookies: cookies.bob }).expect(401);
     const adminList = await get('/admin/orders?id=' + id, { cookies: cookies.admin }).expect(200);
     expect(adminList.body.meta.totalItems).toBe(1);
     expect(adminList.text).not.toContain(contact.email);

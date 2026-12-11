@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 
 import mongoose from 'mongoose';
 import request from 'supertest';
@@ -14,7 +14,8 @@ import { Product } from '../../models/Product.js';
 import { ProductVariant } from '../../models/ProductVariant.js';
 import { StockAdjustment } from '../../models/StockAdjustment.js';
 import { User } from '../../models/User.js';
-import { sealAdminTotp, totpCode } from '../../services/auth/adminMfa.js';
+import { adminAccountKey } from '../../services/auth/adminIdentity.js';
+import { createAuthService } from '../../services/auth/authService.js';
 import { hashPassword } from '../../services/auth/password.js';
 import { digestSecret } from '../../services/auth/secrets.js';
 import {
@@ -26,10 +27,8 @@ import { commerceModels } from '../../services/commerce/storage.js';
 const clientOrigin = 'https://shop.example.test';
 const adminOrigin = 'https://admin.example.test';
 const password = 'isolated Vercel fixture passphrase';
-const adminKey = randomBytes(32);
-const adminSeed = randomBytes(20);
 const customerEmail = 'customer-vercel@example.test';
-const adminEmail = 'admin-vercel@example.test';
+const adminUsername = 'admin-vercel';
 
 function getCookie(response, name = '__Host-ayra_session') {
   const [header] = response.headers['set-cookie'];
@@ -87,15 +86,12 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
       passwordHash,
       emailVerifiedAt: new Date(),
     });
-    const admin = new User({
-      email: adminEmail,
+    await User.create({
+      email: adminAccountKey(adminUsername),
       role: 'admin',
       fullName: 'Admin Fixture',
       passwordHash,
-      emailVerifiedAt: new Date(),
     });
-    admin.adminMfaSecret = sealAdminTotp(adminSeed, adminKey, admin.publicId);
-    await admin.save();
 
     await mongoose.disconnect();
     handler = createServerlessHandler({
@@ -104,7 +100,6 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
         MONGODB_URI: uri,
         CLIENT_ORIGIN: clientOrigin,
         ADMIN_ORIGIN: adminOrigin,
-        AUTH_ADMIN_TOTP_KEY: adminKey.toString('base64url'),
         LOG_LEVEL: 'silent',
         MONGODB_MAX_POOL_SIZE: '4',
       },
@@ -200,15 +195,15 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
     await request(handler).get('/api/v1/me/cart').set('Cookie', cookie).expect(401);
   });
 
-  it('requires admin origin and TOTP, commits one inventory adjustment for concurrent replays, and blocks commerce', async () => {
-    const signIn = (origin) => request(handler).post('/api/v1/auth/login').set('Origin', origin);
-    await signIn(adminOrigin).send({ email: adminEmail, password }).expect(401);
-    const mfaCode = totpCode(adminSeed, Math.floor(Date.now() / 30000));
-    await signIn(clientOrigin).send({ email: adminEmail, password, mfaCode }).expect(401);
-    const login = await signIn(adminOrigin)
-      .send({ email: adminEmail, password, mfaCode })
-      .expect(200);
-    const cookie = getCookie(login);
+  it('requires admin origin, commits one inventory adjustment for concurrent replays, and blocks commerce', async () => {
+    const signIn = (origin) =>
+      request(handler)
+        .post('/api/v1/auth/login')
+        .set('Origin', origin)
+        .set('X-Ayra-Session', 'admin');
+    await signIn(clientOrigin).send({ username: adminUsername, password }).expect(401);
+    const login = await signIn(adminOrigin).send({ username: adminUsername, password }).expect(200);
+    const cookie = getCookie(login, '__Host-ayra_admin_session');
 
     const inventory = '/api/v1/admin/inventory/' + variant.publicId;
     await request(handler)
@@ -253,17 +248,13 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
   });
 
   it('isolates customer and admin sessions on one production origin', async () => {
-    const seed = randomBytes(20);
-    const email = 'admin-unified-vercel@example.test';
-    const admin = new User({
-      email,
+    const username = 'admin-unified-vercel';
+    await User.create({
+      email: adminAccountKey(username),
       role: 'admin',
       fullName: 'Unified Admin Fixture',
       passwordHash: await hashPassword(password),
-      emailVerifiedAt: new Date(),
     });
-    admin.adminMfaSecret = sealAdminTotp(seed, adminKey, admin.publicId);
-    await admin.save();
 
     const unified = createServerlessHandler({
       envSource: {
@@ -271,19 +262,22 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
         MONGODB_URI: uri,
         CLIENT_ORIGIN: clientOrigin,
         ADMIN_ORIGIN: clientOrigin,
-        AUTH_ADMIN_TOTP_KEY: adminKey.toString('base64url'),
         LOG_LEVEL: 'silent',
       },
     });
     const login = () => request(unified).post('/api/v1/auth/login').set('Origin', clientOrigin);
     const markAdmin = (call) => call.set('X-Ayra-Session', 'admin');
-    const mfaCode = totpCode(seed, Math.floor(Date.now() / 30000));
-    await login().send({ email, password, mfaCode }).expect(401);
-    await markAdmin(login()).send({ email, password }).expect(401);
-    await markAdmin(login()).send({ email: customerEmail, password }).expect(401);
+    await login().send({ username, password }).expect(400);
+    await markAdmin(login()).send({ email: customerEmail, password }).expect(400);
+    await markAdmin(login())
+      .send({ username, password: 'incorrect fixture passphrase' })
+      .expect(401);
+    await markAdmin(login()).send({ username: 'missing-operator', password }).expect(401);
 
     const customerLogin = await login().send({ email: customerEmail, password }).expect(200);
-    const adminLogin = await markAdmin(login()).send({ email, password, mfaCode }).expect(200);
+    const adminLogin = await markAdmin(login())
+      .send({ username: username.toUpperCase(), password })
+      .expect(200);
     const customerCookie = getCookie(customerLogin);
     const adminCookieName = '__Host-ayra_admin_session';
     const adminCookie = getCookie(adminLogin, adminCookieName);
@@ -293,7 +287,9 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
     const session = (cookie = both) =>
       request(unified).get('/api/v1/auth/session').set('Cookie', cookie);
     expect((await session().expect(200)).body.data.customer.email).toBe(customerEmail);
-    expect((await markAdmin(session()).expect(200)).body.data.administrator.email).toBe(email);
+    expect((await markAdmin(session()).expect(200)).body.data.administrator.username).toBe(
+      username,
+    );
     expect((await markAdmin(session(customerCookie)).expect(200)).body.data.customer).toBeNull();
 
     const inventory = '/api/v1/admin/inventory/' + variant.publicId;
@@ -359,7 +355,9 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
     const wrongRoleCookie =
       '__Host-ayra_session=' + adminCookie.slice(adminCookie.indexOf('=') + 1);
     await logout(wrongRoleCookie).set('Origin', clientOrigin).expect(200);
-    expect((await markAdmin(session()).expect(200)).body.data.administrator.email).toBe(email);
+    expect((await markAdmin(session()).expect(200)).body.data.administrator.username).toBe(
+      username,
+    );
 
     const customerSecret = customerCookie.slice(customerCookie.indexOf('=') + 1);
     await AuthSession.collection.updateOne(
@@ -367,7 +365,9 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
       { $set: { expiresAt: new Date(0) } },
     );
     expect((await session().expect(200)).body.data.customer).toBeNull();
-    expect((await markAdmin(session()).expect(200)).body.data.administrator.email).toBe(email);
+    expect((await markAdmin(session()).expect(200)).body.data.administrator.username).toBe(
+      username,
+    );
 
     const replacement = getCookie(
       await login().send({ email: customerEmail, password }).expect(200),
@@ -381,51 +381,105 @@ describe('Vercel adapter with an isolated MongoDB replica set', () => {
     expect((await session(replacement).expect(200)).body.data.customer).toBeNull();
   });
 
-  it('provisions an enrolled administrator cleanly and authenticates via sealed TOTP', async () => {
-    const email = 'provisioned-admin@example.test';
-    const seed = randomBytes(20);
-    const provisioned = await provisionAdministrator({
+  it('provisions a username once and authenticates without TOTP or verified email', async () => {
+    const username = 'provisioned-admin';
+    const args = {
       uri,
       dbName: mongoose.connection.db.databaseName,
-      email,
+      username,
       fullName: 'Provisioned Admin',
       password,
-      adminTotpKey: adminKey.toString('base64url'),
-      seed,
-    });
-    expect(provisioned.role).toBe('admin');
-    expect(provisioned.manualSecret).toMatch(/^[A-Z2-7]+$/);
-
-    // Duplicate email must never overwrite or silently escalate an account.
+    };
+    const provisioned = await provisionAdministrator(args);
+    expect(provisioned).toMatchObject({ role: 'admin', username });
+    const stored = await User.findOne({ email: adminAccountKey(username) })
+      .select('+passwordHash +adminMfaSecret')
+      .lean();
+    expect(stored.emailVerifiedAt).toBeNull();
+    expect(stored.adminMfaSecret).toBeUndefined();
+    expect(stored.passwordHash).toMatch(/^scrypt-v1\$/);
+    expect(stored.passwordHash).not.toBe(password);
     await expect(
       provisionAdministrator({
-        uri,
-        dbName: mongoose.connection.db.databaseName,
-        email,
+        ...args,
+        username: username.toUpperCase(),
         fullName: 'Duplicate Admin',
-        password,
-        adminTotpKey: adminKey.toString('base64url'),
       }),
     ).rejects.toThrow(/already exists/);
+    const login = await request(handler)
+      .post('/api/v1/auth/login')
+      .set('Origin', adminOrigin)
+      .set('X-Ayra-Session', 'admin')
+      .send({ username, password })
+      .expect(200);
+    expect(login.body.data.administrator).toMatchObject({ username, emailVerified: false });
+    expect(login.body.data.administrator).not.toHaveProperty('email');
+    getCookie(login, '__Host-ayra_admin_session');
+  });
 
-    const mfaCode = totpCode(seed, Math.floor(Date.now() / 30000));
-    const unified = createServerlessHandler({
+  it('keeps local-only administrators and short passwords out of production', async () => {
+    const username = 'local-fixture';
+    const shortPassword = 'short-test';
+    const passwordHash = await hashPassword(shortPassword);
+    const localAccount = await User.create({
+      email: adminAccountKey(username),
+      role: 'admin',
+      fullName: 'Local Fixture',
+      passwordHash,
+      adminDevelopmentOnly: true,
+    });
+    const localAuth = createAuthService({ allowLocalAdmin: true });
+    const local = await localAuth.signIn(
+      { username, password: shortPassword },
+      { adminOrigin: true, expectedRole: 'admin' },
+    );
+    expect(local.user.username).toBe(username);
+    expect(await localAuth.sessions.resolve(local.session.secret)).toMatchObject({
+      user: { username },
+    });
+
+    const signIn = (name) =>
+      request(handler)
+        .post('/api/v1/auth/login')
+        .set('Origin', adminOrigin)
+        .set('X-Ayra-Session', 'admin')
+        .send({ username: name, password: shortPassword })
+        .expect(401);
+    await signIn(username);
+    await User.create({
+      email: adminAccountKey('weak-imported'),
+      role: 'admin',
+      fullName: 'Imported Fixture',
+      passwordHash,
+    });
+    await signIn('weak-imported');
+
+    const session = await localAuth.sessions.issue(localAccount);
+    await request(handler)
+      .get('/api/v1/admin/products')
+      .set('Cookie', '__Host-ayra_admin_session=' + session.secret)
+      .expect(401);
+  });
+
+  it('limits admin sign-in attempts even when the username changes', async () => {
+    const limited = createServerlessHandler({
       envSource: {
         NODE_ENV: 'production',
         MONGODB_URI: uri,
         CLIENT_ORIGIN: clientOrigin,
-        ADMIN_ORIGIN: clientOrigin,
-        AUTH_ADMIN_TOTP_KEY: adminKey.toString('base64url'),
+        ADMIN_ORIGIN: adminOrigin,
+        AUTH_RATE_LIMIT_MAX: '2',
         LOG_LEVEL: 'silent',
       },
     });
-    const login = await request(unified)
-      .post('/api/v1/auth/login')
-      .set('Origin', clientOrigin)
-      .set('X-Ayra-Session', 'admin')
-      .send({ email, password, mfaCode })
-      .expect(200);
-    expect(login.body.data.administrator.email).toBe(email);
-    getCookie(login, '__Host-ayra_admin_session');
+    const signIn = (username) =>
+      request(limited)
+        .post('/api/v1/auth/login')
+        .set('Origin', adminOrigin)
+        .set('X-Ayra-Session', 'admin')
+        .send({ username, password });
+    await signIn('unknown-admin').expect(401);
+    await signIn('UNKNOWN-ADMIN').expect(401);
+    await signIn('different-admin').expect(429);
   });
 });

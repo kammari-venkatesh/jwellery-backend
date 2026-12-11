@@ -21,6 +21,7 @@ function redact(_document, value) {
     'verification',
     'adminMfaSecret',
     'adminMfaLastStep',
+    'adminDevelopmentOnly',
   ])
     delete value[field];
   return value;
@@ -55,6 +56,7 @@ const userSchema = new mongoose.Schema(
     verification: { type: challenge, select: false },
     adminMfaSecret: { type: String, select: false },
     adminMfaLastStep: { type: Number, select: false },
+    adminDevelopmentOnly: { type: Boolean, select: false, immutable: true },
   },
   {
     timestamps: true,
