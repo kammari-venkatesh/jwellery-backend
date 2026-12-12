@@ -12,6 +12,7 @@ import { User } from '../../models/User.js';
 import { createAuthService } from '../../services/auth/authService.js';
 import { googleUnavailable } from '../../services/auth/firebaseGoogle.js';
 import { hashPassword } from '../../services/auth/password.js';
+import { digestSecret, newSecret } from '../../services/auth/secrets.js';
 import { silentLogger, testConfig } from '../helpers.js';
 
 const site = 'http://localhost:5173';
@@ -123,9 +124,13 @@ describe('Google sessions and explicit linking', () => {
       .set('X-Ayra-Session', 'admin')
       .expect(200);
     expect(isolated.body.data).toEqual({ customer: null });
-    await post('/api/v1/auth/logout', {}).set('Cookie', cookie).expect(200);
+    const returning = await post(endpoint, payload(id)).set('Cookie', cookie).expect(200);
+    expect(returning.body.data.customer.id).toBe(first.body.data.customer.id);
     await request(app).get('/api/v1/me').set('Cookie', cookie).expect(401);
-    await post(endpoint, payload(id)).expect(200);
+    const replacementCookie = sessionCookie(returning);
+    await request(app).get('/api/v1/me').set('Cookie', replacementCookie).expect(200);
+    await post('/api/v1/auth/logout', {}).set('Cookie', replacementCookie).expect(200);
+    await request(app).get('/api/v1/me').set('Cookie', replacementCookie).expect(401);
   });
 
   it('requires the existing session and password before linking, preserving customer identity', async () => {
@@ -152,6 +157,25 @@ describe('Google sessions and explicit linking', () => {
     delivery.mockClear();
     await post('/api/v1/auth/password-reset', { email: userEmail(id) }).expect(202);
     expect(delivery).not.toHaveBeenCalled();
+    // A matching legacy recovery challenge still cannot set an initial password.
+    const token = newSecret();
+    await User.updateOne(
+      { email: userEmail(id) },
+      {
+        $set: {
+          recovery: {
+            digest: digestSecret(token),
+            issuedAt: new Date(),
+            expiresAt: new Date(Date.now() + 60_000),
+          },
+        },
+      },
+    );
+    await post('/api/v1/auth/password-reset/confirm', { token, password }).expect(400);
+    const record = await User.findOne({ email: userEmail(id) })
+      .select('+passwordHash')
+      .lean();
+    expect(record.passwordHash).toBeUndefined();
     await User.updateOne({ email: userEmail(id) }, { $set: { status: 'disabled' } });
     await post(endpoint, payload(id)).expect(403);
     await post(endpoint, payload(id), 'https://other.example').expect(403);
@@ -168,8 +192,25 @@ describe('Google sessions and explicit linking', () => {
       passwordHash: await hashPassword(password),
     });
     await post(endpoint, payload(id)).expect(409);
-    const session = await authService.sessions.issue(administrator);
-    const adminCookie = 'ayra_admin_session=' + session.secret;
+    const username = 'phase24-operator';
+    const operator = await User.create({
+      role: 'admin',
+      email: 'admin:' + username,
+      fullName: 'Administrator Session Fixture',
+      passwordHash: await hashPassword(password),
+    });
+    const session = await authService.sessions.issue(operator);
+    const adminCookie = '__Host-ayra_admin_session=' + session.secret;
+    const adminSession = await request(app)
+      .get('/api/v1/auth/session')
+      .set('Cookie', adminCookie)
+      .set('X-Ayra-Session', 'admin')
+      .expect(200);
+    expect(adminSession.body.data.administrator.username).toBe(username);
+    await post(endpoint + '/link', { ...payload(id), password })
+      .set('Cookie', adminCookie)
+      .set('X-Ayra-Session', 'admin')
+      .expect(403);
     await post(endpoint + '/link', { ...payload(id), password })
       .set('Cookie', adminCookie)
       .expect(401);
