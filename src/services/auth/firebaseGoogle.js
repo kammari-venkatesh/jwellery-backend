@@ -28,7 +28,7 @@ function normalizePrivateKey(raw) {
   ) {
     value = value.slice(1, -1).trim();
   }
-  return value.replaceAll('\\n', '\n').replaceAll('\r\n', '\n').trim();
+  return value.replaceAll('\\r\\n', '\n').replaceAll('\\n', '\n').replace(/\r\n?/g, '\n').trim();
 }
 
 export function firebaseCredentials(env = process.env) {

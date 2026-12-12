@@ -9,6 +9,8 @@ export const REDACTED_PATHS = [
   'res.headers["set-cookie"]',
   '*.password',
   '*.token',
+  '*.idToken',
+  'req.body.idToken',
   '*.accessToken',
   '*.refreshToken',
   '*.secret',

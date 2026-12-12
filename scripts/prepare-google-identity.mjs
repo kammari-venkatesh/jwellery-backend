@@ -10,12 +10,21 @@ import {
   matchesGoogleIndex,
 } from '../src/services/auth/googleIdentityIndex.js';
 
+const actions = ['--plan', '--apply', '--verify'];
+
+class MigrationError extends Error {}
+
 export async function prepareGoogleIdentity(collection, action) {
+  if (!actions.includes(action)) throw new MigrationError('Invalid index preparation action');
   const indexes = await collection.listIndexes({ timeoutMS: 5000 }).toArray();
   if (indexes.some(matchesGoogleIndex)) return 'present';
-  if (indexes.some((index) => index.name === googleIndexOptions.name || index.key.googleUid === 1))
-    throw new Error('A conflicting Google identity index requires review');
-  if (action === '--verify') throw new Error('The Google identity index is missing');
+  if (
+    indexes.some(
+      (index) => index.name === googleIndexOptions.name || Object.hasOwn(index.key, 'googleUid'),
+    )
+  )
+    throw new MigrationError('A conflicting Google identity index requires review');
+  if (action === '--verify') throw new MigrationError('The Google identity index is missing');
 
   const conflicts = await collection
     .aggregate(
@@ -29,7 +38,7 @@ export async function prepareGoogleIdentity(collection, action) {
       { maxTimeMS: 60_000 },
     )
     .hasNext();
-  if (conflicts) throw new Error('Duplicate Google identities require review');
+  if (conflicts) throw new MigrationError('Duplicate Google identities require review');
   if (action === '--plan') return 'pending';
 
   await collection.createIndex(googleIndexKeys, googleIndexOptions);
@@ -41,12 +50,12 @@ async function main() {
   const { database } = loadEnv();
   if (
     extra.length ||
-    !['--plan', '--apply', '--verify'].includes(action) ||
+    !actions.includes(action) ||
     !databaseName ||
     !database.uri ||
     databaseName !== database.dbName
   )
-    throw new Error(
+    throw new MigrationError(
       'Usage: prepare-google-identity.mjs --plan|--apply|--verify <configured database>',
     );
 
@@ -58,7 +67,8 @@ async function main() {
       autoIndex: false,
       serverSelectionTimeoutMS: 5000,
     });
-    if (mongoose.connection.db.databaseName !== databaseName) throw new Error('Database mismatch');
+    if (mongoose.connection.db.databaseName !== databaseName)
+      throw new MigrationError('Database mismatch');
     const state = await prepareGoogleIdentity(User.collection, action);
     process.stdout.write(state + ' users.googleUid\n');
   } finally {
@@ -71,7 +81,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     await main();
   } catch (error) {
     // Operational errors may include driver details. Avoid printing connection information.
-    const safe = error?.name === 'Error' ? error.message : 'Database index preparation failed';
+    const safe =
+      error instanceof MigrationError ? error.message : 'Database index preparation failed';
     process.stderr.write(safe + '\n');
     process.exitCode = 1;
   }

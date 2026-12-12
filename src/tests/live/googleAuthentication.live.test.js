@@ -24,7 +24,6 @@ const sessionCookie = (response) => response.headers['set-cookie'][0].split(';')
 describe('Google sessions and explicit linking', () => {
   let app;
   let authService;
-  let initial;
   const delivery = vi.fn();
   const verifier = vi.fn(async (uid) => ({
     uid,
@@ -55,8 +54,8 @@ describe('Google sessions and explicit linking', () => {
       logger: silentLogger,
       authService,
     });
-    initial = await prepareGoogleIdentity(User.collection, '--plan');
     await post(endpoint, payload('missing-index')).expect(503);
+    expect(await User.exists({ email: userEmail('missing-index') })).toBeNull();
     await prepareGoogleIdentity(User.collection, '--apply');
   });
 
@@ -66,9 +65,28 @@ describe('Google sessions and explicit linking', () => {
   });
 
   it('requires the separate index for Google and verifies an idempotent migration', async () => {
+    // Use a separate collection so this case can examine the missing-index state independently.
+    const collection = mongoose.connection.db.collection('google_migration_fixture');
+    await collection.insertOne({ email: 'migration@fixture.example', role: 'customer' });
+    await collection.createIndex({ email: 1 }, { unique: true });
+    const getRecord = () => collection.findOne({ email: 'migration@fixture.example' });
+    const listIndexes = () => collection.listIndexes().toArray();
+    const before = await getRecord();
+    const indexes = await listIndexes();
+    await expect(prepareGoogleIdentity(collection, '--invalid')).rejects.toThrow(
+      'Invalid index preparation action',
+    );
+    const initial = await prepareGoogleIdentity(collection, '--plan');
     expect(initial).toBe('pending');
-    await expect(prepareGoogleIdentity(User.collection, '--verify')).resolves.toBe('present');
-    await expect(prepareGoogleIdentity(User.collection, '--apply')).resolves.toBe('present');
+    await expect(prepareGoogleIdentity(collection, '--verify')).rejects.toThrow('missing');
+    expect(await listIndexes()).toEqual(indexes);
+    await expect(prepareGoogleIdentity(collection, '--apply')).resolves.toBe('present');
+    await expect(prepareGoogleIdentity(collection, '--verify')).resolves.toBe('present');
+    await expect(prepareGoogleIdentity(collection, '--apply')).resolves.toBe('present');
+    expect(await getRecord()).toEqual(before);
+    const after = await listIndexes();
+    expect(after).toHaveLength(indexes.length + 1);
+    expect(after.filter(({ name }) => name !== 'unique_google_customer_uid')).toEqual(indexes);
   });
 
   it('registers once under concurrency, issues a secure 24-hour customer cookie, restores and logs out', async () => {
@@ -89,6 +107,13 @@ describe('Google sessions and explicit linking', () => {
     expect(records).toHaveLength(1);
     expect(records[0]).toMatchObject({ googleUid: id, role: 'customer' });
     expect(records[0].passwordHash).toBeUndefined();
+    await expect(
+      User.create({
+        email: userEmail('different-email-with-same-uid'),
+        fullName: 'Duplicate UID Fixture',
+        googleUid: id,
+      }),
+    ).rejects.toMatchObject({ code: 11000, keyPattern: { googleUid: 1 } });
 
     const cookie = sessionCookie(first);
     await request(app).get('/api/v1/me').set('Cookie', cookie).expect(200);
@@ -132,6 +157,24 @@ describe('Google sessions and explicit linking', () => {
     await post(endpoint, payload(id), 'https://other.example').expect(403);
     await post(endpoint, payload(id)).set('X-Ayra-Session', 'admin').expect(403);
     await post(endpoint, { ...payload(id), role: 'admin' }).expect(400);
+  });
+
+  it('keeps an existing administrator email and session isolated from Google', async () => {
+    const id = 'administrator-email';
+    const administrator = await User.create({
+      role: 'admin',
+      email: userEmail(id),
+      fullName: 'Administrator Fixture',
+      passwordHash: await hashPassword(password),
+    });
+    await post(endpoint, payload(id)).expect(409);
+    const session = await authService.sessions.issue(administrator);
+    const adminCookie = 'ayra_admin_session=' + session.secret;
+    await post(endpoint + '/link', { ...payload(id), password })
+      .set('Cookie', adminCookie)
+      .expect(401);
+    const record = await User.findById(administrator._id).select('+googleUid').lean();
+    expect(record.googleUid).toBeUndefined();
   });
 
   it('keeps password sign-in operational when Firebase is unavailable', async () => {
