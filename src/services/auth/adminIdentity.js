@@ -13,8 +13,8 @@ export function adminUsername(accountKey) {
   return accountKey?.startsWith(accountPrefix) ? accountKey.slice(accountPrefix.length) : null;
 }
 
-export function isStrongAdminPassword(password) {
-  return isSafePasswordInput(password) && [...password].length >= 15;
+export function isStrongAdminPassword(password, minimumLength = 15) {
+  return isSafePasswordInput(password) && [...password].length >= minimumLength;
 }
 
 export function isLocalAdminDatabase(uri, dbName) {

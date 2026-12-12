@@ -84,15 +84,25 @@ async function withAdministratorDatabase({ uri, dbName }, operation) {
   }
 }
 
-function validateAdministratorPassword({ uri, dbName, nodeEnv, localDevelopment, password }) {
+function validateAdministratorPassword({
+  uri,
+  dbName,
+  nodeEnv,
+  localDevelopment,
+  allowShortPassphrase,
+  password,
+}) {
   if (localDevelopment) {
     if (nodeEnv !== 'development' || !isLocalAdminDatabase(uri, dbName)) {
       throw new Error(
         'Local-development administrators require the loopback ayra_admin_dev database and NODE_ENV=development.',
       );
     }
-  } else if (!isStrongAdminPassword(password)) {
-    throw new Error('Use an administrator passphrase of 15–128 characters.');
+    return;
+  }
+  const minimumLength = allowShortPassphrase ? 8 : 15;
+  if (!isStrongAdminPassword(password, minimumLength)) {
+    throw new Error(`Use an administrator passphrase of ${minimumLength}–128 characters.`);
   }
 }
 
@@ -104,6 +114,7 @@ export async function provisionAdministrator({
   fullName,
   password,
   localDevelopment = false,
+  allowShortPassphrase = false,
   nodeEnv = 'production',
 }) {
   validateDatabaseTarget({ uri, dbName, nodeEnv });
@@ -112,7 +123,14 @@ export async function provisionAdministrator({
     const first = parsed.error.issues[0];
     throw new Error(`Invalid administrator input (${first.path.join('.')}): ${first.message}`);
   }
-  validateAdministratorPassword({ uri, dbName, nodeEnv, localDevelopment, password });
+  validateAdministratorPassword({
+    uri,
+    dbName,
+    nodeEnv,
+    localDevelopment,
+    allowShortPassphrase,
+    password,
+  });
   const { username: normalizedUsername, fullName: normalizedName } = parsed.data.body;
   const accountKey = adminAccountKey(normalizedUsername);
   return withAdministratorDatabase({ uri, dbName }, async () => {
@@ -128,6 +146,7 @@ export async function provisionAdministrator({
         passwordHash,
         role: 'admin',
         ...(localDevelopment ? { adminDevelopmentOnly: true } : {}),
+        ...(allowShortPassphrase && !localDevelopment ? { adminAllowsShortPassphrase: true } : {}),
       });
       return { publicId: created.publicId, username: normalizedUsername, role: created.role };
     } catch (error) {
@@ -146,6 +165,7 @@ export async function rotateAdministratorPassword({
   username,
   password,
   localDevelopment = false,
+  allowShortPassphrase = false,
   nodeEnv = 'production',
 }) {
   validateDatabaseTarget({ uri, dbName, nodeEnv });
@@ -154,7 +174,14 @@ export async function rotateAdministratorPassword({
     const first = parsed.error.issues[0];
     throw new Error(`Invalid administrator input (${first.path.join('.')}): ${first.message}`);
   }
-  validateAdministratorPassword({ uri, dbName, nodeEnv, localDevelopment, password });
+  validateAdministratorPassword({
+    uri,
+    dbName,
+    nodeEnv,
+    localDevelopment,
+    allowShortPassphrase,
+    password,
+  });
   const normalizedUsername = parsed.data.body.username;
   return withAdministratorDatabase({ uri, dbName }, async () => {
     const passwordHash = await hashPassword(password);
@@ -164,7 +191,13 @@ export async function rotateAdministratorPassword({
         role: 'admin',
         adminDevelopmentOnly: localDevelopment ? true : mongoose.trusted({ $ne: true }),
       },
-      { $set: { passwordHash }, $inc: { authVersion: 1 } },
+      {
+        $set: {
+          passwordHash,
+          adminAllowsShortPassphrase: allowShortPassphrase && !localDevelopment,
+        },
+        $inc: { authVersion: 1 },
+      },
       { returnDocument: 'after', runValidators: true },
     ).select('publicId');
     if (!result)
@@ -229,13 +262,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         name: { type: 'string' },
         'local-development': { type: 'boolean' },
         'rotate-password': { type: 'boolean' },
+        'allow-short-passphrase': { type: 'boolean' },
       },
     });
     const config = loadEnv();
     const passphrase = await readHiddenPassphrase(
       values['local-development']
         ? 'Enter local-development administrator password: '
-        : 'Enter administrator passphrase (15–128 characters): ',
+        : 'Enter administrator passphrase: ',
     );
     const confirm = await readHiddenPassphrase('Confirm administrator passphrase: ');
     if (passphrase !== confirm) {
@@ -250,6 +284,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       fullName: values.name,
       password: passphrase,
       localDevelopment: values['local-development'],
+      allowShortPassphrase: values['allow-short-passphrase'],
       nodeEnv: config.nodeEnv,
     });
     process.stdout.write(

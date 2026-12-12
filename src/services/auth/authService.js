@@ -34,14 +34,14 @@ export function createAuthService({
       const role = admin ? 'admin' : 'customer';
       const accountKey = admin ? adminAccountKey(username) : email;
       const user = await User.findOne({ email: accountKey, role })
-        .select('+passwordHash +authVersion +adminDevelopmentOnly')
+        .select('+passwordHash +authVersion +adminDevelopmentOnly +adminAllowsShortPassphrase')
         .lean();
       const validPassword = await verifyPassword(password, user?.passwordHash);
       if (!user || !validPassword || user.status !== 'active') throw invalidCredentials();
       if (admin) {
         const validPolicy = user.adminDevelopmentOnly
           ? allowLocalAdmin
-          : isStrongAdminPassword(password);
+          : isStrongAdminPassword(password, user.adminAllowsShortPassphrase === true ? 8 : 15);
         if (!adminOrigin || !validPolicy) throw invalidCredentials();
       } else if (!user.emailVerifiedAt) {
         throw invalidCredentials();
