@@ -8,7 +8,10 @@ import { digestSecret, newSecret } from './secrets.js';
 const minute = 60_000;
 const lifetime = { recovery: 20 * minute, verification: 60 * minute };
 const customer = { role: 'customer', status: 'active' };
-const emailState = { verification: { emailVerifiedAt: null }, recovery: {} };
+const emailState = {
+  verification: { emailVerifiedAt: null },
+  recovery: { passwordHash: mongoose.trusted({ $type: 'string' }) },
+};
 
 export function createChallenges({ now, deliver, logger }) {
   function tokenFilter(kind, token) {

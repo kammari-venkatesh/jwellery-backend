@@ -159,6 +159,7 @@ export function loadEnv(source = process.env) {
     catalogue: Object.freeze({ mediaOrigins: Object.freeze(env.CATALOGUE_MEDIA_ORIGINS) }),
     auth: Object.freeze({
       adminOrigin: env.ADMIN_ORIGIN,
+      customerOrigin: env.CLIENT_ORIGIN,
       unifiedOrigin: env.CLIENT_ORIGIN === env.ADMIN_ORIGIN,
       sessionTtlSeconds: Object.freeze({
         customer: env.AUTH_CUSTOMER_SESSION_TTL_SECONDS,

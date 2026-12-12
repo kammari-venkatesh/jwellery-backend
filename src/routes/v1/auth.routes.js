@@ -17,6 +17,8 @@ import { sendSuccess } from '../../utils/response.js';
 import {
   adminSignInInput,
   emailInput,
+  googleLinkInput,
+  googleSignInInput,
   profileInput,
   registerInput,
   resetInput,
@@ -111,6 +113,43 @@ export function createAuthRouter({ config, authService, authenticationReady }) {
       const cookie = cookieFor(req);
       res.cookie(cookie.name, session.secret, { ...cookie.options, maxAge: session.maxAge });
       sendSuccess(req, res, identityData(user));
+    },
+  );
+
+  const customerOrigin = requireTrustedOrigin([config.auth.customerOrigin]);
+  const customerOnly = (req, _res, next) => {
+    if (req.get(ADMIN_SESSION_HEADER) || roleFor(req) !== 'customer') throw forbidden();
+    next();
+  };
+  router.post(
+    '/auth/google',
+    customerOrigin,
+    customerOnly,
+    throttle,
+    validateRequest(googleSignInInput),
+    requireWriteStorage,
+    async (req, res) => {
+      const { user, session } = await authService.google.signIn(
+        input(res).idToken,
+        await replaceableSecret(req),
+      );
+      const cookie = sessionCookie(config.isProduction, 'customer');
+      res.cookie(cookie.name, session.secret, { ...cookie.options, maxAge: session.maxAge });
+      sendSuccess(req, res, identityData(user));
+    },
+  );
+
+  router.post(
+    '/auth/google/link',
+    customerOrigin,
+    customerOnly,
+    throttle,
+    authenticator,
+    validateRequest(googleLinkInput),
+    requireWriteStorage,
+    async (req, res) => {
+      await authService.google.link(req.auth, input(res));
+      sendSuccess(req, res, { linked: true });
     },
   );
 

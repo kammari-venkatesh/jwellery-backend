@@ -13,6 +13,7 @@ const newPassword = password.refine(
   (value) => [...value].length >= 15,
   'Use at least 15 characters',
 );
+const idToken = z.string().min(1).max(8192);
 const token = z.string().regex(TOKEN_PATTERN, 'Invalid link token');
 const mobile = z
   .string()
@@ -25,6 +26,8 @@ const mobile = z
 
 const body = (fields) => z.object({ body: z.strictObject(fields) });
 
+export const googleSignInInput = body({ idToken });
+export const googleLinkInput = body({ idToken, password });
 export const registerInput = body({ email, fullName, password: newPassword });
 export const signInInput = body({
   email,

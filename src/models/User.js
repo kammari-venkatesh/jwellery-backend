@@ -16,6 +16,7 @@ const challenge = new mongoose.Schema(
 function redact(_document, value) {
   for (const field of [
     'passwordHash',
+    'googleUid',
     'authVersion',
     'recovery',
     'verification',
@@ -41,7 +42,15 @@ const userSchema = new mongoose.Schema(
     },
     fullName: { type: String, required: true, trim: true, maxlength: 100 },
     mobile: { type: String, match: /^\+91[6-9]\d{9}$/ },
-    passwordHash: { type: String, required: true, select: false, maxlength: 256 },
+    passwordHash: {
+      type: String,
+      required() {
+        return this.role !== 'customer' || !this.googleUid;
+      },
+      select: false,
+      maxlength: 256,
+    },
+    googleUid: { type: String, select: false, minlength: 1, maxlength: 128 },
     role: { type: String, required: true, enum: USER_ROLES, default: 'customer' },
     status: { type: String, required: true, enum: USER_STATUSES, default: 'active' },
     emailVerifiedAt: { type: Date, default: null },

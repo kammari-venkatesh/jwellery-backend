@@ -1,0 +1,145 @@
+import { randomUUID } from 'node:crypto';
+
+import mongoose from 'mongoose';
+import request from 'supertest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+
+import { prepareGoogleIdentity } from '../../../scripts/prepare-google-identity.mjs';
+import { createApp } from '../../app.js';
+import { requireTestDatabaseUri } from '../../config/testDatabase.js';
+import { AuthSession } from '../../models/AuthSession.js';
+import { User } from '../../models/User.js';
+import { createAuthService } from '../../services/auth/authService.js';
+import { googleUnavailable } from '../../services/auth/firebaseGoogle.js';
+import { hashPassword } from '../../services/auth/password.js';
+import { silentLogger, testConfig } from '../helpers.js';
+
+const site = 'http://localhost:5173';
+const password = 'disposable-fixture password';
+const endpoint = '/api/v1/auth/google';
+const payload = (id) => ({ idToken: id });
+const userEmail = (id) => id + '@fixture.example';
+const sessionCookie = (response) => response.headers['set-cookie'][0].split(';')[0];
+
+describe('Google sessions and explicit linking', () => {
+  let app;
+  let authService;
+  let initial;
+  const delivery = vi.fn();
+  const verifier = vi.fn(async (uid) => ({
+    uid,
+    email: userEmail(uid),
+    fullName: 'Google Fixture',
+  }));
+  const post = (path, body, origin = site) =>
+    request(app).post(path).set('Origin', origin).send(body);
+  const existingAccount = async (id) =>
+    User.create({
+      email: userEmail(id),
+      fullName: 'AYRA Fixture',
+      passwordHash: await hashPassword(password),
+      emailVerifiedAt: new Date(),
+    });
+
+  beforeAll(async () => {
+    const base = requireTestDatabaseUri(process.env.MONGODB_TEST_URI);
+    const uri = requireTestDatabaseUri(
+      base.replace(/[^/]+$/, 'google_' + randomUUID().replaceAll('-', '') + '_test'),
+    );
+    await mongoose.connect(uri, { directConnection: true, autoIndex: false, autoCreate: false });
+    await User.createIndexes();
+    await AuthSession.createIndexes();
+    authService = createAuthService({ googleVerifier: verifier, deliver: delivery });
+    app = createApp({
+      config: { ...testConfig({ AUTH_RATE_LIMIT_MAX: '100' }), isProduction: true },
+      logger: silentLogger,
+      authService,
+    });
+    initial = await prepareGoogleIdentity(User.collection, '--plan');
+    await post(endpoint, payload('missing-index')).expect(503);
+    await prepareGoogleIdentity(User.collection, '--apply');
+  });
+
+  afterAll(async () => {
+    if (mongoose.connection.name?.startsWith('google_')) await mongoose.connection.dropDatabase();
+    await mongoose.disconnect();
+  });
+
+  it('requires the separate index for Google and verifies an idempotent migration', async () => {
+    expect(initial).toBe('pending');
+    await expect(prepareGoogleIdentity(User.collection, '--verify')).resolves.toBe('present');
+    await expect(prepareGoogleIdentity(User.collection, '--apply')).resolves.toBe('present');
+  });
+
+  it('registers once under concurrency, issues a secure 24-hour customer cookie, restores and logs out', async () => {
+    const id = 'new-google';
+    const [first, concurrent] = await Promise.all([
+      post(endpoint, payload(id)),
+      post(endpoint, payload(id)),
+    ]);
+    expect(first.status).toBe(200);
+    expect(concurrent.status).toBe(200);
+    expect(first.body.data.customer).toEqual(concurrent.body.data.customer);
+    expect(first.body.data.customer).toMatchObject({ emailVerified: true });
+    expect(first.text).not.toContain('googleUid');
+    expect(first.headers['set-cookie'][0]).toMatch(/Max-Age=86400.*HttpOnly.*Secure.*SameSite=Lax/);
+    const records = await User.find({ email: userEmail(id) })
+      .select('+passwordHash +googleUid')
+      .lean();
+    expect(records).toHaveLength(1);
+    expect(records[0]).toMatchObject({ googleUid: id, role: 'customer' });
+    expect(records[0].passwordHash).toBeUndefined();
+
+    const cookie = sessionCookie(first);
+    await request(app).get('/api/v1/me').set('Cookie', cookie).expect(200);
+    const isolated = await request(app)
+      .get('/api/v1/auth/session')
+      .set('Cookie', cookie)
+      .set('X-Ayra-Session', 'admin')
+      .expect(200);
+    expect(isolated.body.data).toEqual({ customer: null });
+    await post('/api/v1/auth/logout', {}).set('Cookie', cookie).expect(200);
+    await request(app).get('/api/v1/me').set('Cookie', cookie).expect(401);
+    await post(endpoint, payload(id)).expect(200);
+  });
+
+  it('requires the existing session and password before linking, preserving customer identity', async () => {
+    const id = 'existing';
+    const existing = await existingAccount(id);
+    await post(endpoint, payload(id)).expect(409);
+    await post(endpoint + '/link', { ...payload(id), password }).expect(401);
+    const login = await post('/api/v1/auth/login', { email: userEmail(id), password }).expect(200);
+    const cookie = sessionCookie(login);
+    const link = (token, secret) =>
+      post(endpoint + '/link', { ...payload(token), password: secret }).set('Cookie', cookie);
+    await link(id, 'incorrect').expect(401);
+    await link('other', password).expect(409);
+    await link(id, password).expect(200);
+    await link(id, password).expect(200);
+    const linked = await post(endpoint, payload(id)).expect(200);
+    expect(linked.body.data.customer.id).toBe(existing.publicId);
+    await post('/api/v1/auth/login', { email: userEmail(id), password }).expect(200);
+  });
+
+  it('keeps Google-only accounts out of recovery, rejects disabled users, and preserves origin and body guards', async () => {
+    const id = 'google-only';
+    await post(endpoint, payload(id)).expect(200);
+    delivery.mockClear();
+    await post('/api/v1/auth/password-reset', { email: userEmail(id) }).expect(202);
+    expect(delivery).not.toHaveBeenCalled();
+    await User.updateOne({ email: userEmail(id) }, { $set: { status: 'disabled' } });
+    await post(endpoint, payload(id)).expect(403);
+    await post(endpoint, payload(id), 'https://other.example').expect(403);
+    await post(endpoint, payload(id)).set('X-Ayra-Session', 'admin').expect(403);
+    await post(endpoint, { ...payload(id), role: 'admin' }).expect(400);
+  });
+
+  it('keeps password sign-in operational when Firebase is unavailable', async () => {
+    verifier.mockRejectedValueOnce(googleUnavailable());
+    await post(endpoint, payload('outage')).expect(503);
+    await existingAccount('password-still-works');
+    await post('/api/v1/auth/login', { email: userEmail('password-still-works'), password }).expect(
+      200,
+    );
+  });
+});

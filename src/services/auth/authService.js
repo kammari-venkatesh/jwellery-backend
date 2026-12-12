@@ -2,6 +2,7 @@ import { User } from '../../models/User.js';
 import { invalidCredentials, unauthorized } from '../../utils/authErrors.js';
 import { adminAccountKey, isStrongAdminPassword } from './adminIdentity.js';
 import { createChallenges } from './challenges.js';
+import { createGoogleIdentity } from './googleIdentity.js';
 import { hashPassword, verifyPassword } from './password.js';
 import { createSessions, publicUser } from './sessions.js';
 
@@ -11,6 +12,7 @@ export function createAuthService({
   sessionTtlSeconds,
   deliver,
   logger,
+  googleVerifier,
 } = {}) {
   const sessions = createSessions({ now, allowLocalAdmin, sessionTtlSeconds });
   const challenges = createChallenges({ now, deliver, logger });
@@ -18,6 +20,7 @@ export function createAuthService({
   return {
     sessions,
     challenges,
+    google: createGoogleIdentity({ sessions, now, verify: googleVerifier }),
 
     async register({ fullName, email, password }) {
       const passwordHash = await hashPassword(password);
