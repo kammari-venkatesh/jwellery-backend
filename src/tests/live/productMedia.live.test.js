@@ -1,5 +1,8 @@
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { promisify } from 'node:util';
 
 import mongoose from 'mongoose';
@@ -28,25 +31,56 @@ beforeAll(async () => {
     MONGODB_URI: uri,
     MONGODB_DB_NAME: dbName,
   };
-  await exec(process.execPath, ['scripts/prepare-storage.mjs', '--apply', dbName], { env });
-  await exec(
-    process.execPath,
-    [
-      'scripts/import-catalogue.mjs',
-      '--apply',
-      '--database',
-      dbName,
-      '--mode',
-      'publish',
-      '--confirm-owner-approval',
-    ],
-    { env },
-  );
   await mongoose.connect(uri, {
     directConnection: true,
     autoIndex: false,
     autoCreate: false,
   });
+  await exec(process.execPath, ['scripts/prepare-storage.mjs', '--apply', dbName], { env });
+
+  const seedUrl = new URL('../../../seeds/ayra-catalogue-proposal.json', import.meta.url);
+  const seed = JSON.parse(await readFile(seedUrl, 'utf8'));
+  const fixtureDir = await mkdtemp(join(tmpdir(), 'ayra-media-seed-'));
+  try {
+    // Import the real catalogue fields without requiring a sibling storefront checkout.
+    // Add the original image references below. The browser suite verifies the image bytes.
+    const fixturePath = join(fixtureDir, 'catalogue.json');
+    const products = seed.products.map((product) => ({ ...product, images: [] }));
+    await writeFile(fixturePath, JSON.stringify({ ...seed, products }));
+    await exec(
+      process.execPath,
+      [
+        'scripts/import-catalogue.mjs',
+        '--apply',
+        '--database',
+        dbName,
+        '--mode',
+        'publish',
+        '--confirm-owner-approval',
+        '--seed',
+        fixturePath,
+      ],
+      { env },
+    );
+    await Product.collection.bulkWrite(
+      seed.products.map(({ id, images }) => ({
+        updateOne: {
+          filter: { publicId: id },
+          update: {
+            $set: {
+              images: (images ?? []).map(({ fileName, role, alt }) => ({
+                url: origin + '/media/catalogue/' + fileName,
+                role,
+                alt,
+              })),
+            },
+          },
+        },
+      })),
+    );
+  } finally {
+    await rm(fixtureDir, { recursive: true, force: true });
+  }
 });
 
 afterAll(async () => {
