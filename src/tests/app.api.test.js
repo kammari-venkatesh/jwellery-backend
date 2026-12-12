@@ -211,14 +211,17 @@ describe('error handler', () => {
     expect(lines.join('')).not.toContain('s3cret');
   });
 
-  it('maps transient driver failures to a sanitized service-unavailable envelope', async () => {
-    const failure = new mongoose.mongo.MongoNetworkError('fixture infrastructure secret');
-    const lines = [];
-    const log = pino({ level: 'error' }, { write: (line) => lines.push(line) });
-    const response = await request(appThatThrows(failure, log)).get('/boom').expect(503);
-    expect(response.body.error.code).toBe('SERVICE_UNAVAILABLE');
-    expect(response.text + lines.join('')).not.toContain('fixture infrastructure secret');
-  });
+  it.each(['MongoNetworkError', 'MongoNotConnectedError', 'MongoTopologyClosedError'])(
+    'maps %s to a sanitized service-unavailable envelope',
+    async (name) => {
+      const failure = new mongoose.mongo[name]('fixture infrastructure secret');
+      const lines = [];
+      const log = pino({ level: 'error' }, { write: (line) => lines.push(line) });
+      const response = await request(appThatThrows(failure, log)).get('/boom').expect(503);
+      expect(response.body.error.code).toBe('SERVICE_UNAVAILABLE');
+      expect(response.text + lines.join('')).not.toContain('fixture infrastructure secret');
+    },
+  );
 
   it('maps a real driver pool wait-queue timeout to 503 instead of 500', async () => {
     // Phase 20A.1: the driver names this error 'MongoWaitQueueTimeoutError', which the

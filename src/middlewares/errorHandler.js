@@ -26,12 +26,16 @@ function toApiError(error) {
   const {
     MongoDriverError,
     MongoNetworkError,
+    MongoNotConnectedError,
     MongoOperationTimeoutError,
     MongoServerError,
     MongoServerSelectionError,
+    MongoTopologyClosedError,
   } = mongoose.mongo;
   if (
     error instanceof MongoNetworkError ||
+    error instanceof MongoNotConnectedError ||
+    error instanceof MongoTopologyClosedError ||
     error instanceof MongoOperationTimeoutError ||
     error instanceof MongoServerSelectionError ||
     // The driver's pool wait-queue timeout reports its name as 'MongoWaitQueueTimeoutError'.
@@ -79,7 +83,11 @@ export function errorHandler() {
 
     res.status(apiError.status).json({
       success: false,
-      error: { code: apiError.code, message: apiError.message, details: apiError.details },
+      error: {
+        code: apiError.code,
+        message: apiError.message,
+        details: apiError.details,
+      },
       requestId: req.id,
     });
   };
