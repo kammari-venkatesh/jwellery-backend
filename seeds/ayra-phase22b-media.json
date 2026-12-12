@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "id": "demo-earrings-06",
+      "name": "Clio Petit Hoops",
+      "images": [
+        {
+          "fileName": "product-clio-petit-hoops.webp",
+          "role": "primary",
+          "alt": "Clio Petit Hoops, pair of compact tapered crescent gold-tone huggie hoops resting on pale ivory travertine stone",
+          "width": 864,
+          "height": 1152,
+          "sha256": "b0f5b6a03b5e2cbf810852ba45e98d42018b45b481315a972aaa64669a86de4f"
+        },
+        {
+          "fileName": "product-clio-petit-hoops-alt.webp",
+          "role": "alternate",
+          "alt": "Clio Petit Hoops three-quarter upright profile showing closed hoop alongside open hinge post against ivory stone",
+          "width": 864,
+          "height": 1152,
+          "sha256": "b7340db8a3f332e583ec209c0d85523167a31fa984480bf8cda2229629c4654f"
+        },
+        {
+          "fileName": "product-clio-petit-hoops-detail.webp",
+          "role": "detail",
+          "alt": "Close-up macro view of Clio Petit Hoops showing precision bottom hinge seam and polished champagne gold-tone curve",
+          "width": 864,
+          "height": 1152,
+          "sha256": "4f9402ea1b3e34c5af81552bb8c1d0efa643f6018d57fe01d8af7370ee792f63"
+        },
+        {
+          "fileName": "product-clio-petit-hoops-worn.webp",
+          "role": "scale",
+          "alt": "Editorial portrait showing Clio Petit Hoops worn on the earlobe in natural directional daylight",
+          "width": 864,
+          "height": 1152,
+          "sha256": "57568828a3b36cfa60dfaa6219918c75524a2d8c8a4e8c55473e191dcc772f9f"
+        }
+      ]
+    },
+    {
+      "id": "demo-necklace-03",
+      "name": "Lyra Duo Layering Set",
+      "images": [
+        {
+          "fileName": "product-lyra-duo-layering-set.webp",
+          "role": "primary",
+          "alt": "Lyra Duo Layering Set featuring a delicate plain gold-tone collar strand above a simulated-pearl station strand on ivory silk and travertine",
+          "width": 864,
+          "height": 1152,
+          "sha256": "57045a8bf35a2211709e59dc15233e766f7312557477fbf583e744b7b9ac115b"
+        },
+        {
+          "fileName": "product-lyra-duo-layering-set-alt.webp",
+          "role": "alternate",
+          "alt": "Side view of Lyra’s two gold-tone chains, with five ivory pearl stations on the lower strand, on travertine and silk.",
+          "width": 1086,
+          "height": 1448,
+          "sha256": "83873b9391ed54527c67443da982e4020fb21bfc84980557d0542d43e8cd80f7"
+        },
+        {
+          "fileName": "product-lyra-duo-layering-set-detail.webp",
+          "role": "detail",
+          "alt": "Macro detail of Lyra Duo Layering Set simulated-pearl stations and gold-tone links beside the upper plain cable chain",
+          "width": 864,
+          "height": 1152,
+          "sha256": "4def3cd12e23c0bb7aa75771d7f31a66a781088126e5493f76d0a00ab0ea9c9d"
+        },
+        {
+          "fileName": "product-lyra-duo-layering-set-worn.webp",
+          "role": "scale",
+          "alt": "Editorial collarbone portrait showing the two-layer Lyra Duo Layering Set with five spaced cream simulated pearls worn over ivory silk",
+          "width": 864,
+          "height": 1152,
+          "sha256": "51738794d5f27b9a99ce35fbb7369b7e4c4b85032aee893eaffa989a0e9af4aa"
+        }
+      ]
+    },
+    {
+      "id": "demo-necklace-05",
+      "name": "Nora Halo Pendant",
+      "images": [
+        {
+          "fileName": "product-nora-halo-pendant.webp",
+          "role": "primary",
+          "alt": "Nora Halo Pendant with circular faceted clear crystal center and micro-crystal halo in champagne gold-tone metalwork on ivory silk",
+          "width": 864,
+          "height": 1152,
+          "sha256": "6de969a3f57012459a882f489ceb62b6d62da1a081310598a257417c935d7599"
+        },
+        {
+          "fileName": "product-nora-halo-pendant-alt.webp",
+          "role": "alternate",
+          "alt": "Nora Halo Pendant angled view showing the circular halo pendant against pale travertine",
+          "width": 864,
+          "height": 1152,
+          "sha256": "390e41505905a0a3de4ebc87010f2ecf43889c627581bd4f015c368e5b5b62d2"
+        },
+        {
+          "fileName": "product-nora-halo-pendant-detail.webp",
+          "role": "detail",
+          "alt": "Macro detail of Nora Halo Pendant highlighting the four-prong center clear crystal, circular crystal halo, and tapered gold-tone bail",
+          "width": 864,
+          "height": 1152,
+          "sha256": "3dc076d64ac4e1e2cf33d0ff7a8e959ed1ef69d1264585463fe8dfeb81dfa0f8"
+        },
+        {
+          "fileName": "product-nora-halo-pendant-worn.webp",
+          "role": "scale",
+          "alt": "Editorial collarbone portrait featuring the Nora Halo Pendant worn on a delicate gold-tone cable chain with an ivory collar shirt",
+          "width": 864,
+          "height": 1152,
+          "sha256": "2999124e67c9ee0e17dbeb2e2eda2d1bcb31309ef2f544e63296baf92c11c787"
+        }
+      ]
+    },
+    {
+      "id": "demo-necklace-06",
+      "name": "Talia Paperclip Link Chain",
+      "images": [
+        {
+          "fileName": "product-talia-paperclip-link-chain.webp",
+          "role": "primary",
+          "alt": "Talia Paperclip Link Chain with polished champagne gold-tone elongated oval links and rectangular clasp on pale travertine stone",
+          "width": 864,
+          "height": 1152,
+          "sha256": "197082f1a07d0f4c2813412968d33bd6378e9a7a798b7f0180067e98aa0c217e"
+        },
+        {
+          "fileName": "product-talia-paperclip-link-chain-alt.webp",
+          "role": "alternate",
+          "alt": "Talia’s gold-tone paperclip chain draped over a travertine step with its rectangular clasp in view.",
+          "width": 1086,
+          "height": 1448,
+          "sha256": "82e234926ab58f1adf111378f2b8b05bff9ccb6e45d638553913822e6c81f8e9"
+        },
+        {
+          "fileName": "product-talia-paperclip-link-chain-detail.webp",
+          "role": "detail",
+          "alt": "Close-up of Talia’s rectangular clasp and elongated interlocking gold-tone links on ivory stone.",
+          "width": 1086,
+          "height": 1448,
+          "sha256": "986e86c3d4285002c3aa7dfecfdeb76fb54dec429783b49538c753ec282f551d"
+        },
+        {
+          "fileName": "product-talia-paperclip-link-chain-worn.webp",
+          "role": "scale",
+          "alt": "Talia’s gold-tone paperclip chain worn at the collarbone with an open ivory shirt.",
+          "width": 1086,
+          "height": 1448,
+          "sha256": "86acb9b54489d34ac0be1d047f6d143ddad1e6462efed95c6ffdf9b3ecfd4bb4"
+        }
+      ]
+    }
+  ]
+}
